@@ -1,0 +1,76 @@
+<!doctype html><html lang="en" data-bg="black"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy · Roxas</title><meta name="description" content="How Roxas and heyroxas.com handle data."><link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><rect width='200' height='200' rx='46' fill='%23d12e55'></rect><g style='color:%23fff' transform='translate(20.47 19.58) scale(0.8837)'><path d='M45.53,80.20L80.51,89.44L40.00,16.00Z' fill='currentColor'></path><path d='M84.75,90.56L115.49,98.68L104.00,6.00Z' fill='currentColor'></path><path d='M119.73,99.80L147.29,107.08L176.00,36.00Z' fill='currentColor'></path><path d='M41.70,92.57L64.50,119.57L4.00,98.00Z' fill='currentColor'></path><path d='M68.30,124.07L90.34,150.17L26.00,158.00Z' fill='currentColor'></path><mask id='m4' maskUnits='userSpaceOnUse' x='-20' y='-20' width='260' height='260'><rect x='-20' y='-20' width='260' height='260' fill='%23fff'></rect><path d='M96.00,138.00L113.00,110.00L130.00,138.00Z' fill='%23000'></path></mask><g mask='url(%23m4)'><path d='M44.00,86.00L150.00,114.00L120.00,176.00Z' fill='currentColor'></path></g></g></svg>
+"><script>
+(function(){var d=document.documentElement,k="rx-bg",q=matchMedia("(prefers-color-scheme: dark)");
+function saved(){try{return localStorage.getItem(k)}catch(e){return null}}
+function sys(){return q.matches?"black":"white"}
+function set(v,save){d.dataset.bg=v;document.querySelectorAll(".bgs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(save)try{localStorage.setItem(k,v)}catch(e){}}
+set(saved()||sys());
+addEventListener("DOMContentLoaded",function(){set(d.dataset.bg);document.querySelectorAll(".bgs button").forEach(function(b){b.onclick=function(){set(b.dataset.v,1)}})});
+q.addEventListener("change",function(){if(!saved())set(sys())});})();
+</script><style>
+:root{--red:#d12e55;color-scheme:light dark}
+html[data-bg=white]{--bg:#ffffff;--ink:#111114;--soft:#5b5b66;--line:#e4e4e8}
+html[data-bg=paper]{--bg:#f5f5f3;--ink:#111114;--soft:#5b5b66;--line:#e2e2dd}
+html[data-bg=grey]{--bg:#3b3b45;--ink:#f5f5f3;--soft:#cfcfd6;--line:#565661}
+html[data-bg=black]{--bg:#111114;--ink:#f5f5f3;--soft:#a3a3ad;--line:#2a2a31}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:hover{color:var(--red)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,56px)}
+.top .home{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.top .icon{width:34px;height:34px}
+.top .word{height:20px;width:auto}
+.top nav a{font-size:14px;color:var(--soft);text-decoration:none;margin-left:20px}
+.top nav a:hover{color:var(--red)}
+footer{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,56px);border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer .links a{margin-right:18px;text-decoration:none}
+.bgs{display:flex;gap:8px;align-items:center}
+.bgs button{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0}
+.bgs button[aria-pressed=true]{outline:2px solid var(--red);outline-offset:2px}
+.bgs [data-v=white]{background:#fff}.bgs [data-v=paper]{background:#f5f5f3}.bgs [data-v=grey]{background:#3b3b45}.bgs [data-v=black]{background:#111114}
+
+main{flex:1;padding:clamp(28px,6vh,72px) clamp(20px,5vw,56px) 64px;max-width:760px;width:100%;margin:0 auto}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:650;letter-spacing:-.03em;font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 8px}
+.date{color:var(--soft);font-size:14px;margin:0 0 36px}
+.short{border-left:3px solid var(--red);padding:4px 0 4px 18px;margin:0 0 40px;font-size:18px}
+h2{font-size:19px;font-weight:650;margin:40px 0 10px;letter-spacing:-.01em}
+p,li{font-size:16px}
+ul{padding-left:20px}li{margin:6px 0}
+</style></head><body>
+<header class="top"><a class="home" href="/" aria-label="Roxas home"><svg class="icon" aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" rx="46" fill="#d12e55"></rect><g style="color:#fff" transform="translate(20.47 19.58) scale(0.8837)"><path d="M45.53,80.20L80.51,89.44L40.00,16.00Z" fill="currentColor"></path><path d="M84.75,90.56L115.49,98.68L104.00,6.00Z" fill="currentColor"></path><path d="M119.73,99.80L147.29,107.08L176.00,36.00Z" fill="currentColor"></path><path d="M41.70,92.57L64.50,119.57L4.00,98.00Z" fill="currentColor"></path><path d="M68.30,124.07L90.34,150.17L26.00,158.00Z" fill="currentColor"></path><mask id="m4" maskUnits="userSpaceOnUse" x="-20" y="-20" width="260" height="260"><rect x="-20" y="-20" width="260" height="260" fill="#fff"></rect><path d="M96.00,138.00L113.00,110.00L130.00,138.00Z" fill="#000"></path></mask><g mask="url(#m4)"><path d="M44.00,86.00L150.00,114.00L120.00,176.00Z" fill="currentColor"></path></g></g></svg>
+<svg class="word" role="img" aria-label="roxas" viewBox="79 -574.05 2802.1 614.1" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M79 0V-543H189V-313H186Q186 -429.5 236 -489.75Q286 -550 383 -550H403V-429H365Q294.5 -429 256.25 -391.25Q218 -353.5 218 -282.5V0ZM756.5 19Q685 19 630 -4Q575 -27 537 -66.25Q499 -105.5 479.5 -155.5Q460 -205.5 460 -260V-281Q460 -336.5 480.25 -387.25Q500.5 -438 539 -477.25Q577.5 -516.5 632.5 -539.25Q687.5 -562 756.5 -562Q826 -562 880.75 -539.25Q935.5 -516.5 974 -477.25Q1012.5 -438 1032.75 -387.25Q1053 -336.5 1053 -281V-260Q1053 -205.5 1033.5 -155.5Q1014 -105.5 976 -66.25Q938 -27 883 -4Q828 19 756.5 19ZM756.5 -100Q807.5 -100 842.5 -122.25Q877.5 -144.5 895.75 -183.25Q914 -222 914 -270.5Q914 -320.5 895.25 -359.25Q876.5 -398 841.25 -420.5Q806 -443 756.5 -443Q707.5 -443 672 -420.5Q636.5 -398 617.75 -359.25Q599 -320.5 599 -270.5Q599 -222 617.25 -183.25Q635.5 -144.5 670.75 -122.25Q706 -100 756.5 -100ZM2187.6 0V-161H2164.6V-340Q2164.6 -386.5 2141.6 -409.75Q2118.6 -433 2071.1 -433Q2046.1 -433 2011.1 -432Q1976.1 -431 1940.6 -429.5Q1905.1 -428 1877.1 -426V-544Q1900.1 -546 1928.85 -547.75Q1957.6 -549.5 1988.35 -550.25Q2019.1 -551 2046.1 -551Q2129.6 -551 2185.35 -528.75Q2241.1 -506.5 2269.35 -459.5Q2297.6 -412.5 2297.6 -336.5V0ZM2012.6 14Q1953.6 14 1909.35 -6.75Q1865.1 -27.5 1840.6 -66.75Q1816.1 -106 1816.1 -161Q1816.1 -220.5 1845.35 -258.75Q1874.6 -297 1928.1 -315.75Q1981.6 -334.5 2053.6 -334.5H2179.6V-251.5H2051.6Q2004.1 -251.5 1978.6 -228.25Q1953.1 -205 1953.1 -167.5Q1953.1 -130.5 1978.6 -107.75Q2004.1 -85 2051.6 -85Q2080.6 -85 2105.35 -95.5Q2130.1 -106 2146.35 -131.25Q2162.6 -156.5 2164.6 -201L2198.6 -162Q2193.6 -105 2171.1 -66Q2148.6 -27 2109.1 -6.5Q2069.6 14 2012.6 14ZM2644.1 17Q2531.6 17 2468.35 -30.25Q2405.1 -77.5 2401.6 -161.5H2526.6Q2529.6 -133.5 2557.85 -110.75Q2586.1 -88 2646.1 -88Q2695.6 -88 2725.35 -106Q2755.1 -124 2755.1 -154.5Q2755.1 -181.5 2732.6 -197.5Q2710.1 -213.5 2655.6 -219L2607.6 -224Q2516.6 -233.5 2467.6 -275.75Q2418.6 -318 2418.6 -387.5Q2418.6 -443.5 2446.6 -481.5Q2474.6 -519.5 2524.1 -539.25Q2573.6 -559 2637.6 -559Q2738.1 -559 2800.1 -514.75Q2862.1 -470.5 2865.1 -385.5H2740.1Q2737.6 -414 2711.85 -434Q2686.1 -454 2636.6 -454Q2593.1 -454 2568.85 -437Q2544.6 -420 2544.6 -392.5Q2544.6 -367 2564.1 -353Q2583.6 -339 2627.6 -334L2675.6 -329Q2771.6 -319 2826.35 -276Q2881.1 -233 2881.1 -159.5Q2881.1 -106 2851.6 -66.25Q2822.1 -26.5 2768.85 -4.75Q2715.6 17 2644.1 17Z"/><path fill="#d12e55" d="M1450.39,-273.79L1745.1,-568.5L1647.38,-249.6ZM1444.84,-254.66L1739.55,40.05L1420.65,-57.67ZM1425.71,-260.21L1131,34.5L1228.72,-284.4ZM1431.26,-279.34L1136.55,-574.05L1455.45,-476.33Z"/></svg>
+</a><nav><a href="/">Home</a></nav></header>
+<main>
+<h1>Privacy</h1>
+<p class="date">Last updated 27 November 2026</p>
+<p class="short">This website collects nothing. Roxas runs on your own computer, and what it reads stays there unless you ask it to do something with it.</p>
+
+<h2>This website</h2>
+<ul>
+<li>heyroxas.com is a set of static pages. It has no sign-in, no forms, no cookies, no analytics and no ads.</li>
+<li>Your browser may remember the background colour you pick here. That stays in your browser and never reaches us.</li>
+<li>The company that hosts these pages may keep standard server logs, such as IP addresses, for security, under its own privacy policy.</li>
+</ul>
+
+<h2>Roxas today</h2>
+<p>Roxas is in private development and is not yet offered to the public. Today it runs on its maker's own computer, for its maker only. Before the waitlist opens, this page will say what it collects and why.</p>
+
+<h2>Google data</h2>
+<p>With the account owner's consent, Roxas can connect to a Google account to read and manage Gmail and Google Calendar on their behalf. Today the only account connected is its maker's own.</p>
+<ul>
+<li><b>Where it stays.</b> The access Google grants is kept on the user's own computer. Roxas has no server that receives or stores Google data.</li>
+<li><b>What it is used for.</b> Only to do what the user asks: find, read, draft or send an email; read or add a calendar event.</li>
+<li><b>AI.</b> To carry out a request, the relevant text may be passed to the AI model the user runs Roxas with (for example Anthropic's Claude), under that provider's terms. Roxas does not use it to train AI models.</li>
+<li><b>Never</b> sold, never used for advertising, never shared with anyone else, and never read by a person other than the user, except where the law requires it.</li>
+<li><b>Removing access.</b> At any time, at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+</ul>
+<p>Roxas' use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Contact</h2>
+<p>Questions or requests: <a href="mailto:support@heyroxas.com">support@heyroxas.com</a>.</p>
+</main>
+<footer><div class="links"><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="mailto:support@heyroxas.com">support@heyroxas.com</a></div>
+<div class="bgs" aria-label="Background"><button data-v="white" title="White"></button><button data-v="paper" title="Paper"></button><button data-v="grey" title="Grey"></button><button data-v="black" title="Black"></button></div>
+<div>&copy; 2026 Roxas</div></footer></body></html>
