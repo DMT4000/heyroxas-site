@@ -83,7 +83,9 @@ html.intro .hero .sub,html.intro .hero .say,html.intro .hero .tiny{animation:up 
 
 /* one way in: the app */
 .ways{max-width:min(1640px,88vw);margin:0 auto;padding:16vh clamp(20px,4vw,56px) 12vh;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:0 clamp(24px,4vw,64px)}
-.ways .facts,.ways .later{grid-column:1/-1}
+.ways .facts,.ways .later,.ways .team{grid-column:1/-1}
+.team{margin:clamp(30px,5vh,52px) 0 0;font-size:clamp(16px,1.35vw,20px);color:var(--soft)}
+.team+.later{margin-top:10px}
 .stage{position:relative;aspect-ratio:1/.8;perspective:1500px}
 .stage .mk{position:absolute;left:62%;top:20%;width:50%;transform:translate(-50%,-50%)}
 .pane{position:absolute;container-type:inline-size;border:1px solid var(--gl-line);background:linear-gradient(155deg,color-mix(in srgb,var(--gl) 170%,transparent),var(--gl) 45%,color-mix(in srgb,var(--gl) 60%,transparent));-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);box-shadow:inset 0 1px 0 var(--gl-top),inset 1px 0 0 color-mix(in srgb,var(--gl-top) 40%,transparent),0 40px 90px -40px rgba(209,46,85,.55),0 18px 40px -24px rgba(0,0,0,.5);overflow:hidden}
@@ -102,6 +104,8 @@ html.intro .hero .sub,html.intro .hero .say,html.intro .hero .tiny{animation:up 
 .card.hot{border-color:color-mix(in srgb,var(--red) 75%,transparent);background:color-mix(in srgb,var(--red) 20%,color-mix(in srgb,var(--bg) 74%,transparent));transform:translateY(-.18em)}
 .tg{display:flex;align-items:center;gap:.45em;font-size:.72em;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
 .card b{font-weight:500;letter-spacing:-.02em;font-size:1.04em;line-height:1.25}
+.win .card{justify-content:center;gap:.5em;padding:1.1em 1.3em}
+.win .card b{font-size:1.42em;line-height:1.14;letter-spacing:-.03em}
 .card q{quotes:none;font-family:var(--serif);font-size:1.22em;line-height:1.15;padding:.42em .7em;border-left:2px solid var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
 .sb{font-weight:300;color:var(--soft);font-size:.93em}
 .acts{display:flex;flex-wrap:wrap;gap:.45em;margin-top:.3em}
@@ -127,11 +131,6 @@ html.intro .hero .sub,html.intro .hero .say,html.intro .hero .tiny{animation:up 
 .ai .also{margin:clamp(12px,2vh,20px) 0 0;font-size:clamp(14px,1.05vw,16.5px);color:var(--faint)}
 
 /* three people, and how it earns each step */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(20px,3.6vh,36px)}
-.chip{font:inherit;font-size:clamp(13.5px,1.05vw,16px);font-weight:500;letter-spacing:-.01em;padding:.55em 1.1em;border-radius:99em;border:1px solid var(--gl-line);background:none;color:var(--soft);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
-.chip:hover{color:var(--ink)}
-.chip[aria-pressed=true]{border-color:var(--red);color:var(--ink);background:color-mix(in srgb,var(--red) 14%,transparent)}
-.chip:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .tg i{margin-left:auto;padding-left:.6em;white-space:nowrap;font-style:normal;font-weight:400;letter-spacing:.01em;text-transform:none;font-size:1.12em;color:var(--soft)}
 .rungs{grid-column:1/-1;margin-top:clamp(36px,7vh,72px)}
 .rg{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
@@ -156,7 +155,6 @@ html[data-lay="2"] .stage .mk{top:15%}
 .o2 .sub{margin-left:0;max-width:25em;text-wrap:pretty}
 .o2 .say{margin-left:0}
 .o2 .lab{margin:clamp(22px,4vh,40px) 0 0;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-html[data-lay="2"] .chips{margin-top:10px}
 html[data-lay="2"] .day{display:block;max-width:min(1640px,88vw);margin:0 auto;padding:4vh clamp(20px,4vw,56px) 12vh}
 .day h2{font-size:clamp(24px,2.5vw,38px);letter-spacing:-.04em;margin-bottom:1em}
 .dg{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,44px)}
@@ -247,6 +245,11 @@ body.talking main{opacity:0;pointer-events:none}
 .after{margin-top:clamp(18px,3.4vh,36px);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:up .7s both}
 .after p{margin:0;font-size:14.5px;color:var(--soft)}
 .after p.err{color:var(--red)}
+.share{display:flex;flex-direction:column;align-items:center;gap:10px;margin:4px 0 2px}
+.after .share p{color:var(--ink);font-size:15.5px;text-wrap:balance;text-align:center}
+.shl{display:flex;gap:6px;align-items:center;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--field)}
+.shl input{width:min(300px,54vw);background:none;border:0;outline:0;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink)}
+.after .shl button{border:0;background:var(--red);color:#fff;padding:9px 16px;font-size:14px;font-weight:600}
 .after button{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:11px 22px;font-size:15px;font-weight:500;transition:border-color .25s}
 .after button:hover{border-color:var(--red)}
 
@@ -337,7 +340,6 @@ body.talking main{opacity:0;pointer-events:none}
     <p class="pain" id="w-p"></p>
     <h2 id="w-h"></h2>
     <p class="lead" id="w-l"></p>
-    <div class="chips" id="chips"></div>
   </div>
   <div class="stage" id="stage" aria-hidden="true">
     <div class="mk" data-mark="ways"><svg viewBox="0 0 200 200"><use href="#kid"/></svg></div>
@@ -350,6 +352,7 @@ body.talking main{opacity:0;pointer-events:none}
     <div><b id="f2h"></b><span id="f2"></span></div>
     <div><b id="f3h"></b><span id="f3"></span></div>
   </div>
+  <p class="team" id="w-team"></p>
   <p class="later" id="w-later"></p>
 </section>
 
@@ -590,7 +593,11 @@ if(/^[ab]$/i.test(q.get('v')||''))S.v=q.get('v').toUpperCase();
 if(/^(black|grey|paper|white)$/.test(q.get('bg')||''))S.bg=q.get('bg');
 var ql=(q.get('lang')||q.get('l')||'').toUpperCase();if(ql==='EN'||ql==='ES')S.l=ql;
 /* a link can say where the person came from (?s=x): it is kept beside the line's letter in the Sheet */
-var FROM=/^(x|ig|tt|li|hn|rd|p)$/.test(q.get('s')||'')?q.get('s'):'';
+var FROM=/^(x|ig|tt|li|hn|rd|p|r-[a-z0-9]{4,10})$/.test(q.get('s')||'')?q.get('s'):'';
+/* a short random tag for the link this person passes on: their own row carries it (me-…), and so does the row of whoever comes through it (from-r-…) */
+var MYTAG=(function(){var a='abcdefghjkmnpqrstuvwxyz23456789',o='',r=new Uint8Array(6);
+ if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(r);else for(var i=0;i<6;i++)r[i]=Math.floor(Math.random()*256);
+ for(var j=0;j<6;j++)o+=a[r[j]%a.length];return o;})();
 var CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- words ---------- */
@@ -599,28 +606,18 @@ EN:{
  A:{l1:'You dream it.',l2:'Roxas makes<br class="m"> it <em>real</em>.',sub:'Say it once, anywhere. Roxas remembers, does the work, and wakes up sharper.'},
  B:{l1:'You say it.',l2:'Roxas gets<br class="m"> it <em>done</em>.',sub:'A thought, a voice note, a line in a chat. No app to open. It lands and gets done.'},
  beats:[['Say it <em>once</em>.','A thought, a voice note, a line in a chat. Roxas keeps it, in the right place. You never say it twice.','“I said it, and then it got lost.”'],
-        ['It gets <em>done</em>.','Roxas does the work with its own agents and tells you when it is done. What cannot be undone waits for your yes.','“It tells me how. I still have to do it.”'],
+        ['It gets <em>done</em>.','Roxas does the work with its own agents and tells you when it is done. What cannot be undone waits for your yes.','“I spend my day carrying things from one AI tool to the next.”'],
         ['It <em class="s">dreams</em>.','At night Roxas goes over your whole day, puts it in order and learns how you work.','“I explain myself to it again every day.”'],
-        ['It wakes up <em>sharper</em>.','You wake up to work done, and one to three decisions. Every morning it knows you a little better.','“I wake up already behind.”']],
- waysP:'“Too many apps, and none of them knows me.”',
+        ['It wakes up <em>sharper</em>.','You wake up to work done, and one to three decisions. Every morning it knows you a little better.','“Every morning starts with finding where I left off.”']],
+ waysP:'“I am the memory of all my AI tools.”',
+ team:'When two people on your team use it, Roxas becomes the team’s memory.',
  waysH:'One app for <em>everything</em>.',waysL:'One feed of everything that needs you, on your phone and your computer. Most of it is already done when you open it.',
- later2:'Later: Hey Roxas, a small device you wear. And Roxas for teams.',
- sets:[
-  {chip:'My life',lit:2,cards:[
-   {tag:'You owe a reply',src:'WhatsApp',title:'Mom: “Are you coming on Sunday?”',quote:'Yes, I’ll be there by one. I’ll bring dessert.',acts:[['Send','go'],['Change','']]},
-   {tag:'Done',src:'Calendar',title:'The dentist is booked.',sub:'You said it out loud yesterday. Tuesday, 10:30.'},
-   {tag:'Waits on you',src:'Mail',title:'The gym renews tomorrow. Keep it?',sub:'You went twice in three months.',acts:[['Keep it',''],['Cancel · Roxas’ pick','pick']]},
-   {tag:'Learned last night',src:'Your week',title:'You decide faster with one question at a time.',sub:'From now on I ask you one.'}]},
-  {chip:'My work is people',lit:2,cards:[
-   {tag:'You owe a reply',src:'Mail',title:'Carla: “Can you send the proposal today?”',quote:'Carla, here it is. I’d go with the second option.',acts:[['Send','go'],['Change','']]},
-   {tag:'Done',src:'WhatsApp',title:'Five follow-ups from Tuesday are written.',sub:'Each says what you two talked about. They go out with your yes.'},
-   {tag:'Waits on you',src:'Calendar',title:'Thursday at 4: two meetings overlap. Which one moves?',acts:[['The bank',''],['Diego · Roxas’ pick','pick']]},
-   {tag:'Learned last night',src:'Your week',title:'You never answer between 1 and 3.',sub:'So I hold what can wait until 3.'}]},
-  {chip:'I run agents',lit:3,cards:[
-   {tag:'Needs you',src:'An agent',title:'One agent is stuck on a sign-in only you have.',sub:'Two minutes from you and it goes on.',acts:[['Sign in','go']]},
-   {tag:'Done',src:'3 agents',title:'Three agents finished overnight.',sub:'The report is written, the bug is fixed, the tests pass.'},
-   {tag:'Waits on you',src:'An agent',title:'The new sign-up page is ready. Ship it?',acts:[['Not yet',''],['Ship it · Roxas’ pick','pick']]},
-   {tag:'Learned last night',src:'Your week',title:'You approve small fixes without reading them.',sub:'So I stopped asking for those.'}]}],
+ later2:'Later: Hey Roxas, a small device you wear.',
+ feed:[{tag:'Done',src:'You said it',title:'What you said is done.',sub:'Nothing you say gets lost.'},
+       {tag:'Waits on you',src:'Your yes',title:'What waits on you: one decision.',acts:[['Roxas’ pick','pick'],['Change','']]},
+       {tag:'Overnight',src:'Your agents',title:'Your agents’ night: finished.',sub:'What each one made, in one line.'},
+       {tag:'Learned last night',src:'Your week',title:'What it learned about how you work.',sub:'So you stop explaining yourself.'}],
+ lit:2,
  rungs:['Listens','Suggests','Drafts','Acts and tells you','Runs it'],rungL:'It earns each step by getting you right.',
  aiP:'“I already pay for AI. It still waits for me to type.”',aiH:'The AI you already pay for, put to <em>work</em>.',
  aiL:'Roxas connects once to your Claude subscription, the one you already pay for, and it starts finishing things: replies drafted, things booked, work done while you sleep. No second AI bill. ChatGPT, API keys and local models are next.',
@@ -637,7 +634,8 @@ EN:{
  onlist:'You are on the list<i>.</i>',resume:'Finish talking to Roxas',privacy:'Privacy',contact:'Contact',close:'Close',skip:'Skip',later:'left for later',
  hello:'You are on the list.',
  o5l2:'Roxas puts it to <em>work</em>.',
- o2Lab:'One app for everything. See it for',dayH:'A day with Roxas.',
+ o2Lab:'One app for everything.',
+ share:'One more thing: if one colleague works the way you do, send them this.',copy:'Copy link',copied:'Copied',dayH:'A day with Roxas.',
  o3Q:'What did you say this week that never got done?',o3Ph:'Say it here',o3Btn:'Tell Roxas',o3Skip:'or just leave your email',
  o3Re:'I would take that first. Leave your email and I will tell you when I can.',
  q:{pay:['First, the easy one. What do you pay for AI today?',''],
@@ -656,28 +654,18 @@ ES:{
  A:{l1:'Tú lo sueñas.',l2:'Roxas lo hace<br class="m"> <em>real</em>.',sub:'Dilo una vez, donde sea. Roxas lo recuerda, hace el trabajo y despierta más afilado.'},
  B:{l1:'Tú lo dices.',l2:'Roxas lo <em>hace</em>.',sub:'Una idea, una nota de voz, una línea en un chat. Sin abrir ninguna app. Llega y se hace.'},
  beats:[['Dilo <em>una vez</em>.','Una idea, una nota de voz, una línea en un chat. Roxas lo guarda, en su lugar. Nunca lo dices dos veces.','«Lo dije, y se perdió.»'],
-        ['Y se <em>hace</em>.','Roxas hace el trabajo con sus propios agentes y te avisa cuando está listo. Lo que no se puede deshacer espera tu sí.','«Me dice cómo. Igual lo tengo que hacer yo.»'],
+        ['Y se <em>hace</em>.','Roxas hace el trabajo con sus propios agentes y te avisa cuando está listo. Lo que no se puede deshacer espera tu sí.','«Me paso el día llevando cosas de una herramienta de IA a otra.»'],
         ['<em class="s">Sueña</em>.','De noche Roxas repasa todo tu día, lo pone en orden y aprende cómo trabajas.','«Todos los días le explico lo mismo.»'],
-        ['Despierta más <em>afilado</em>.','Te despiertas con el trabajo hecho y de una a tres decisiones. Cada mañana te conoce un poco mejor.','«Me despierto y ya voy tarde.»']],
- waysP:'«Demasiadas apps, y ninguna me conoce.»',
+        ['Despierta más <em>afilado</em>.','Te despiertas con el trabajo hecho y de una a tres decisiones. Cada mañana te conoce un poco mejor.','«Cada mañana empieza buscando dónde me quedé.»']],
+ waysP:'«Soy la memoria de todas mis herramientas de IA.»',
+ team:'Cuando dos personas de tu equipo lo usan, Roxas se vuelve la memoria del equipo.',
  waysH:'Una sola app para <em>todo</em>.',waysL:'Todo lo que te necesita, en un solo lugar: tu teléfono y tu computadora. Casi todo ya está hecho cuando la abres.',
- later2:'Después: Hey Roxas, un aparato pequeño que llevas puesto. Y Roxas para equipos.',
- sets:[
-  {chip:'Mi vida',lit:2,cards:[
-   {tag:'Debes una respuesta',src:'WhatsApp',title:'Mamá: «¿Vienes el domingo?»',quote:'Sí, llego a la una. Llevo el postre.',acts:[['Enviar','go'],['Cambiar','']]},
-   {tag:'Hecho',src:'Calendario',title:'El dentista está reservado.',sub:'Lo dijiste ayer en voz alta. Martes, 10:30.'},
-   {tag:'Espera por ti',src:'Correo',title:'El gimnasio se renueva mañana. ¿Lo mantienes?',sub:'Fuiste dos veces en tres meses.',acts:[['Mantener',''],['Cancelar · lo que elegiría Roxas','pick']]},
-   {tag:'Lo aprendió anoche',src:'Tu semana',title:'Decides más rápido con una pregunta a la vez.',sub:'Desde ahora te hago una.'}]},
-  {chip:'Mi trabajo es la gente',lit:2,cards:[
-   {tag:'Debes una respuesta',src:'Correo',title:'Carla: «¿Me mandas la propuesta hoy?»',quote:'Carla, aquí va. Yo iría por la segunda opción.',acts:[['Enviar','go'],['Cambiar','']]},
-   {tag:'Hecho',src:'WhatsApp',title:'Cinco mensajes de seguimiento del martes, escritos.',sub:'Cada uno dice de qué hablaron. Salen con tu sí.'},
-   {tag:'Espera por ti',src:'Calendario',title:'Jueves a las 4: dos reuniones se cruzan. ¿Cuál se mueve?',acts:[['El banco',''],['Diego · lo que elegiría Roxas','pick']]},
-   {tag:'Lo aprendió anoche',src:'Tu semana',title:'Nunca contestas entre la 1 y las 3.',sub:'Así que guardo hasta las 3 lo que puede esperar.'}]},
-  {chip:'Dirijo agentes',lit:3,cards:[
-   {tag:'Te necesita',src:'Un agente',title:'Un agente se quedó en un inicio de sesión que solo tú tienes.',sub:'Dos minutos tuyos y sigue.',acts:[['Entrar','go']]},
-   {tag:'Hecho',src:'3 agentes',title:'Tres agentes terminaron de noche.',sub:'El informe está escrito, el error corregido, las pruebas pasan.'},
-   {tag:'Espera por ti',src:'Un agente',title:'La nueva página de registro está lista. ¿Sale?',acts:[['Todavía no',''],['Que salga · lo que elegiría Roxas','pick']]},
-   {tag:'Lo aprendió anoche',src:'Tu semana',title:'Apruebas los arreglos chicos sin leerlos.',sub:'Así que dejé de preguntarte por esos.'}]}],
+ later2:'Después: Hey Roxas, un aparato pequeño que llevas puesto.',
+ feed:[{tag:'Hecho',src:'Lo dijiste',title:'Lo que dijiste está hecho.',sub:'Nada de lo que dices se pierde.'},
+       {tag:'Espera por ti',src:'Tu sí',title:'Lo que espera por ti: una decisión.',acts:[['Lo que elegiría Roxas','pick'],['Cambiar','']]},
+       {tag:'De noche',src:'Tus agentes',title:'La noche de tus agentes: terminada.',sub:'Lo que hizo cada uno, en una línea.'},
+       {tag:'Lo aprendió anoche',src:'Tu semana',title:'Lo que aprendió de cómo trabajas.',sub:'Para que dejes de explicarte.'}],
+ lit:2,
  rungs:['Escucha','Sugiere','Redacta','Actúa y te avisa','Lo lleva solo'],rungL:'Se gana cada paso acertando contigo.',
  aiP:'«Ya pago una IA. Y sigue esperando a que yo escriba.»',aiH:'La IA que ya pagas, puesta a <em>trabajar</em>.',
  aiL:'Roxas se conecta una vez a tu suscripción de Claude, la que ya pagas, y empieza a terminar cosas: respuestas redactadas, citas reservadas, trabajo hecho mientras duermes. Sin una segunda cuenta de IA. Después vienen ChatGPT, las claves de API y los modelos locales.',
@@ -694,7 +682,8 @@ ES:{
  onlist:'Ya estás en la lista<i>.</i>',resume:'Termina de hablar con Roxas',privacy:'Privacidad',contact:'Contacto',close:'Cerrar',skip:'Saltar',later:'queda para después',
  hello:'Ya estás en la lista.',
  o5l2:'Roxas la pone a <em>trabajar</em>.',
- o2Lab:'Una sola app para todo. Mírala para',dayH:'Un día con Roxas.',
+ o2Lab:'Una sola app para todo.',
+ share:'Una cosa más: si un colega trabaja como tú, mándale esto.',copy:'Copiar enlace',copied:'Copiado',dayH:'Un día con Roxas.',
  o3Q:'¿Qué dijiste esta semana que nunca se hizo?',o3Ph:'Dilo aquí',o3Btn:'Decírselo a Roxas',o3Skip:'o solo deja tu correo',
  o3Re:'Eso es lo primero que tomaría yo. Deja tu correo y te aviso cuando pueda.',
  q:{pay:['Primero, la fácil. ¿Cuánto pagas hoy por IA?',''],
@@ -779,7 +768,7 @@ var A={email:'',pay:'',pain:'',way:'',setup:''},STEP=0,ENDED=false,SHOWN=false,D
 function row(full){
  var b=new URLSearchParams();
  b.append('entry.226145044',A.email);
- b.append('entry.2051378803',S.v+(full&&A.way?'|'+A.way:'')+(FROM?'|from-'+FROM:'')+(S.o!=='1'?'|o'+S.o:''));
+ b.append('entry.2051378803',S.v+(full&&A.way?'|'+A.way:'')+(FROM?'|from-'+FROM:'')+(S.o!=='1'?'|o'+S.o:'')+'|me-'+MYTAG);
  b.append('entry.1495056305',S.l);
  if(full){
   b.append('entry.1591829264',A.pay?SHEET.pay[A.pay]:'');
@@ -874,7 +863,7 @@ function draw(){
  $('h-l1').textContent=V.l1;$('h-l2').innerHTML=V.l2;$('h-sub').textContent=V.sub;
  $('e-l1').textContent=V.l1;$('e-l2').innerHTML=V.l2;
  L.beats.forEach(function(b,i){$('b'+(i+1)+'t').innerHTML=b[0];$('b'+(i+1)+'s').textContent=b[1];$('b'+(i+1)+'p').textContent=b[2];});
- $('w-p').textContent=L.waysP;$('w-h').innerHTML=L.waysH;$('w-l').textContent=L.waysL;$('w-later').textContent=L.later2;
+ $('w-p').textContent=L.waysP;$('w-h').innerHTML=L.waysH;$('w-l').textContent=L.waysL;$('w-team').textContent=L.team;$('w-later').textContent=L.later2;
  L.f.forEach(function(f,i){$('f'+(i+1)+'h').textContent=f[0];$('f'+(i+1)).textContent=f[1];});
  $('ai-p').textContent=L.aiP;$('ai-h').innerHTML=L.aiH;$('ai-l').textContent=L.aiL;
  L.aiN.forEach(function(n,i){var e=$('ain'+(i+1));e.textContent=n[0];var sm=document.createElement('small');sm.textContent=n[1];if(!i)sm.className='now';e.appendChild(sm);});
@@ -913,31 +902,24 @@ else if(window.IntersectionObserver)new IntersectionObserver(function(e){
  if(e[0].isIntersecting)FEEDT=setInterval(function(){hot((HOT+1)%4);},2600);
 },{threshold:.25}).observe($('stage'));
 addEventListener('resize',function(){hot(HOT);});
-/* three people: a chip changes the four cards on the phone and the computer, and which step is lit */
-var SET=0;
-function drawFeed(focus){
- var L=T[S.l],set=L.sets[SET],ch=$('chips');ch.textContent='';
- L.sets.forEach(function(x,i){
-  var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x.chip;b.setAttribute('aria-pressed',i===SET);
-  b.onclick=function(){SET=i;drawFeed(true);};ch.appendChild(b);
- });
- if(focus)ch.children[SET].focus();
+/* the feed's four cards, each a pain answered in one line, and which step is lit */
+function drawFeed(){
+ var L=T[S.l];
  all('#stage .app').forEach(function(a){
   a.innerHTML='<div class="abar">'+XMARK+'<span>Roxas</span></div><div class="fwrap"><div class="feed"></div></div>';
   var feed=a.querySelector('.feed');
-  set.cards.forEach(function(c){
+  L.feed.forEach(function(c){
    var d=document.createElement('div');d.className='card';
    var t=document.createElement('small');t.className='tg';t.innerHTML=XMARK;t.appendChild(document.createTextNode(c.tag));
    var so=document.createElement('i');so.textContent=c.src;t.appendChild(so);d.appendChild(t);
    var b=document.createElement('b');b.textContent=c.title;d.appendChild(b);
-   if(c.quote){var qq=document.createElement('q');qq.textContent=c.quote;d.appendChild(qq);}
    if(c.sub){var sb=document.createElement('span');sb.className='sb';sb.textContent=c.sub;d.appendChild(sb);}
    if(c.acts){var ac=document.createElement('div');ac.className='acts';c.acts.forEach(function(x){var bt=document.createElement('span');bt.className='bt '+x[1];if(x[1]==='pick')bt.innerHTML=XMARK;bt.appendChild(document.createTextNode(x[0]));ac.appendChild(bt);});d.appendChild(ac);}
    feed.appendChild(d);
   });
  });
  var rg=$('rg');rg.textContent='';
- L.rungs.forEach(function(w,i){var sp=document.createElement('span');sp.textContent=w;sp.className=i<set.lit?'was':i===set.lit?'now':'';rg.appendChild(sp);});
+ L.rungs.forEach(function(w,i){var sp=document.createElement('span');sp.textContent=w;sp.className=i<L.lit?'was':i===L.lit?'now':'';rg.appendChild(sp);});
  $('rg-l').textContent=L.rungL;
  hot(HOT);
 }
@@ -1059,6 +1041,19 @@ async function finish(){
   if(ok)p.textContent=FENCED?L.preview:L.done+A.email+'.';
   else{p.className='err';p.textContent=L.saveFail;}
   af.appendChild(p);
+   if(ok){
+    /* nothing is sent by us: the person copies the link and passes it on */
+    var sh=document.createElement('div');sh.className='share';
+    var st=document.createElement('p');st.textContent=L.share;sh.appendChild(st);
+    var sl=document.createElement('div');sl.className='shl';
+    var lk=document.createElement('input');lk.readOnly=true;lk.value='https://heyroxas.com/?s=r-'+MYTAG+(S.l==='ES'?'&l=es':'');lk.setAttribute('aria-label',L.share);lk.onfocus=function(){lk.select();};
+    var cb=document.createElement('button');cb.type='button';cb.textContent=L.copy;
+    cb.onclick=function(){
+     var okc=function(){cb.textContent=L.copied;setTimeout(function(){cb.textContent=L.copy;},1600);},hand=function(){lk.focus();lk.select();};
+     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lk.value).then(okc,hand);else hand();
+    };
+    sl.appendChild(lk);sl.appendChild(cb);sh.appendChild(sl);af.appendChild(sh);
+   }
   var b=document.createElement('button');b.type='button';
   if(ok){b.textContent=L.back;b.onclick=function(){closeTalk();setTimeout(function(){scrollTo({top:innerHeight*.9,behavior:CALM?'auto':'smooth'});},350);};}
   else{b.textContent=L.retry;b.onclick=function(){b.disabled=true;saveAll().then(paint);};}
