@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://heyroxas.com/">
 <meta property="og:title" content="Roxas: you dream it, Roxas makes it real">
 <meta property="og:description" content="Say it once, anywhere. It gets done. Join the waitlist.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@HeyRoxasAI">
 <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><rect width='200' height='200' rx='46' fill='%23d12e55'></rect><g style='color:%23fff' transform='translate(20.47 19.58) scale(0.8837)'><path d='M45.53,80.20L80.51,89.44L40.00,16.00Z' fill='currentColor'></path><path d='M84.75,90.56L115.49,98.68L104.00,6.00Z' fill='currentColor'></path><path d='M119.73,99.80L147.29,107.08L176.00,36.00Z' fill='currentColor'></path><path d='M41.70,92.57L64.50,119.57L4.00,98.00Z' fill='currentColor'></path><path d='M68.30,124.07L90.34,150.17L26.00,158.00Z' fill='currentColor'></path><mask id='m4' maskUnits='userSpaceOnUse' x='-20' y='-20' width='260' height='260'><rect x='-20' y='-20' width='260' height='260' fill='%23fff'></rect><path d='M96.00,138.00L113.00,110.00L130.00,138.00Z' fill='%23000'></path></mask><g mask='url(%23m4)'><path d='M44.00,86.00L150.00,114.00L120.00,176.00Z' fill='currentColor'></path></g></g></svg>">
 <style>
@@ -196,6 +196,264 @@ html[data-o="5"] .big .dream{font-size:.6em;line-height:1.06;margin-bottom:.16em
 .facts b{display:block;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
 .facts span{color:var(--ink);font-weight:400}
 
+/* v2: the ways section is only the proof */
+.ways{padding-bottom:8vh}
+.card q{display:block}
+.win .card q{font-size:1.5em}
+/* v2: the questions, one quiet line each */
+.more .ql{margin:0;padding:14px 0;max-width:46em;font-size:clamp(16px,1.2vw,19px);font-weight:300;line-height:1.5;color:var(--soft)}
+.more .ql b{font-weight:500;color:var(--ink);margin-right:.45em}
+.more h2{font-size:clamp(18px,1.5vw,24px);color:var(--faint);font-weight:500;letter-spacing:-.02em}
+.end .sub{margin-top:clamp(14px,2.4vh,26px)}
+.end .join{margin-top:clamp(6px,1vh,12px)}
+/* v3, kept: the ways section keeps the live page's rungs, facts, team and later; its app window is gone */
+.ways{display:block;max-width:min(1180px,88vw);padding-top:8vh}
+.ways .stage,#w-h,#w-l{display:none}
+.ways .wtxt .pain{max-width:20em}
+
+/* v6 (5 Dec): round five's order, words and forms, with every change of state made a movement.
+   The forms are the accepted landing's (research/heyroxas-site/landing-1/src.html: .grow.term .gc = the five glass terminals,
+   .gc + .grow>i = the five steps on the line, .say.gsay = the pill with «Move it»). The way things arrive is the landing's own
+   too: its «dream» (out of a blur), «real» and «up» (a short rise). Every number that moves is a variable set from one clock (gx6.js). */
+.gx{--W:min(1560px,88vw);--bh:clamp(58px,calc(5.2vh + 1vw),84px);--gap:clamp(10px,.95vw,16px);--ring:clamp(9px,.43vw,11px);--pill:min(100%,max(560px,60%));
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(88px,15vh,200px) 0 clamp(56px,7vh,92px);overflow-x:clip}
+.gx [hidden]{display:none!important}
+.gx-wrap{width:var(--W);min-width:0;transform:translateY(var(--cam,0px));transition:opacity .22s}
+.gx-wrap.swap{opacity:0}
+
+/* the line over the screen: the page's own pair, a serif line over a strong sans; the lit one changes */
+.gx-head{position:relative;z-index:0}
+.gx-h{position:relative;z-index:1;margin:0;font-size:clamp(34px,min(5vw,8.2vh),96px);line-height:1.04;font-weight:600;width:-moz-fit-content;width:fit-content;max-width:100%}
+.gx-h span{display:block;width:-moz-fit-content;width:fit-content}
+.gx-h .a{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;font-size:1.06em;color:var(--ink);
+  opacity:calc(var(--a,1)*var(--ea,0));filter:blur(calc((1 - var(--ea,0))*12px));transform:translateY(calc((1 - var(--ea,0))*8px))}
+.gx-h .b{font-family:var(--sans);letter-spacing:-.05em;font-size:.86em;margin-top:.06em;padding-right:.08em;
+  opacity:var(--eb,0);transform:translateY(calc((1 - var(--eb,0))*14px));
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--lit,0)*160% - 60%),rgba(0,0,0,.15) calc(var(--lit,0)*160%));mask-image:linear-gradient(90deg,#000 calc(var(--lit,0)*160% - 60%),rgba(0,0,0,.15) calc(var(--lit,0)*160%))}
+.gx-h .b em{font-style:normal;color:var(--red)}
+/* the mark's place, beside the line. The moving mark's module draws in a square stage around it, soft at its edge,
+   so the page's own background is all there is around it; without the module the place is empty */
+.gx-mark{position:absolute;right:calc(var(--W)*.085);top:50%;width:clamp(118px,10.4vw,266px);aspect-ratio:1/1;transform:translateY(-34%);pointer-events:none;opacity:var(--em,0)}
+.gx-mst{position:absolute;left:50%;top:50%;width:250%;height:250%;transform:translate(-50%,-50%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);mask-image:radial-gradient(closest-side,#000 68%,transparent 100%)}
+
+.gx-stage{position:relative;z-index:1;margin-top:clamp(24px,4.6vh,58px)}
+.gx-probe{position:absolute;left:0;top:0;width:1px;height:var(--bh);visibility:hidden;pointer-events:none}
+.gx-fxs{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:calc(1 - var(--xo,0))}
+.gx-fxs i{position:absolute;left:0;top:0;display:block}
+
+/* the box (the source's pill): as wide as a goal needs, not as wide as the screen */
+.gx-box{position:relative;z-index:3;display:flex;align-items:center;width:var(--pill);min-height:var(--bh);padding-right:calc(var(--bh)*.11);
+  border:1px solid color-mix(in srgb,var(--red) calc(var(--warm,0)*100%),var(--gl-line));border-radius:calc(var(--bh)*.5);background:var(--field);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .35s;
+  opacity:var(--ebx,0);transform:translateY(calc((1 - var(--ebx,0))*10px))}
+.gx-box:focus-within{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 16%,transparent)}
+.gx-field{flex:1;min-width:0;display:grid;align-items:center}
+.gx-field>*{grid-area:1/1;min-width:0}
+.gx-box textarea,.gx-type{display:block;margin:0;font-family:inherit;font-size:clamp(17px,1.62vw,28px);font-weight:400;line-height:1.25;letter-spacing:-.02em;color:var(--ink);
+  padding:calc((var(--bh) - 1.25em)/2 - 1px) 14px calc((var(--bh) - 1.25em)/2 - 1px) calc(var(--bh)*.5)}
+.gx-box textarea{width:100%;background:none;border:0;outline:0;resize:none;overflow:hidden;caret-color:var(--red)}
+.gx-box textarea::placeholder{color:var(--faint);transition:color .28s}
+.gx-type{pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere;opacity:calc(1 - var(--xo,0))}
+.gx-box:not(.demo) .gx-type{visibility:hidden}
+.gx-box.demo.typing textarea::placeholder{color:transparent}
+.gx-caret{display:inline-block;width:2px;height:1.02em;margin-left:3px;vertical-align:-.16em;background:var(--red);opacity:var(--co,0)}
+.gx-box button{flex:none;height:calc(var(--bh)*.78);padding:0 calc(var(--bh)*.42);border:0;border-radius:999px;background:var(--red);color:#fff;font-size:clamp(15px,1.12vw,20px);font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:filter .2s}
+.gx-box button:hover{filter:brightness(1.1)}
+.gx-box button:active{transform:scale(.96)}
+
+/* under the box: what this example is, and the next one */
+.gx-under{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;width:var(--pill);height:clamp(64px,8.4vh,100px);padding:clamp(11px,1.3vh,16px) calc(var(--bh)*.11) 0 calc(var(--bh)*.5)}
+.gx-tag{margin:0;padding-top:5px;font-size:clamp(12.5px,.62vw,14.5px);line-height:1.4;color:var(--faint);opacity:calc(var(--et,0)*(1 - var(--xo,0)));transform:translateY(calc((1 - var(--et,0))*6px))}
+.gx-next{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:clamp(12px,.58vw,13.5px);font-weight:500;letter-spacing:.02em;color:var(--soft);white-space:nowrap;transition:border-color .25s,color .25s;
+  opacity:var(--eu,0);transform:translateY(calc((1 - var(--eu,0))*8px))}
+.gx-next:hover{border-color:var(--red);color:var(--ink)}
+.gx-next i{font-style:normal;display:inline-block;margin-left:.5em;color:var(--red);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.gx-next:hover i{transform:translateX(3px)}
+
+/* the five: a glass terminal while it waits, a step on the line once the goal has passed.
+   The change is one movement of the same thing: the glass folds into the line it hangs from, its corner tightens into the ring,
+   and the terminal's words give way, in place, to the step's (--fm fold, --to terminal's words, --si step's words) */
+.gx-row{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:left;opacity:calc(1 - var(--xo,0));transform:translateY(calc(var(--xo,0)*8px))}
+.gx-cell{position:relative;display:grid;min-width:0;opacity:var(--e,0);transform:translateY(calc((1 - var(--e,0))*12px))}
+.gx-cell>.gx-shell,.gx-cell>.gx-step{grid-area:1/1;min-width:0}
+.gx-shell{position:relative;align-self:start;margin-right:var(--gap);min-height:clamp(82px,6.1vw,120px);padding:clamp(11px,.82vw,16px) clamp(13px,.94vw,18px) clamp(9px,.72vw,14px);font-family:var(--mono)}
+.gx-glass{position:absolute;left:0;top:0;right:0;height:calc((1 - var(--fm,0))*100%);min-height:1px;box-sizing:border-box;
+  border:1px solid var(--gl-line);border-radius:calc((1 - var(--fm,0))*clamp(12px,.7vw,14px));background:var(--field);opacity:calc(1 - var(--fz,0))}
+.gx-shell .lb,.gx-shell .tx{position:relative;opacity:var(--to,1);filter:blur(calc((1 - var(--to,1))*4px));transform:translateY(calc((1 - var(--to,1))*-5px))}
+.gx-shell .lb{display:block;font-size:clamp(12px,.66vw,14px);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-shell .tx{display:block;margin-top:clamp(5px,.36vw,8px);font-size:clamp(14.5px,.94vw,19px);line-height:1.35;color:color-mix(in srgb,var(--ink) 80%,transparent);font-variant-numeric:tabular-nums}
+.gx-shell .tx b{font-weight:400}
+.gx-cur{font-style:normal;margin-left:2px;color:var(--red);animation:gxblink 1.5s steps(1) infinite;animation-delay:calc(var(--i)*-.33s)}
+@keyframes gxblink{0%,58%{opacity:1}59%,100%{opacity:.12}}
+.gx-step{padding:clamp(14px,1vw,20px) var(--gap) 2px 0;opacity:var(--si,0);filter:blur(calc((1 - var(--si,0))*5px));transform:translateY(calc((1 - var(--si,0))*7px))}
+.gx-step span{display:block}
+.gx-step .lb{font-size:clamp(10.5px,.58vw,13px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.gx-step .tx{margin-top:clamp(5px,.36vw,8px);min-height:var(--txh,0px);font-size:clamp(15.5px,1.02vw,21px);line-height:1.3;font-weight:500;letter-spacing:-.012em;text-wrap:balance;color:color-mix(in srgb,var(--ink) calc(var(--on,0)*100%),var(--soft))}
+.gx-step .st{margin-top:clamp(5px,.36vw,8px);min-height:1.45em;font-size:clamp(12.5px,.74vw,15.5px);color:var(--faint);opacity:var(--so,0);transform:translateY(calc((1 - var(--so,0))*5px))}
+.gx-cell.done .gx-step .st{color:var(--soft)}
+.gx-cell.now .gx-step .st{color:var(--red);font-weight:600}
+/* the ring that seats a step on the line (the source's .gc::before, .now, .done) */
+.gx-ring{position:absolute;z-index:3;left:calc(var(--ring)/-2 + .5px);top:calc(var(--ring)/-2 + .5px);width:var(--ring);height:var(--ring);border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--red) calc(max(var(--h,0),var(--d,0),var(--n,0))*100%),var(--faint));
+  background:color-mix(in srgb,var(--red) calc(max(var(--d,0)*.4,var(--n,0))*100%),var(--bg));
+  box-shadow:0 0 14px color-mix(in srgb,var(--red) calc(max(var(--n,0),var(--h,0)*.7)*100%),transparent);transform:scale(var(--f,0))}
+.gx-ring.pulse::after{content:"";position:absolute;inset:-1px;border-radius:50%;animation:gxpulse 2.1s ease-out 20}
+@keyframes gxpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}70%,100%{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 0%,transparent)}}
+
+/* the line, and the light that draws it */
+.gx-stem,.gx-line{background:var(--gl-line)}
+.gx-red{background:var(--red);box-shadow:0 0 10px var(--red)}
+.gx-tail{border-radius:2px}
+.gx-tail::after{content:"";position:absolute;inset:-3px;background:inherit;filter:blur(5px);opacity:.75}
+.gx-pt{width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:color-mix(in srgb,var(--red) 45%,#fff);
+  box-shadow:0 0 10px 2px color-mix(in srgb,var(--red) 80%,transparent),0 0 34px 9px color-mix(in srgb,var(--red) 30%,transparent)}
+html[data-bg=paper] .gx-pt,html[data-bg=white] .gx-pt{background:var(--red);box-shadow:0 0 9px 1px color-mix(in srgb,var(--red) 50%,transparent),0 0 30px 8px color-mix(in srgb,var(--red) 16%,transparent)}
+
+/* the one step that needs him: the question hangs from it by one straight thread (--th = how far the thread has grown) */
+.gx-zone{grid-column:2/-1;grid-row:2;min-width:0;margin-top:clamp(14px,2.6vh,34px);min-height:clamp(196px,17.5vh,226px);--zg:clamp(8px,1.6vh,22px)}
+.gx-zin{position:relative;padding-left:clamp(16px,1.1vw,22px)}
+.gx-zin::before{content:"";position:absolute;left:0;top:calc(var(--zg)*-1);width:1px;height:calc((100% + var(--zg))*var(--th,0));
+  background:linear-gradient(180deg,var(--red),color-mix(in srgb,var(--red) 55%,transparent) 70%,transparent)}
+.gx-zin>*,.gx-card>*{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*10px))}
+.gx-zin>.gx-card{opacity:1;transform:none}
+.gx-cnt{margin:0;font-family:var(--serif);font-size:clamp(21px,2vw,32px);line-height:1.15;color:var(--soft);text-wrap:balance}
+.gx-cnt b{font-weight:400;color:var(--ink)}
+.gx-card .t{margin:.75em 0 0;font-size:clamp(17px,1.38vw,23px);font-weight:500;letter-spacing:-.022em;line-height:1.25}
+.gx-card .q{margin:.3em 0 0;max-width:46em;font-size:clamp(14px,1.02vw,16.5px);font-weight:300;line-height:1.4;color:var(--soft)}
+.gx-card .ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gx-card .ops button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:none;border:1px solid var(--line);border-radius:16px;padding:11px 18px;font-size:clamp(14.5px,1.05vw,17px);font-weight:500;letter-spacing:-.01em;
+  opacity:var(--bo,0);transform:translateY(calc((1 - var(--bo,0))*8px));transition:border-color .2s,background .35s,color .3s,filter .4s}
+.gx-card .ops{opacity:1!important;transform:none!important}
+.gx-card .ops button small{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--red);transition:color .3s}
+.gx-card .ops button.pk{border-color:var(--red)}
+.gx-card .ops button:hover{border-color:var(--red)}
+.gx-card .ops.done button{filter:opacity(.28);pointer-events:none}
+.gx-card .ops.done button.ch{filter:none;background:var(--red);border-color:var(--red);color:#fff}
+.gx-card .ops.done button.ch small{color:#fff}
+.gx-note{margin:14px 0 0;font-size:12.5px;color:var(--faint)}
+.gx-note:empty{display:none}
+.gx-join .say{margin-left:0;margin-top:18px}
+.gx-join .tiny,.gx-join .askq,.gx-join .said,.gx-join .rsaid,.gx-join .onlist{text-align:left;margin-left:0}
+
+/* a phone, made for a phone: the line runs down the left edge and the five rows have one height. The question is a sheet of the
+   same glass that opens from under the step that needs him, over the steps that come later (their rings stay in sight on the line);
+   his tap closes it and they are there again. The list never moves, nothing is pushed, nothing is cut. After his tap, what comes
+   next sits under the list, in room kept for it from the start */
+@media (max-width:860px){
+  .gx{--W:calc(100vw - 40px);--bh:54px;--ring:9px;--pill:100%;align-items:flex-start;padding:68px 0 20px}
+  .gx-wrap{transform:none}
+  .gx-h{font-size:35px}
+  .gx-mark{right:1px;width:70px;transform:translateY(-50%)}
+  .gx-stage{margin-top:18px}
+  .gx-box{border-radius:27px}
+  .gx-box textarea,.gx-type{font-size:16px;line-height:1.2;padding:11px 8px 11px 22px;min-height:calc(2.4em + 22px)}
+  .gx-box button{padding:0 16px;font-size:15px}
+  .gx-under{height:auto;min-height:0;align-items:center;gap:10px;padding:9px 0 12px 22px}
+  .gx-tag{font-size:11.5px;line-height:1.35;padding-top:0;flex:1 1 0;min-width:0}
+  .gx-next{padding:5px 11px;font-size:12px}
+  .gx-row{grid-template-columns:minmax(0,1fr);padding-bottom:var(--keep,0px)}
+  .gx-cell{grid-column:1;height:var(--rowh,auto)}
+  .gx-shell{align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin:0 0 7px;min-height:0;padding:0 12px 0 22px}
+  .gx-glass{right:auto;bottom:0;height:auto;min-height:0;width:calc((1 - var(--fm,0))*100%);min-width:1px;border-radius:calc((1 - var(--fm,0))*10px)}
+  .gx-shell .lb{font-size:11px}
+  .gx-shell .tx{margin-top:1px;font-size:13.5px}
+  .gx-step{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-content:start;padding:8px 0 0 22px}
+  .gx-step .lb{grid-area:1/1;font-size:10.5px;line-height:15px}
+  .gx-step .st{grid-area:1/2;margin:0;min-height:0;font-size:12px;line-height:15px;text-align:right}
+  .gx-step .tx{grid-area:2/1/3/3;margin-top:1px;min-height:0;font-size:15px;line-height:1.27}
+  .gx-ring{top:calc(16.5px - var(--ring)/2)}
+  .gx-zone{position:absolute;grid-area:auto;z-index:4;left:22px;right:0;top:var(--zt,0px);margin:0;min-height:0;border:1px solid var(--gl-line);border-radius:14px;
+    background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    -webkit-clip-path:inset(0 0 calc((1 - var(--zo,0))*100%) 0 round 14px);clip-path:inset(0 0 calc((1 - var(--zo,0))*100%) 0 round 14px);opacity:min(1,calc(var(--zo,0)*8))}
+  .gx-zin{padding:13px 14px 14px}
+  .gx-zin::before{display:none}
+  .gx-zone.gx-aft{position:relative;grid-column:1;grid-row:6;left:auto;top:auto;min-height:var(--keep,0px);border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-clip-path:none;clip-path:none;opacity:1}
+  .gx-row.gx-aft{padding-bottom:0}
+  .gx-zone.gx-aft .gx-zin{padding:8px 0 0 22px}
+  .gx-cnt{font-size:20px}
+  .gx-card .t{margin-top:.55em;font-size:16px}
+  .gx-card .q{font-size:13.5px}
+  .gx-card .ops{flex-direction:column;gap:6px;margin-top:11px}
+  .gx-card .ops button{width:100%;gap:2px;padding:9px 14px;border-radius:13px;font-size:14px}
+  .gx-card .ops button small{font-size:11.5px}
+  .gx-note{margin-top:10px}
+}
+/* v7 (5 Dec): a wide screen, sized for the screen. Same scene, same order, same words; nothing here reaches a phone (860 px and under: round six, as it was).
+   One unit, --u, is the smaller of a hundredth of the width and 1.75 hundredths of the height: every size of the stage is a number of them, so the whole stage
+   grows and shrinks with the window as one thing (2560 x 1290: u = 22.6 px, the stage 2122 px wide; 1440 x 900: u = 14.4 px, the stage 1267 px wide).
+   The mark grows with it; its travel is paced by its size in gx7.js, so no piece moves more px in a frame than in round six. */
+@media (min-width:861px){
+  .gx{--u:min(1vw,1.75vh);--W:min(calc(var(--u)*94),88vw);--bh:clamp(58px,calc(var(--u)*4.9),132px);--gap:clamp(10px,calc(var(--u)*.8),24px);--ring:clamp(9px,calc(var(--u)*.52),14px);--pill:60%;
+    --mk:clamp(150px,calc(var(--u)*14.5),400px);
+    padding:clamp(72px,calc(var(--u)*4.4),112px) 0 clamp(56px,calc(var(--u)*3.2),88px)}
+  .gx-h{font-size:clamp(40px,calc(var(--u)*6),172px)}
+  .gx-mark{right:calc(var(--W)*.19 - var(--mk)/2);width:var(--mk);transform:translateY(-27%)}
+  .gx-stage{margin-top:clamp(24px,calc(var(--u)*2.5),70px)}
+  .gx-box textarea,.gx-type{font-size:clamp(17px,calc(var(--u)*1.58),44px);padding-right:calc(var(--u)*.7)}
+  .gx-box button{font-size:clamp(15px,calc(var(--u)*1.15),32px)}
+  .gx-under{gap:calc(var(--u)*1.2);height:clamp(60px,calc(var(--u)*4.3),120px);padding-top:clamp(10px,calc(var(--u)*.72),20px)}
+  .gx-tag{padding-top:calc(var(--u)*.24);font-size:clamp(13px,calc(var(--u)*.8),22px)}
+  .gx-next{padding:calc(var(--u)*.3) calc(var(--u)*.82);font-size:clamp(12.5px,calc(var(--u)*.74),20px)}
+  /* the five: a terminal as tall as the step it becomes, so the row keeps one height through the change */
+  .gx-shell{align-self:stretch;min-height:clamp(86px,calc(var(--u)*6.4),180px);padding:clamp(11px,calc(var(--u)*1),28px) clamp(13px,calc(var(--u)*1.1),30px) clamp(9px,calc(var(--u)*.8),22px)}
+  .gx-glass{border-radius:calc((1 - var(--fm,0))*clamp(12px,calc(var(--u)*.75),20px))}
+  .gx-shell .lb{font-size:clamp(12px,calc(var(--u)*.78),21px)}
+  .gx-shell .tx{margin-top:calc(var(--u)*.45);font-size:clamp(14.5px,calc(var(--u)*1.12),31px)}
+  .gx-step{padding-top:clamp(14px,calc(var(--u)*1.1),30px)}
+  .gx-step .lb{font-size:clamp(10.5px,calc(var(--u)*.66),18px)}
+  .gx-step .tx{margin-top:calc(var(--u)*.42);font-size:clamp(15.5px,calc(var(--u)*1.22),34px)}
+  .gx-step .st{margin-top:calc(var(--u)*.42);font-size:clamp(12.5px,calc(var(--u)*.86),24px)}
+  .gx-zone{margin-top:clamp(14px,calc(var(--u)*1.4),40px);min-height:clamp(196px,calc(var(--u)*12),330px);--zg:clamp(8px,calc(var(--u)*.9),26px)}
+  .gx-zin{padding-left:clamp(16px,calc(var(--u)*1.2),34px)}
+  .gx-cnt{font-size:clamp(21px,calc(var(--u)*2.05),58px)}
+  .gx-card .t{font-size:clamp(17px,calc(var(--u)*1.45),40px)}
+  .gx-card .q{font-size:clamp(14px,calc(var(--u)*1.02),28px)}
+  .gx-card .ops{gap:clamp(10px,calc(var(--u)*.62),18px);margin-top:clamp(13px,calc(var(--u)*.9),26px)}
+  .gx-card .ops button{gap:calc(var(--u)*.16);padding:clamp(9px,calc(var(--u)*.62),18px) clamp(16px,calc(var(--u)*1.05),30px);border-radius:clamp(14px,calc(var(--u)*.9),26px);font-size:clamp(14.5px,calc(var(--u)*1.02),28px)}
+  .gx-card .ops button small{font-size:clamp(12px,calc(var(--u)*.72),20px)}
+  .gx-note{margin-top:calc(var(--u)*.7);font-size:clamp(12.5px,calc(var(--u)*.68),18px)}
+  /* what comes after his tap: the page's own waitlist block, at the stage's size */
+  .gx-join .askq{font-size:clamp(16px,calc(var(--u)*1.25),34px)}
+  .gx-join .say{width:min(100%,calc(var(--u)*30));margin-top:clamp(16px,calc(var(--u)*1),28px);padding:clamp(6px,calc(var(--u)*.36),10px)}
+  .gx-join .say input{padding:clamp(11px,calc(var(--u)*.62),18px) clamp(16px,calc(var(--u)*1),28px);font-size:clamp(16px,calc(var(--u)*.98),27px)}
+  .gx-join .say button{padding:clamp(12px,calc(var(--u)*.66),19px) clamp(20px,calc(var(--u)*1.15),32px);font-size:clamp(15px,calc(var(--u)*.92),25px)}
+  .gx-join .tiny,.gx-join .onlist{font-size:clamp(13.5px,calc(var(--u)*.74),20px)}
+  /* one thing leaving for the next: the five stay. A step unfolds back into its waiting terminal (gx7.js); only what no longer holds, the question and the line, goes out */
+  .gx-row{opacity:1;transform:none}
+  .gx-cell{opacity:calc(var(--e,0)*(1 - var(--xo,0)*var(--lv,1)))}
+  .gx-zone{opacity:calc(1 - var(--xo,0));transform:translateY(calc(var(--xo,0)*8px))}
+}
+@media (prefers-reduced-motion:reduce){.gx *{transition:none!important;animation:none!important}}
+
+.kick{margin:0;font-size:12.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+
+/* v3, kept: the founder's week, in the accepted page's own form (landing-1/src.html, 29 Nov) */
+.wk3{max-width:1080px;margin:0 auto;padding:12vh clamp(20px,4vw,56px) 12vh;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.wk3 .pain{margin:0 0 .2em;font-size:clamp(21px,2.2vw,36px)}
+.wk3 h2{font-size:clamp(34px,4.4vw,72px);letter-spacing:-.05em;line-height:1.02}
+.wk3 h2 em{font-style:normal;color:var(--red)}
+.wk3 .lead{margin:.7em 0 0;max-width:36em;color:var(--soft);font-weight:300;font-size:clamp(16px,1.3vw,20px);line-height:1.4}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,1.2vw,18px);align-items:end;height:clamp(180px,30vh,330px);margin-top:clamp(50px,8vh,80px);position:relative}
+.bars div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bars b{display:block;width:100%;border-radius:8px 8px 2px 2px;background:color-mix(in srgb,var(--ink) 22%,transparent);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bars div.pg b{background:var(--red)}
+.bars em{font-style:normal;font-size:clamp(12px,1.15vw,17px);font-weight:600;margin-bottom:.3em;letter-spacing:-.02em}
+.bars small{position:absolute;top:100%;margin-top:.5em;font-size:12px;color:var(--faint);white-space:nowrap}
+.bars .cut{position:absolute;margin:0;top:-26px;bottom:0;border-left:1px dashed var(--red);opacity:.85}
+.bars .cut span{position:absolute;left:8px;top:-2px;font-size:12.5px;color:var(--red);white-space:nowrap;font-weight:500}
+.pfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,48px);margin-top:clamp(50px,7vh,72px)}
+.pfacts b{display:block;font-size:clamp(28px,3.4vw,54px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.pfacts b em{font-style:normal;color:var(--red);font-size:.5em;letter-spacing:0;margin:0 .15em}
+.pfacts span{display:block;margin-top:.5em;color:var(--soft);font-size:clamp(13px,1vw,15.5px);line-height:1.35}
+.wk3 .note{margin:clamp(24px,4vh,40px) 0 0;font-size:12.5px;color:var(--faint);max-width:52em}
+@media (max-width:560px){
+  .bars{gap:5px}.bars em{font-size:11px}.bars small{font-size:10px}.bars .cut span{font-size:10.5px}
+  .pfacts{gap:10px}.pfacts b{font-size:26px}.pfacts span{font-size:11.5px}.wk3 .note{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.bars b{transition:none}}
+
 /* the end */
 .end{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px 30px}
 .end .mk{width:min(34vh,62vw)}
@@ -301,6 +559,12 @@ body.talking main{opacity:0;pointer-events:none}
   .cue,.q .caret,.reply .caret{animation:none}
 }
 </style>
+<style>#dev{display:none!important}</style><meta property="og:site_name" content="Roxas">
+<meta property="og:image" content="https://heyroxas.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roxas">
+<meta name="twitter:image" content="https://heyroxas.com/og.png">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -327,6 +591,41 @@ body.talking main{opacity:0;pointer-events:none}
     </div>
     <span class="cue" id="cue" aria-hidden="true"></span>
   </div>
+</section>
+
+<section class="gx" id="gx">
+  <div class="gx-wrap" id="gx-wrap">
+    <div class="gx-head">
+      <h2 class="gx-h"><span class="a" id="gx-a"></span><span class="b" id="gx-b"></span></h2>
+      <div class="gx-mark" id="gx-mark" aria-hidden="true"><div class="gx-mst" id="gx-mst"></div></div>
+    </div>
+    <div class="gx-stage" id="gx-stage">
+      <i class="gx-probe" id="gx-probe" aria-hidden="true"></i>
+      <div class="gx-fxs" id="gx-fxs" aria-hidden="true"></div>
+      <div class="gx-box" id="gx-box">
+        <div class="gx-field" id="gx-field"><textarea id="gx-in" rows="1" maxlength="140" autocomplete="off" spellcheck="false" enterkeyhint="go"></textarea><div class="gx-type" id="gx-type" aria-hidden="true"><span id="gx-typed"></span><i class="gx-caret"></i></div></div>
+        <button type="button" id="gx-go"></button>
+      </div>
+      <div class="gx-under" id="gx-under"><p class="gx-tag" id="gx-tag"></p><button type="button" class="gx-next" id="gx-next"></button></div>
+      <div class="gx-row" id="gx-row">
+        <div class="gx-zone" id="gx-zone"><div class="gx-zin" id="gx-zin">
+          <p class="gx-cnt" id="gx-cnt"></p>
+          <div class="gx-card" id="gx-card"></div>
+          <p class="gx-note" id="gx-note"></p>
+          <div class="join gx-join" id="gx-join" data-join hidden></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wk3" id="wk3">
+  <p class="pain" id="wk-p"></p>
+  <h2 id="wk-h"></h2>
+  <p class="lead" id="wk-l"></p>
+  <div class="bars" id="wk-bars"></div>
+  <div class="pfacts" id="wk-f"></div>
+  <p class="note" id="wk-n"></p>
 </section>
 
 <section class="ways" id="ways">
@@ -369,17 +668,18 @@ body.talking main{opacity:0;pointer-events:none}
   <div class="dg" id="dg"></div>
 </section>
 
-<section class="more" id="more">
-  <h2 id="m-h"></h2>
-  <div id="m-list"></div>
-</section>
-
 <section class="end" id="end">
   <div class="mk" data-mark="end"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#kid"/></svg></div>
   <h2 class="big"><span class="dream" id="e-l1"></span><span class="real" id="e-l2"></span></h2>
   <div class="join" data-join></div>
+  <p class="sub" id="e-sub"></p>
 </section>
-<footer><span>&copy; 2026 Roxas</span><nav><a href="/privacy.html" id="ft-p"></a><a href="https://x.com/HeyRoxasAI" rel="noopener">X</a><a href="mailto:support@heyroxas.com" id="ft-c"></a></nav></footer>
+
+<section class="more" id="more">
+  <h2 id="m-h"></h2>
+  <div id="m-list"></div>
+</section>
+<footer><span>&copy; 2026 Roxas<span id="ft-u"></span></span><nav><a href="/privacy.html" id="ft-p"></a><a href="https://x.com/HeyRoxasAI" rel="noopener">X</a><a href="mailto:support@heyroxas.com" id="ft-c"></a></nav></footer>
 </main>
 
 <div class="talk" id="talk" role="dialog" aria-modal="true" aria-label="Roxas">
@@ -603,7 +903,8 @@ var CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- words ---------- */
 var T={
 EN:{
- A:{l1:'You dream it.',l2:'Roxas makes<br class="m"> it <em>real</em>.',sub:'Say it once, anywhere. Roxas remembers, does the work, and wakes up sharper.'},
+ A:{l1:'Say your goal once.',l2:'Roxas moves it<br class="m"> <em>every day</em>.',sub:'On the Claude subscription you already pay for. You wake up to work done, and one tap from you.'},
+ endL1:'You dream it.',endL2:'Roxas makes<br class="m"> it <em>real</em>.',endSub:'Roxas is the endgame.',upd:' · Updates and newer versions: daily',
  B:{l1:'You say it.',l2:'Roxas gets<br class="m"> it <em>done</em>.',sub:'A thought, a voice note, a line in a chat. No app to open. It lands and gets done.'},
  beats:[['Say it <em>once</em>.','A thought, a voice note, a line in a chat. Roxas keeps it, in the right place. You never say it twice.','“I said it, and then it got lost.”'],
         ['It gets <em>done</em>.','Roxas does the work with its own agents and tells you when it is done. What cannot be undone waits for your yes.','“I spend my day carrying things from one AI tool to the next.”'],
@@ -611,19 +912,23 @@ EN:{
         ['It wakes up <em>sharper</em>.','You wake up to work done, and one to three decisions. Every morning it knows you a little better.','“Every morning starts with finding where I left off.”']],
  waysP:'“I am the memory of all my AI tools.”',
  team:'When two people on your team use it, Roxas becomes the team’s memory.',
- waysH:'One app for <em>everything</em>.',waysL:'One feed of everything that needs you, on your phone and your computer. Most of it is already done when you open it.',
+ waysH:'Said once.<br>Done by <em>morning</em>.',waysL:'One line, said once. By morning two things are done, and one waits for your tap.',
  later2:'Later: Hey Roxas, a small device you wear.',
- feed:[{tag:'Done',src:'You said it',title:'What you said is done.',sub:'Nothing you say gets lost.'},
-       {tag:'Waits on you',src:'Your yes',title:'What waits on you: one decision.',acts:[['Roxas’ pick','pick'],['Change','']]},
-       {tag:'Overnight',src:'Your agents',title:'Your agents’ night: finished.',sub:'What each one made, in one line.'},
-       {tag:'Learned last night',src:'Your week',title:'What it learned about how you work.',sub:'So you stop explaining yourself.'}],
+ feed:[{tag:'Said once',src:'Your goal',q:'“First hundred people on my waitlist.”'},
+       {tag:'Done',src:'Overnight',title:'The waitlist form was saving some answers twice. Fix written.'},
+       {tag:'Done',src:'Overnight',title:'Your 30-second launch video: the script is written.'},
+       {tag:'Waits on you',src:'One tap',title:'Your sign-up page is built three ways. Which one goes live?',acts:[['The proof first · Roxas’ pick · 60%','pick'],['The story','']]}],
  lit:2,
  rungs:['Listens','Suggests','Drafts','Acts and tells you','Runs it'],rungL:'It earns each step by getting you right.',
  aiP:'“I already pay for AI. It still waits for me to type.”',aiH:'The AI you already pay for, put to <em>work</em>.',
  aiL:'Roxas connects once to your Claude subscription, the one you already pay for, and it starts finishing things: replies drafted, things booked, work done while you sleep. No second AI bill. ChatGPT, API keys and local models are next.',
  aiN:[['Claude subscription','now'],['ChatGPT subscription','next'],['API key','next'],['Local model','next']],
  moreH:'More, if you want it.',
- more:[['What does Roxas do in a day?','You say things as they come: a thought, a voice note, a line in a chat. Roxas keeps each one, does what it can with its own agents, and brings you only what needs you: a reply to send, a decision, a thing it finished. At night it goes over the day and learns how you work.'],
+ more:[['Is it just Claude Code?','Claude Code waits for you to type. Roxas keeps your goal, works it on that same subscription, and comes back with it done.'],
+       ['Is it private?','It runs on your own computer and uses only what you allow. What cannot be undone, like sending a message or paying, waits for your yes.'],
+       ['Why pay for it?','What if it stops being trial and error? Your AI stays on the plan you already have. Price at launch.'],
+       ['Should an AI decide for me?','No. It brings you its pick and waits for your tap. It earns each step by getting you right.']],
+ moreOld:[['What does Roxas do in a day?','You say things as they come: a thought, a voice note, a line in a chat. Roxas keeps each one, does what it can with its own agents, and brings you only what needs you: a reply to send, a decision, a thing it finished. At night it goes over the day and learns how you work.'],
        ['Is it another chatbot?','No. A chatbot waits for you to type and has forgotten you by tomorrow. Roxas keeps what you said, does the work, and comes back with it done.'],
        ['Do I have to pay for another AI?','No. Roxas works with the Claude subscription you already pay for. ChatGPT, API keys and local models are next.'],
        ['What can it see?','Only what you allow. You choose what it connects to, and you can switch any of it off. What cannot be undone, like sending a message or paying, waits for your yes.'],
@@ -651,7 +956,8 @@ EN:{
  ql:'“',qr:'”'
 },
 ES:{
- A:{l1:'Tú lo sueñas.',l2:'Roxas lo hace<br class="m"> <em>real</em>.',sub:'Dilo una vez, donde sea. Roxas lo recuerda, hace el trabajo y despierta más afilado.'},
+ A:{l1:'Di tu meta una vez.',l2:'Roxas la mueve<br class="m"> <em>cada día</em>.',sub:'Con la suscripción de Claude que ya pagas. Te despiertas con el trabajo hecho, y un toque tuyo.'},
+ endL1:'Tú lo sueñas.',endL2:'Roxas lo hace<br class="m"> <em>real</em>.',endSub:'Roxas es el endgame.',upd:' · Actualizaciones y versiones nuevas: diarias',
  B:{l1:'Tú lo dices.',l2:'Roxas lo <em>hace</em>.',sub:'Una idea, una nota de voz, una línea en un chat. Sin abrir ninguna app. Llega y se hace.'},
  beats:[['Dilo <em>una vez</em>.','Una idea, una nota de voz, una línea en un chat. Roxas lo guarda, en su lugar. Nunca lo dices dos veces.','«Lo dije, y se perdió.»'],
         ['Y se <em>hace</em>.','Roxas hace el trabajo con sus propios agentes y te avisa cuando está listo. Lo que no se puede deshacer espera tu sí.','«Me paso el día llevando cosas de una herramienta de IA a otra.»'],
@@ -659,19 +965,23 @@ ES:{
         ['Despierta más <em>afilado</em>.','Te despiertas con el trabajo hecho y de una a tres decisiones. Cada mañana te conoce un poco mejor.','«Cada mañana empieza buscando dónde me quedé.»']],
  waysP:'«Soy la memoria de todas mis herramientas de IA.»',
  team:'Cuando dos personas de tu equipo lo usan, Roxas se vuelve la memoria del equipo.',
- waysH:'Una sola app para <em>todo</em>.',waysL:'Todo lo que te necesita, en un solo lugar: tu teléfono y tu computadora. Casi todo ya está hecho cuando la abres.',
+ waysH:'Dicho una vez.<br>Hecho al <em>amanecer</em>.',waysL:'Una línea, dicha una vez. Al amanecer, dos cosas están hechas y una espera tu toque.',
  later2:'Después: Hey Roxas, un aparato pequeño que llevas puesto.',
- feed:[{tag:'Hecho',src:'Lo dijiste',title:'Lo que dijiste está hecho.',sub:'Nada de lo que dices se pierde.'},
-       {tag:'Espera por ti',src:'Tu sí',title:'Lo que espera por ti: una decisión.',acts:[['Lo que elegiría Roxas','pick'],['Cambiar','']]},
-       {tag:'De noche',src:'Tus agentes',title:'La noche de tus agentes: terminada.',sub:'Lo que hizo cada uno, en una línea.'},
-       {tag:'Lo aprendió anoche',src:'Tu semana',title:'Lo que aprendió de cómo trabajas.',sub:'Para que dejes de explicarte.'}],
+ feed:[{tag:'Dicho una vez',src:'Tu meta',q:'«Las primeras cien personas en mi lista.»'},
+       {tag:'Hecho',src:'De noche',title:'El formulario de la lista guardaba algunas respuestas dos veces. Arreglo escrito.'},
+       {tag:'Hecho',src:'De noche',title:'Tu video de lanzamiento de 30 segundos: el guion está escrito.'},
+       {tag:'Espera por ti',src:'Un toque',title:'Tu página de registro está hecha de tres formas. ¿Cuál sale?',acts:[['La prueba primero · elige Roxas · 60%','pick'],['La historia','']]}],
  lit:2,
  rungs:['Escucha','Sugiere','Redacta','Actúa y te avisa','Lo lleva solo'],rungL:'Se gana cada paso acertando contigo.',
  aiP:'«Ya pago una IA. Y sigue esperando a que yo escriba.»',aiH:'La IA que ya pagas, puesta a <em>trabajar</em>.',
  aiL:'Roxas se conecta una vez a tu suscripción de Claude, la que ya pagas, y empieza a terminar cosas: respuestas redactadas, citas reservadas, trabajo hecho mientras duermes. Sin una segunda cuenta de IA. Después vienen ChatGPT, las claves de API y los modelos locales.',
  aiN:[['Suscripción de Claude','ahora'],['Suscripción de ChatGPT','después'],['Clave de API','después'],['Modelo local','después']],
  moreH:'Más, si quieres.',
- more:[['¿Qué hace Roxas en un día?','Dices las cosas como vienen: una idea, una nota de voz, una línea en un chat. Roxas guarda cada una, hace lo que puede con sus propios agentes y te trae solo lo que te necesita: una respuesta por enviar, una decisión, algo que terminó. De noche repasa el día y aprende cómo trabajas.'],
+ more:[['¿Es solo Claude Code?','Claude Code espera a que escribas. Roxas guarda tu meta, la trabaja con esa misma suscripción y vuelve con eso hecho.'],
+       ['¿Es privado?','Corre en tu propia computadora y usa solo lo que tú permites. Lo que no se puede deshacer, como enviar un mensaje o pagar, espera tu sí.'],
+       ['¿Por qué pagarlo?','¿Y si deja de ser prueba y error? Tu IA sigue en el plan que ya tienes. Precio al lanzamiento.'],
+       ['¿Una IA debería decidir por mí?','No. Te trae lo que elegiría y espera tu toque. Se gana cada paso acertando contigo.']],
+ moreOld:[['¿Qué hace Roxas en un día?','Dices las cosas como vienen: una idea, una nota de voz, una línea en un chat. Roxas guarda cada una, hace lo que puede con sus propios agentes y te trae solo lo que te necesita: una respuesta por enviar, una decisión, algo que terminó. De noche repasa el día y aprende cómo trabajas.'],
        ['¿Es otro chatbot?','No. Un chatbot espera a que escribas y mañana ya te olvidó. Roxas guarda lo que dijiste, hace el trabajo y vuelve con eso hecho.'],
        ['¿Tengo que pagar otra IA?','No. Roxas funciona con la suscripción de Claude que ya pagas. Después vienen ChatGPT, las claves de API y los modelos locales.'],
        ['¿Qué puede ver?','Solo lo que tú permites. Tú eliges a qué se conecta y puedes apagar cualquiera. Lo que no se puede deshacer, como enviar un mensaje o pagar, espera tu sí.'],
@@ -861,7 +1171,7 @@ function draw(){
  $('d-h').textContent=L.dayH;var dg=$('dg');dg.textContent='';
  L.beats.forEach(function(b){var c=document.createElement('div');c.innerHTML='<p class="pain"></p><h3></h3><p class="t"></p>';c.children[0].textContent=b[2];c.children[1].innerHTML=b[0];c.children[2].textContent=b[1];dg.appendChild(c);});
  $('h-l1').textContent=V.l1;$('h-l2').innerHTML=V.l2;$('h-sub').textContent=V.sub;
- $('e-l1').textContent=V.l1;$('e-l2').innerHTML=V.l2;
+ $('e-l1').textContent=L.endL1;$('e-l2').innerHTML=L.endL2;$('e-sub').textContent=L.endSub;$('ft-u').textContent=L.upd;
  L.beats.forEach(function(b,i){$('b'+(i+1)+'t').innerHTML=b[0];$('b'+(i+1)+'s').textContent=b[1];$('b'+(i+1)+'p').textContent=b[2];});
  $('w-p').textContent=L.waysP;$('w-h').innerHTML=L.waysH;$('w-l').textContent=L.waysL;$('w-team').textContent=L.team;$('w-later').textContent=L.later2;
  L.f.forEach(function(f,i){$('f'+(i+1)+'h').textContent=f[0];$('f'+(i+1)).textContent=f[1];});
@@ -869,9 +1179,8 @@ function draw(){
  L.aiN.forEach(function(n,i){var e=$('ain'+(i+1));e.textContent=n[0];var sm=document.createElement('small');sm.textContent=n[1];if(!i)sm.className='now';e.appendChild(sm);});
  $('m-h').textContent=L.moreH;var ml=$('m-list');ml.textContent='';
  L.more.forEach(function(m){
-  var d=document.createElement('details');d.setAttribute('name','more');
-  var sm=document.createElement('summary');sm.textContent=m[0];var pp=document.createElement('p');pp.textContent=m[1];
-  d.appendChild(sm);d.appendChild(pp);ml.appendChild(d);
+  var pp=document.createElement('p');pp.className='ql';var bq=document.createElement('b');bq.textContent=m[0];
+  pp.appendChild(bq);pp.appendChild(document.createTextNode(m[1]));ml.appendChild(pp);
  });
  drawFeed();
  $('lang').textContent=S.l==='EN'?'ES':'EN';$('lang').setAttribute('aria-label',S.l==='EN'?'Español':'English');
@@ -899,7 +1208,7 @@ function hot(n){
 if(CALM)$('stage').classList.add('still');
 else if(window.IntersectionObserver)new IntersectionObserver(function(e){
  clearInterval(FEEDT);
- if(e[0].isIntersecting)FEEDT=setInterval(function(){hot((HOT+1)%4);},2600);
+ if(e[0].isIntersecting&&HOT<3)FEEDT=setInterval(function(){if(HOT>=3){clearInterval(FEEDT);$('stage').classList.add('still');return;}hot(HOT+1);if(HOT>=3){clearInterval(FEEDT);$('stage').classList.add('still');}},2200);
 },{threshold:.25}).observe($('stage'));
 addEventListener('resize',function(){hot(HOT);});
 /* the feed's four cards, each a pain answered in one line, and which step is lit */
@@ -912,7 +1221,8 @@ function drawFeed(){
    var d=document.createElement('div');d.className='card';
    var t=document.createElement('small');t.className='tg';t.innerHTML=XMARK;t.appendChild(document.createTextNode(c.tag));
    var so=document.createElement('i');so.textContent=c.src;t.appendChild(so);d.appendChild(t);
-   var b=document.createElement('b');b.textContent=c.title;d.appendChild(b);
+   if(c.q){var qq=document.createElement('q');qq.textContent=c.q;d.appendChild(qq);}
+    if(c.title){var b=document.createElement('b');b.textContent=c.title;d.appendChild(b);}
    if(c.sub){var sb=document.createElement('span');sb.className='sb';sb.textContent=c.sub;d.appendChild(sb);}
    if(c.acts){var ac=document.createElement('div');ac.className='acts';c.acts.forEach(function(x){var bt=document.createElement('span');bt.className='bt '+x[1];if(x[1]==='pick')bt.innerHTML=XMARK;bt.appendChild(document.createTextNode(x[0]));ac.appendChild(bt);});d.appendChild(ac);}
    feed.appendChild(d);
@@ -1152,7 +1462,7 @@ function size(){
 addEventListener('resize',size);
 var marks={};all('[data-mark]').forEach(function(m){marks[m.dataset.mark]=m;});
 var AIN=[$('ain1'),$('ain2'),$('ain3'),$('ain4')],AIS=[3,0,1,2];
-var view=null,seat=null,glide=false,form=CALM?1:0,lit=[1,1,1,1,1,1],tilt=[0,0],tiltGoal=[0,0],floorK=1,born=0,last=0,slow=0,quick=0,wasWhole=CALM;
+var view=null,seat=null,glide=false,form=CALM?1:0,lit=[1,1,1,1,1,1],tilt=[0,0],tiltGoal=[0,0],floorK=1,born=0,TT=0,last=0,slow=0,quick=0,wasWhole=CALM;
 addEventListener('pointermove',function(e){tiltGoal=[(e.clientX/innerWidth-.5)*.5,(e.clientY/innerHeight-.5)*.34];},{passive:true});
 function pickMark(){
  if(MARK)return marks[MARK];
@@ -1164,7 +1474,7 @@ function frame(ts){
  requestAnimationFrame(frame);
  if(!gl||document.hidden)return;
  if(!born)born=ts;
- var t=(ts-born)/1000,dt=Math.min(.05,(ts-last)/1000||.016);last=ts;
+ var dt=Math.min(.05,(ts-last)/1000||.016);last=ts;TT+=dt;var t=TT;
  /* keep it fluid: give up sharpness before frames */
  if(FIXQ){}else if(dt>.03){slow++;quick=0;if(slow>24&&QUAL>.5){QUAL=Math.max(.5,QUAL-.25);TOPQ=QUAL;slow=0;size();}}
  else if(dt<.012){quick++;slow=0;if(quick>240&&QUAL<TOPQ){QUAL=Math.min(TOPQ,QUAL+.25);quick=0;size();}}
@@ -1172,9 +1482,14 @@ function frame(ts){
  var el=pickMark(),r=el.getBoundingClientRect();
  var goal=[r.left+r.width/2,r.top+r.height/2,r.width/2/1.04];
  /* the mark follows its place; it glides only when its place changes */
- if(el!==seat){if(seat&&!CALM)glide=true;seat=el;}
+ if(el!==seat){
+  var onS=function(v){var m=v[2]*2.4;return v[1]>-m&&v[1]<innerHeight+m&&v[0]>-m&&v[0]<innerWidth+m;};
+  if(seat&&!CALM&&view&&onS(view)&&onS(goal)){var gd=Math.hypot(goal[0]-view[0],goal[1]-view[1]);glide={from:view.slice(),t0:t,dur:Math.min(1.7,.8+gd/900)};}
+  else{glide=false;if(seat)floorK=0;}
+  seat=el;
+ }
  if(!view||!glide)view=goal;
- else{var k=1-Math.exp(-dt*5.5),gap=0;for(var i=0;i<3;i++){view[i]+=(goal[i]-view[i])*k;gap+=Math.abs(goal[i]-view[i]);}if(gap<1.2)glide=false;}
+ else{var gu=(t-glide.t0)/glide.dur;if(gu>=1){glide=false;view=goal;}else{var ge=gu*gu*gu*(gu*(gu*6-15)+10);view=[glide.from[0]+(goal[0]-glide.from[0])*ge,glide.from[1]+(goal[1]-glide.from[1])*ge,glide.from[2]+(goal[2]-glide.from[2])*ge];}}
  /* bring your own AI: four blades rest over the four names, then join */
  var aiT=null;
  if(el===marks.ai&&!TALK&&view[2]>1){
@@ -1222,6 +1537,1152 @@ draw();scrollState();size();
 if(!CALM)document.documentElement.classList.add('intro');
 requestAnimationFrame(frame);
 window.__rx={S:S,A:A,state:function(){return {step:STEP,edits:EDITS,sent:SENT,saved:SAVED,lost:LOST,ended:ENDED,list:LIST,form:form,qual:QUAL};}};
+})();
+</script>
+<script>
+/* roxas-mark.js · the Roxas mark, alive. One file, nothing outside it, no network.
+
+   THE PICTURE is the landing's own (heyroxas.com): the same fragment shader, word for word
+   (research/heyroxas-site/landing-1/src.html, the script with id "fs"): six pieces of glass, raymarched,
+   the same material, the same two lamps, the same floor and horizon. The landing already moves each
+   piece by itself (uRot, uOff, uCen, uLit per piece) and takes each triangle as numbers (uTri).
+   What is new here is only WHO moves the six pieces, and that a spike's triangle can lean and grow.
+
+   THE RULE (what the mark shows):
+     the body is Roxas. The five spikes are five families of what Roxas learns about a person.
+     A spike's ANGLE is what she is like there (her answers); its LENGTH is how well Roxas knows that side.
+     Unknown: the spike circles the body, dark. Held (a sealed bet, a thing noticed): it hovers over its
+     seat, dim, breathing. Known: seated and lit.
+
+   USE
+     var m = RxMark.mount(boxElement, {stage: element that the picture fills (default: the page)});
+     m.set({phase:'logo'})                      Roxas' own mark, whole
+     m.set({phase:'person', reading:false, areas:[{id:'goal', how:'known'}, {id:'off', how:'not'}, ...]})
+                                                the whole state of the 17 things, as the page keeps it (how: known | queued | parked | not);
+                                                the mark moves from what it shows to this. An area may also say more, and then the mark shows more:
+                                                via: 'said' | 'seen' | 'hit' | 'missed' (how it is known), value: her answer (or a number from -1 to 1),
+                                                how: 'bet' | 'noticed' with a value (Roxas holds it, she has not answered yet).
+     m.loose() m.read() m.learn(i,value) m.bet(i,value) m.hit(i) m.miss(i,value) m.settle(state) m.arrive(state) m.transition()
+                                                the same call with one thing changed (i = spike 0..4, or an area's id)
+     m.work(on) m.seek(ms) m.clock() m.play() m.pause() m.speed(x) m.glide(ms) m.floor(v) m.theme() m.tip(i) m.until() m.destroy()
+*/
+(function(global){
+'use strict';
+
+var VS='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+var FS=`#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform vec3 uView;      // mark centre in px (from bottom-left), px per world unit
+uniform float uTime;
+uniform vec3 uBg;
+uniform float uDark;
+uniform mat3 uRot[6];
+uniform float uAA;
+uniform float uFade;
+uniform float uWash;
+uniform vec3 uWa;
+uniform vec3 uWb;
+uniform vec3 uWc;
+uniform vec3 uOff[6];
+uniform vec4 uCen[6];
+uniform float uLit[6];
+uniform vec2 uTri[21];
+uniform vec4 uAll;
+uniform float uGlow;
+uniform float uFloor;
+uniform float uFlash;
+uniform float uLitAvg;
+out vec4 o;
+const float CAMZ=5.2, CAMY=-1.09, FLOORY=-1.28, H=.085, BEV=.044;
+const vec3 RUBY=vec3(.82,.18,.333);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float sdTri(vec2 p,vec2 a,vec2 b,vec2 c){
+  vec2 e0=b-a,e1=c-b,e2=a-c,v0=p-a,v1=p-b,v2=p-c;
+  vec2 q0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.,1.);
+  vec2 q1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.,1.);
+  vec2 q2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.,1.);
+  float s=sign(e0.x*e2.y-e0.y*e2.x);
+  vec2 d=min(min(vec2(dot(q0,q0),s*(v0.x*e0.y-v0.y*e0.x)),vec2(dot(q1,q1),s*(v1.x*e1.y-v1.y*e1.x))),vec2(dot(q2,q2),s*(v2.x*e2.y-v2.y*e2.x)));
+  return -sqrt(d.x)*sign(d.y);
+}
+vec2 map(vec3 p){
+  float d=1e4,id=-1.;
+  for(int i=0;i<6;i++){
+    vec4 c=uCen[i];
+    if(length(p-c.xyz)-c.w<d){
+      vec3 q=uRot[i]*p-uOff[i];
+      float d2=sdTri(q.xy,uTri[3*i],uTri[3*i+1],uTri[3*i+2]);
+      if(i==5)d2=max(d2,-sdTri(q.xy,uTri[18],uTri[19],uTri[20]));
+      vec2 w=vec2(d2,abs(q.z)-H);
+      float ds=max(max(w.x,w.y),(w.x+w.y+BEV)*.7071);   // cut edges, like a gem
+      if(ds<d){d=ds;id=float(i);}
+    }
+  }
+  return vec2(d,id);
+}
+float inset(vec3 p,int i){
+  vec3 q=uRot[i]*p-uOff[i];
+  float d2=sdTri(q.xy,uTri[3*i],uTri[3*i+1],uTri[3*i+2]);
+  if(i==5)d2=max(d2,-sdTri(q.xy,uTri[18],uTri[19],uTri[20]));
+  return d2;
+}
+vec3 nrm(vec3 p){
+  const vec2 e=vec2(.0046,-.0046);
+  return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);
+}
+vec3 env(vec3 d){
+  float key=smoothstep(.35,.98,dot(d,normalize(vec3(-.55,.7,.46))));
+  float strip=smoothstep(.86,.99,dot(d,normalize(vec3(.82,.18,.54))));
+  float top=smoothstep(.2,1.,d.y);
+  float low=smoothstep(.1,1.,-d.y);
+  if(uDark>.5) return vec3(.015,.014,.02)+key*key*vec3(1.,.95,.93)*1.25+strip*vec3(1.,.9,.92)*1.6+top*vec3(.10,.10,.13)+low*RUBY*.22*uLitAvg;
+  return vec3(.62,.60,.62)+key*key*vec3(.75)+strip*vec3(.6)-low*vec3(.3,.36,.36)+top*vec3(.12);
+}
+void main(){
+  vec2 px=gl_FragCoord.xy;
+  float S=uView.z;
+  vec2 sp=(px-uView.xy)/S;
+  vec3 ro=vec3(0.,CAMY,CAMZ);
+  vec3 rd=normalize(vec3(sp,0.)-ro);
+  float dark=uDark;
+  vec3 col=uBg;
+  if(uWash>.5){
+    vec2 uv=px/uRes;
+    float sw=uv.x*.5+(1.-uv.y)*.8+.16*sin(uv.x*3.1+uv.y*2.2+uTime*.06)+.08*sin(uv.y*5.-uTime*.04);
+    col=mix(uWa,uWb,smoothstep(.34,1.02,sw));col=mix(col,uWc,smoothstep(.86,1.5,sw)*.5);
+  }
+  vec3 base=col;
+  float r2=dot(sp*vec2(1.,1.15),sp);
+  float breath=uGlow+uFlash*1.4;
+  // air around the mark
+  float nb=noise(sp*.9+vec2(uTime*.02,-uTime*.013))*.6+noise(sp*2.3-vec2(uTime*.017,0.))*.4;
+  if(dark>.5){
+    col+=RUBY*(.11*exp(-r2*.55)+.022*exp(-r2*.09)*(.5+nb))*breath*uLitAvg;
+    col+=vec3(.9,.92,1.)*.008*nb*exp(-r2*.03);
+  }else{
+    col=mix(col,col*vec3(1.,.88,.91),(.42*exp(-r2*.6)+.1*exp(-r2*.09)*nb)*uLitAvg*(.8+.2*breath));
+  }
+  if(dark>.5&&rd.y+.011*sp.x*sp.x>0.){
+    vec2 g=px/uView.z*26.,ci=floor(g),cf=fract(g)-.5;
+    float hsh=hash(ci);
+    vec2 so=vec2(hash(ci+7.3),hash(ci+3.1))-.5;
+    float st=smoothstep(.06,0.,length(cf-so*.7))*step(.93,hsh);
+    col+=vec3(.95,.9,1.)*st*(.10+.16*sin(uTime*(.6+hsh*2.)+hsh*40.))*(1.-exp(-r2*.5))*uFloor;
+  }
+  // the floor: dark water in the dark, a sheet of paper in the light. The horizon bends a little, like the limb of a planet.
+  float hy=rd.y+.011*sp.x*sp.x;
+  if(uFloor>.01){
+    if(dark>.5){
+      float hz=(exp(-abs(hy)*60.)*.55+exp(-abs(hy)*420.)*.9)*exp(-sp.x*sp.x*.05);
+      col+=(RUBY*.36+vec3(.10,.09,.11))*hz*uFloor*(.3+.7*uLitAvg*breath);
+    }
+    if(hy<-.0005){
+      vec3 rf=normalize(vec3(rd.x,hy,rd.z));
+      float tf=(FLOORY-ro.y)/rf.y;
+      vec3 pf=ro+rf*tf;
+      float fade=smoothstep(0.,.02,-hy);
+      if(dark>.5){
+        // the mark's light lying on the water: a long path that shimmers
+        float rip=noise(vec2(pf.x*1.6,pf.z*9.-uTime*.35));
+        vec3 rr=reflect(rf,normalize(vec3((rip-.5)*.06,1.,0.)));
+        float acc=0.;
+        for(int i=0;i<6;i++){vec3 v=uCen[i].xyz-pf;float al=dot(v,rr);vec3 pe=v-rr*al;acc+=uLit[i]*exp(-pe.x*pe.x*2.6-pe.y*pe.y*.5-pe.z*pe.z*.5)*step(0.,al);}
+        float fres=.06+.94*pow(1.-clamp(-rf.y,0.,1.),4.);
+        col+=RUBY*acc*fres*(.3+.5*rip)*.62*exp(hy*5.5)*breath*uFloor*fade;
+      }else{
+        vec3 L=normalize(vec3(-.35,.9,.25));
+        float sh=0.;
+        for(int i=0;i<6;i++){vec3 v=uCen[i].xyz-pf;float al=dot(v,L);vec3 pe=v-L*al;sh+=exp(-dot(pe,pe)*2.4)*step(0.,al)*(.5+.5*uLit[i]);}
+        sh=min(sh,1.6);
+        col*=1.-sh*vec3(.05,.15,.12)*uFloor*smoothstep(0.,.34,-hy);
+      }
+    }
+  }
+  // the mark
+  vec3 oc=ro-uAll.xyz;
+  float b=dot(oc,rd),c=dot(oc,oc)-uAll.w*uAll.w,hh=b*b-c;
+  float glow=0.;
+  if(hh>0.){
+    hh=sqrt(hh);
+    float t=max(-b-hh,0.),tEnd=-b+hh;
+    vec2 m=vec2(1.);bool hit=false;
+    float nd=1e4,nt=0.,nid=-1.,cov=1.;vec3 under=col;
+    for(int i=0;i<84;i++){
+      m=map(ro+rd*t);
+      if(m.x<nd){nd=m.x;nt=t;nid=m.y;}
+      float lit=m.y<0.?0.:uLit[int(m.y)];
+      float st=max(m.x*.92,.004);
+      glow+=exp(-m.x*8.5)*st*lit;
+      if(m.x<.0012){hit=true;break;}
+      t+=st;
+      if(t>tEnd)break;
+    }
+    if(!hit&&uAA>.5&&nid>=0.){
+      float pw=1.5*nt/(S*length(vec3(sp,0.)-ro));
+      if(nd<pw){hit=true;t=nt;m=vec2(nd,nid);cov=1.-nd/pw;}
+    }
+    if(hit){
+      vec3 p=ro+rd*t,n=nrm(p);
+      if(cov<1.){p-=n*nd;n=nrm(p);}
+      float lit=uLit[int(m.y)];
+      float ndv=clamp(dot(n,-rd),0.,1.);
+      float F=.05+.95*pow(1.-ndv,5.);
+      // through the glass
+      vec3 ri=refract(rd,n,1./1.48);
+      vec3 pi=p-n*.006;float t2=0.;
+      for(int i=0;i<14;i++){float di=-map(pi+ri*t2).x;if(di<.0015)break;t2+=max(di,.006);}
+      vec3 pe=pi+ri*t2,n2=-nrm(pe);
+      vec3 ro2=refract(ri,n2,1.48);
+      if(dot(ro2,ro2)<.01)ro2=reflect(ri,n2);
+      float a=1.-exp(-t2*6.5);
+      vec3 behind=env(ro2);
+      // light gathers at the cut edges, as in a slab of glass lit from inside
+      float ed=exp(min(inset(p,int(m.y)),0.)*15.);
+      float grad=smoothstep(-1.1,1.1,p.y*.8+p.x*.3);
+      vec3 inner;
+      if(dark>.5){
+        vec3 core=mix(vec3(.46,.035,.13),RUBY,.35+.65*grad)*(.05+1.05*lit)*(1.+.35*uFlash);
+        vec3 hot=vec3(1.,.2,.36)*ed*(.05+.95*lit);
+        inner=behind*exp(-t2*vec3(1.,6.,4.5))*(.3+.7*lit)+core*a+hot*.62;
+      }else{
+        // in the light it is a red gem: deep at the cut edges, clear in the faces, never pink
+        vec3 core=mix(vec3(.60,.07,.20),RUBY*1.04,.25+.75*grad)*(.55+.45*lit);
+        float al=1.-exp(-t2*17.);
+        inner=mix(uBg*exp(-t2*vec3(.5,6.,4.5)),core,al)*(1.-.3*ed)*(.9+.12*behind);
+      }
+      vec3 rfl=env(reflect(rd,n));
+      vec3 sc=mix(inner,rfl,F)+rfl*.04;
+      // two small lamps, for the glints that run along the edges as it turns
+      vec3 h1=normalize(normalize(vec3(-.55,.7,.46))-rd),h2=normalize(normalize(vec3(.82,.18,.54))-rd);
+      sc+=(pow(max(dot(n,h1),0.),60.)*1.1+pow(max(dot(n,h2),0.),40.)*.7)*vec3(1.,.95,.96)*(.35+.65*lit);
+      sc+=RUBY*pow(1.-ndv,3.)*.28*(.2+lit)*dark+vec3(.5,.1,.2)*ed*.22*(1.-lit)*dark;
+      col=mix(under,sc,cov);
+    }
+  }
+  if(dark>.5)col+=vec3(.95,.16,.32)*glow*.42*breath;
+  else col=mix(col,col*vec3(1.,.84,.87),clamp(glow*.3,0.,.4));
+  col=mix(base,col,uFade);
+  col+=(hash(px+fract(uTime)*91.7)-.5)*(dark>.5?.028:.016);
+  o=vec4(col,1.);
+}
+`;
+
+/* ---------- the logo's geometry: logo/final/roxas-icon.svg, in the landing's units ---------- */
+var RAW=[[45.53,80.20,80.51,89.44,40,16],[84.75,90.56,115.49,98.68,104,6],[119.73,99.80,147.29,107.08,176,36],[41.70,92.57,64.50,119.57,4,98],[68.30,124.07,90.34,150.17,26,158],[44,86,150,114,120,176],[96,138,113,110,130,138]];
+var TRI=RAW.map(function(t){var o=[];for(var i=0;i<6;i+=2)o.push([(t[i]-90)/90,-(t[i+1]-92)/90]);return o;});
+var CEN=TRI.slice(0,6).map(function(t){return [(t[0][0]+t[1][0]+t[2][0])/3,(t[0][1]+t[1][1]+t[2][1])/3,0];});
+/* a seat = where a spike stands on the body: the middle of its base, the base's direction, half its width, its own lean and length */
+var SEAT=[0,1,2,3,4].map(function(k){
+ var t=TRI[k],p0=t[0],p1=t[1],tip=t[2],mid=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2];
+ var ex=p1[0]-p0[0],ey=p1[1]-p0[1],l=Math.hypot(ex,ey);ex/=l;ey/=l;
+ var nx=-ey,ny=ex,dx=tip[0]-mid[0],dy=tip[1]-mid[1];
+ if(dx*nx+dy*ny<0){ex=-ex;ey=-ey;nx=-nx;ny=-ny;}
+ return {mid:mid,th:Math.atan2(ey,ex),w:l/2,lam:Math.atan2(dx*ex+dy*ey,dx*nx+dy*ny),L:Math.hypot(dx,dy)};
+});
+var BODY=(function(){var o=[];for(var k=0;k<3;k++)o.push(TRI[5][k][0]-CEN[5][0],TRI[5][k][1]-CEN[5][1]);for(k=0;k<3;k++)o.push(TRI[6][k][0]-CEN[5][0],TRI[6][k][1]-CEN[5][1]);return o;})();
+var BRAD=(function(){var r=0;for(var k=0;k<3;k++)r=Math.max(r,Math.hypot(BODY[k*2],BODY[k*2+1]));return r+.1;})();
+
+/* where each piece drifts while Roxas dreams: the landing's own numbers (same seed, same order) */
+var seed=11;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+var DRIFT=CEN.map(function(c){
+ var a=Math.atan2(c[1],c[0])+(rnd()-.5)*.9,r=1.5+rnd()*1.1,ax=[rnd()-.5,rnd()-.5,rnd()-.5],n=Math.hypot(ax[0],ax[1],ax[2]);
+ return {p:[Math.max(-2.9,Math.min(2.9,Math.cos(a)*r*1.3)),Math.abs(Math.sin(a))*r*.36+rnd()*.22,(rnd()-.7)*1.8],ax:[ax[0]/n,ax[1]/n,ax[2]/n],ang:1.6+rnd()*2.4,ph:rnd()*6.28,sp:.1+rnd()*.12};
+});
+
+/* ---------- the five families, and the rule from the 17 things to her mark ---------- */
+var FAMILIES=[
+ {id:'choices',name:'Your choices',seat:'up-left',  areas:['decide','traits','bad','alone'],        ends:['moves fast','looks at everything']},
+ {id:'aim',    name:'Your aim',    seat:'up',       areas:['goal','week'],                          ends:['puts in order','builds her own']},
+ {id:'world',  name:'Your world',  seat:'up-right', areas:['projects','stand','who'],               ends:['for others','her own']},
+ {id:'waits',  name:'What waits',  seat:'left',     areas:['off','waiting','clients'],              ends:['duties wait','her own things wait']},
+ {id:'rhythm', name:'Your rhythm', seat:'down-left',areas:['door','repeat','quiet','days','phone'], ends:['as it comes','the same way each time']}
+];
+var FAM_OF={};FAMILIES.forEach(function(f,i){f.areas.forEach(function(a){FAM_OF[a]=i;});});
+/* an answer -> a pole from -1 to +1 on its family's line. A number is taken as it is; words not in a table = 0 (the middle). */
+var POLES={
+ goal:{'Launch my own project':1,'More time for me':.5,'Do my job in less time':-.5,'My money in order':-1},
+ decide:{'Compare everything side by side':1,'Wait until it feels right':.4,'Ask someone I trust':-.4,'Decide fast, fix it later':-1,compare:1,wait:.4,ask:-.4,fast:-1},
+ off:{'My own project':1,'Exercise and health':.5,'Replies at work':-.3,'Bills and paperwork':-.7,'Money I owe or am owed':-1},
+ door:{'Write myself a note':.6,'Send myself a voice note':.2,'Ask Claude right away':-.4,'Try to remember it':-1}
+};
+var SURE={seen:1,hit:1,said:.8,missed:.8,known:.8};      /* how sure Roxas is of a known thing */
+function areasOf(a){var o={};if(Array.isArray(a))a.forEach(function(x){if(x&&x.id)o[x.id]=x;});else if(a)o=a;return o;}
+function isKnown(A){return !!A&&(A.known===true||SURE[A.how]!=null);}
+function isHeld(A){return !!A&&!isKnown(A)&&(A.how==='bet'||A.how==='noticed'||A.how==='queued'||A.how==='parked');}
+var MAXLEAN=20*Math.PI/180;                       /* a spike leans up to 20 degrees either way from its place in the logo */
+function poleOf(tables,area,v){
+ if(v==null)return 0;
+ if(typeof v==='number')return Math.max(-1,Math.min(1,v));
+ if(Array.isArray(v)){var s=0,w=0,k=1;for(var i=0;i<v.length;i++){s+=poleOf(tables,area,v[i])*k;w+=k;k/=2;}return w?s/w:0;}   /* the order she tapped is the order of weight */
+ var t=tables[area];return t&&typeof t[v]==='number'?t[v]:0;
+}
+/* the whole rule, as one pure function: the state of the 17 things -> five spikes (status, lean, length) */
+function shape(state,tables){
+ tables=tables||POLES;var areas=areasOf(state&&state.areas),logo=!state||state.phase==='logo';
+ return FAMILIES.map(function(f){
+  if(logo)return {status:'known',lean:0,len:1};
+  var known=[],held=[];
+  f.areas.forEach(function(a){var A=areas[a];if(!A)return;
+   if(isKnown(A))known.push([poleOf(tables,a,A.value),SURE[A.via]||SURE[A.how]||.8]);
+   else if(isHeld(A))held.push([poleOf(tables,a,A.value),1]);});
+  var src=known.length?known:held;
+  if(!src.length)return {status:'loose',lean:0,len:.92};
+  var sp=0,sw=0;src.forEach(function(x){sp+=x[0]*x[1];sw+=x[1];});
+  return {status:known.length?'known':'held',lean:MAXLEAN*sp/sw,len:.74+.5*Math.sqrt(Math.min(1,sw/f.areas.length))};
+ });
+}
+
+/* ---------- small maths ---------- */
+function mix(a,b,t){return a+(b-a)*t;}
+function clamp01(x){return x<0?0:x>1?1:x;}
+function ease(x){x=clamp01(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}          /* the landing's ease */
+function qAxis(ax,an){var s=Math.sin(an/2);return [ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)];}
+function qMul(a,b){return [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];}
+function qSlerp(a,b,t){
+ var d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3],s=1;if(d<0){d=-d;s=-1;}
+ if(d>.9995){var o=[mix(a[0],s*b[0],t),mix(a[1],s*b[1],t),mix(a[2],s*b[2],t),mix(a[3],s*b[3],t)],n=Math.hypot(o[0],o[1],o[2],o[3]);return [o[0]/n,o[1]/n,o[2]/n,o[3]/n];}
+ var th=Math.acos(d),sn=Math.sin(th),ka=Math.sin((1-t)*th)/sn,kb=s*Math.sin(t*th)/sn;
+ return [a[0]*ka+b[0]*kb,a[1]*ka+b[1]*kb,a[2]*ka+b[2]*kb,a[3]*ka+b[3]*kb];
+}
+function qMat(q){var x=q[0],y=q[1],z=q[2],w=q[3];return [1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)];}
+function rotAA(ax,an){var c=Math.cos(an),s=Math.sin(an),t=1-c,x=ax[0],y=ax[1],z=ax[2];return [t*x*x+c,t*x*y-s*z,t*x*z+s*y,t*x*y+s*z,t*y*y+c,t*y*z-s*x,t*x*z-s*y,t*y*z+s*x,t*z*z+c];}
+function mul(a,b){var o=[];for(var r=0;r<3;r++)for(var c=0;c<3;c++)o.push(a[r*3]*b[c]+a[r*3+1]*b[3+c]+a[r*3+2]*b[6+c]);return o;}
+function tr(a){return [a[0],a[3],a[6],a[1],a[4],a[7],a[2],a[5],a[8]];}
+function app(m,v){return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];}
+var QID=[0,0,0,1],QSEAT=SEAT.map(function(s){return qAxis([0,0,1],s.th);});
+var BC=[CEN[5][0],CEN[5][1]];
+
+/* a spike's triangle from its width, lean and length, around its own centre (x along its base, y away from the body) */
+function tri(w,lam,L){var tx=L*Math.sin(lam),ty=L*Math.cos(lam),cx=tx/3,cy=ty/3;return [-w-cx,-cy,w-cx,-cy,tx-cx,ty-cy,cx,cy];}
+
+/* ---------- where a piece is, for each kind of place ---------- */
+function seatPose(k,a){
+ var s=SEAT[k],lam=s.lam+(a.lean||0),L=s.L*(a.len||1),T=tri(s.w,lam,L),c=Math.cos(s.th),sn=Math.sin(s.th),g=a.gap||0;
+ return {p:[s.mid[0]+c*T[6]-sn*T[7]-sn*g,s.mid[1]+sn*T[6]+c*T[7]+c*g,0],q:QSEAT[k],w:s.w,lam:lam,L:L};
+}
+function ringPose(i,T,R,RV,GAP,ROCK){              /* unknown: the mark opened up. The spike hovers out along its own direction, apart, rocking slowly on its own length */
+ /* [landing v6, change 1 of 3] GAP: how far out, given by the caller (a number) in place of the room's own answer; ROCK: how much it rocks on its own length (1 = as made) */
+ var t=T/1000,s=SEAT[i],d=DRIFT[i],po=seatPose(i,{lean:0,len:.92,gap:0}),ex=Math.cos(s.th),ey=Math.sin(s.th);
+ var dx=ex*Math.sin(s.lam)-ey*Math.cos(s.lam),dy=ey*Math.sin(s.lam)+ex*Math.cos(s.lam);
+ var g=(typeof GAP==='number'?GAP:Math.max(.3,Math.min(.62,R-1.12,(RV||9)-1.1)))+.035*Math.sin(t*.6+d.ph),   /* as far out as the room beside and above allows */
+     sw=.06*Math.sin(t*.23+d.ph*1.7),c=Math.cos(sw),sn=Math.sin(sw);
+ var px=po.p[0]+dx*g-BC[0],py=po.p[1]+dy*g-BC[1];
+ return {p:[BC[0]+px*c-py*sn,BC[1]+px*sn+py*c,.1*Math.sin(t*.4+d.ph)],q:qMul(qMul(qAxis([0,0,1],sw),QSEAT[i]),qAxis([Math.sin(s.lam),Math.cos(s.lam),0],.85*(typeof ROCK==='number'?ROCK:1)*Math.sin(t*.5+d.ph))),w:s.w,lam:s.lam,L:s.L*.92};
+}
+function dreamPose(s,T,R){                      /* the landing's dream: far apart, turning */
+ var t=T/1000,d=DRIFT[s],k=Math.min(1,(R+.55)/2.9);
+ var p=[d.p[0]*k+Math.sin(t*d.sp+d.ph)*.22,d.p[1]+Math.cos(t*d.sp*1.3+d.ph)*.2,d.p[2]+Math.sin(t*d.sp*.7+d.ph*2)*.3];
+ var q=qAxis(d.ax,d.ang+t*d.sp*1.6);
+ if(s<5)return {p:p,q:qMul(q,QSEAT[s]),w:SEAT[s].w,lam:SEAT[s].lam,L:SEAT[s].L};
+ return {p:p,q:q};
+}
+function placePose(i,a,T,R,RV){
+ var f=a.seat!=null?a.seat:i;                    /* the seat it is at (two spikes can trade seats), else its own */
+ if(a.k==='seat'){var po=seatPose(f,a);if(a.gap){var w=.012*Math.sin(T/1000*1.4+f);po.p[0]-=Math.sin(SEAT[f].th)*w;po.p[1]+=Math.cos(SEAT[f].th)*w;}return po;}
+ if(a.k==='ring')return ringPose(f,T,R,RV);
+ if(a.k==='dream')return dreamPose(i,T,R);
+ if(a.k==='part')return between(placePose(i,a.a,T,R,RV),placePose(i,a.b,T,R,RV),a.f,STRAIGHT,i,0);   /* partway from one place to another */
+ return {p:[CEN[5][0],CEN[5][1],0],q:QID};      /* the body, at home */
+}
+var STRAIGHT={ease:function(u){return u;}};
+/* between two places: calm, in and out, never past its goal. It may arc away from the body, come toward the eye, and turn once on its own length. */
+function between(a,b,u,st,i,sec){
+ var e=st.ease?st.ease(u,i,sec):ease(u),arc=Math.sin(Math.PI*e);
+ var p=[mix(a.p[0],b.p[0],e),mix(a.p[1],b.p[1],e),mix(a.p[2],b.p[2],e)];
+ if(st.out){var ox=p[0]-BC[0],oy=p[1]-BC[1],ol=Math.hypot(ox,oy)||1;p[0]+=ox/ol*st.out*arc;p[1]+=oy/ol*st.out*arc;}
+ if(st.lift)p[2]+=st.lift*arc;
+ var o={p:p,q:qSlerp(a.q,b.q,e)};
+ if(a.w!=null&&b.w!=null){o.w=mix(a.w,b.w,e);o.lam=mix(a.lam,b.lam,e);o.L=mix(a.L,b.L,e);
+  if(st.turn)o.q=qMul(o.q,qAxis([Math.sin(o.lam),Math.cos(o.lam),0],2*Math.PI*st.turn*e));}
+ return o;
+}
+/* the landing's own gathering and letting go: form runs to 1 at rate 2.1 (to 0 at 2.8), each piece 0.035 behind the one before */
+function gatherEase(u,i,sec){return u>=1?1:ease(((1-Math.exp(-2.1*sec))-i*.035)/.825);}
+function letGoEase(u,i,sec){return u>=1?1:1-ease((Math.exp(-2.8*sec)-i*.035)/.825);}
+
+/* each movement: how long, and how it travels. Slow on purpose. */
+var MOVE={
+ learn:  {dur:1700,lift:.34,turn:1},             /* from the ring to its seat */
+ offer:  {dur:1600,lift:.30,turn:1},             /* from the ring to hover over its seat (a bet, a thing noticed) */
+ hit:    {dur:800},                              /* the hover closes: it seats, then one pulse of light */
+ miss:   {dur:2100,out:.32,lift:.28,turn:1},     /* it leaves the place Roxas gave it, turns in the air, takes hers */
+ swapOut:{dur:2300,out:.30,lift:.26,turn:1},     /* a miss beside a seated spike: the two trade places. This one goes round the outside, toward the eye, */
+ swapIn: {dur:2300,out:.05},                     /* and the seated one slides across, close to the body */
+ apart:  {dur:1250},                             /* her reading: the pieces let go a little (a third of the way to the dream) ... */
+ shift:  {dur:1200,out:.10},                     /* a known spike changes a little (one more answer) */
+ release:{dur:1700,lift:.20},                    /* back to the ring */
+ toDream:{dur:2600,ease:letGoEase},              /* reading: out to the landing's dream */
+ fromDream:{dur:2200,lift:.2},
+ gather: {dur:3400,ease:gatherEase},             /* ... and gather: the landing's transition */
+ letGo:  {dur:2600,ease:letGoEase}
+};
+var LIT={loose:.3,held:.55,known:1,dream:.42};
+
+function mount(el,opts){
+ opts=opts||{};
+ var stage=opts.stage||document.body,tables=opts.poles?Object.assign({},POLES,opts.poles):POLES;
+ var calm=opts.calm!=null?opts.calm:(global.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='rxm-gl';
+ cv.style.cssText='position:'+(stage===document.body?'fixed':'absolute')+';inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none';
+ stage.insertBefore(cv,stage.firstChild);
+ var gl=null,U={},prog=null,svg=null;
+ try{gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opts.keep});}catch(e){gl=null;}
+ if(gl){
+  var vs=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(vs,VS);gl.compileShader(vs);
+  var fs=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(fs,FS);gl.compileShader(fs);
+  prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error('roxas-mark: shader failed',gl.getShaderInfoLog(fs)||gl.getProgramInfoLog(prog));gl=null;}
+ }
+ if(gl){
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  ['uRes','uView','uTime','uBg','uDark','uRot','uOff','uCen','uLit','uTri','uAll','uGlow','uFloor','uFlash','uLitAvg','uAA','uWash','uWa','uWb','uWc','uFade'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n);});
+  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();gl=null;cv.style.display='none';flat();});
+ }else{cv.style.display='none';flat();}
+ /* no WebGL: the same six pieces, flat, in the brand's red (the landing does the same) */
+ function flat(){
+  if(svg)return;
+  svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','-1.04 -1.04 2.08 2.08');svg.setAttribute('aria-hidden','true');
+  svg.style.cssText='width:100%;height:100%;display:block;overflow:visible';
+  for(var i=0;i<6;i++){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill','#d12e55');p.setAttribute('fill-rule','evenodd');svg.appendChild(p);}
+  el.appendChild(svg);
+ }
+
+ /* ---------- the clock, and what is planned on it ---------- */
+ var T=0,speed=opts.speed||1,manual=false,last=0,raf=0,dead=false,drawn='';
+ var P=[];for(var i=0;i<6;i++)P.push({base:i<5?{k:'seat',seat:i,lean:0,len:1,gap:0}:{k:'home'},segs:[],lit:1,lits:[],held:0,helds:[],pulses:[]});
+ var flashes=[],floor={v:opts.floor!=null?opts.floor:1,segs:[]},work={v:0,segs:[]},glide=null;
+ var state={phase:'logo',areas:{}},cur=shape(state,tables),shown=cur.map(function(){return 'known';});
+ var at=[0,1,2,3,4],AROUND=[4,3,0,1,2];             /* at[family] = the piece that sits at that family's seat now; the seats in order round the body */
+ var BG=[.067,.067,.078],DARK=1;
+ function theme(){
+  var c=opts.bg||getComputedStyle(stage).getPropertyValue('--bg').trim()||getComputedStyle(stage).backgroundColor,m;
+  if(c.charAt(0)==='#'){var n=parseInt(c.length===4?c.replace(/#(.)(.)(.)/,'#$1$1$2$2$3$3').slice(1):c.slice(1),16);BG=[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];}
+  else if((m=c.match(/[\d.]+/g))&&m.length>=3)BG=[m[0]/255,m[1]/255,m[2]/255];
+  DARK=(.299*BG[0]+.587*BG[1]+.114*BG[2])<.5?1:0;drawn='';
+ }
+ theme();
+
+ function go(i,to,st,delay){var pc=P[i],t0=T+(delay||0),n=pc.segs.length;if(n)t0=Math.max(t0,pc.segs[n-1].t0);pc.segs.push({t0:t0,dur:calm?1:st.dur,to:to,st:st});}
+ function track(list,to,dur,delay){list.push({t0:T+(delay||0),dur:calm?1:dur,to:to});}
+ function fold(v,list,t){for(var k=0;k<list.length;k++){var s=list[k];if(t<s.t0)continue;v=mix(v,s.to,ease((t-s.t0)/s.dur));}return v;}
+ function pulse(i,amp,delay){P[at[i]].pulses.push({t0:T+(delay||0),amp:amp});}
+ function flash(amp,delay){flashes.push({t0:T+(delay||0),amp:amp});}
+ function prune(){                                /* what is over is folded into where the piece stands (not while the clock is driven by hand) */
+  if(manual)return;
+  P.forEach(function(pc){
+   while(pc.segs.length>1&&T>=pc.segs[0].t0+pc.segs[0].dur&&T>=pc.segs[1].t0)pc.base=pc.segs.shift().to;
+   while(pc.lits.length>1&&T>=pc.lits[0].t0+pc.lits[0].dur)pc.lit=pc.lits.shift().to;
+   while(pc.helds.length>1&&T>=pc.helds[0].t0+pc.helds[0].dur)pc.held=pc.helds.shift().to;
+   while(pc.pulses.length&&T>pc.pulses[0].t0+6000)pc.pulses.shift();
+  });
+  [floor,work].forEach(function(k){while(k.segs.length>1&&T>=k.segs[0].t0+k.segs[0].dur)k.v=k.segs.shift().to;});
+  while(flashes.length&&T>flashes[0].t0+6000)flashes.shift();
+ }
+ function until(){var m=T;P.forEach(function(pc){pc.segs.forEach(function(s){m=Math.max(m,s.t0+s.dur);});});return m;}
+
+ /* ---------- from the state it shows to a new one ---------- */
+ function place(t,reading,f){return t.status==='known'?{k:'seat',seat:f,lean:t.lean,len:t.len,gap:0}:reading?{k:'dream'}:t.status==='held'?{k:'seat',seat:f,lean:t.lean,len:t.len,gap:.13}:{k:'ring',seat:f};}
+ function same(a,b){return Math.abs(a.lean-b.lean)<=.008&&Math.abs(a.len-b.len)<=.008;}
+ function beside(i,to,next){                      /* on a miss: the seated spike next to it (clockwise first), if that one is not changing now */
+  var k=AROUND.indexOf(i),c=[AROUND[k+1],AROUND[k-1]];
+  for(var n=0;n<2;n++){var j=c[n];if(j!=null&&!next.reading&&shown[j]==='known'&&to[j].status==='known'&&same(cur[j],to[j]))return j;}
+  return -1;
+ }
+ function set(next,o){
+  o=o||{};prune();
+  next={phase:next.phase||'person',reading:!!next.reading,areas:areasOf(next.areas)};
+  var to=shape(next,tables),n=0;
+  for(var i=0;i<5;i++){
+   var a=cur[i],b=to[i],was=shown[i],now=b.status==='known'?'known':next.reading?'dream':b.status,pc=P[at[i]];
+   var moved=!same(a,b),d=n*140,pl=place(b,next.reading,i),mv=null;
+   if(was===now&&!moved)continue;
+   if(now==='dream'){mv=MOVE.toDream;d=0;track(pc.lits,LIT.dream,1800,300);track(pc.helds,0,600,0);}
+   else if(was==='dream'&&now==='loose'){mv=MOVE.fromDream;track(pc.lits,LIT.loose,1400,d);}
+   else if(was==='dream'&&now==='held'){mv=MOVE.fromDream;track(pc.lits,LIT.held,1400,d+600);track(pc.helds,1,900,d+1400);}
+   else if(now==='loose'){mv=MOVE.release;track(pc.lits,LIT.loose,1100,d);track(pc.helds,0,500,d);}
+   else if(now==='held'){mv=was==='known'?MOVE.shift:MOVE.offer;track(pc.lits,LIT.held,1200,d+500);track(pc.helds,1,900,d+mv.dur-300);}
+   else if(was==='held'&&!moved){mv=MOVE.hit;track(pc.lits,1,520,d);track(pc.helds,0,400,d);pulse(i,.85,d+430);flash(.8,d+430);}
+   else if(was==='held'){                         /* a miss: Roxas had her wrong. The spike trades places with the seated one beside it; alone, it leaves and comes back in her place */
+    var j=o.swap===false?-1:beside(i,to,next);
+    track(pc.lits,.16,520,d);track(pc.lits,1,800,d+1350);track(pc.helds,0,400,d);flash(.3,d+(j>=0?2050:1850));
+    if(j>=0){go(at[i],place(to[j],false,j),MOVE.swapOut,d);go(at[j],pl,MOVE.swapIn,d);var x=at[i];at[i]=at[j];at[j]=x;n++;continue;}
+    mv=MOVE.miss;}
+   else if(was==='known'){mv=MOVE.shift;track(pc.lits,1,600,d);}
+   else{mv=MOVE.learn;track(pc.lits,1,820,d+900);track(pc.helds,0,400,d);pulse(i,.4,d+1500);flash(.45,d+1500);}
+   go(at[i],pl,o.move||mv,d);n++;
+  }
+  if(o.flash)flash(o.flash,o.flashAt!=null?o.flashAt:900);
+  state=next;cur=to;shown=to.map(function(b){return b.status==='known'?'known':next.reading?'dream':b.status;});drawn='';
+  return api;
+ }
+ function areaOf(i){return typeof i==='number'?FAMILIES[i].areas[0]:i;}
+ function withArea(i,A){var a=areaOf(i),areas=Object.assign({},state.areas);if(A)areas[a]=A;else delete areas[a];return {phase:'person',reading:false,areas:areas};}
+ /* the landing's own transition: from the dream, the six pieces gather into what the mark shows now, with its flash when whole */
+ function transition(dir){
+  prune();
+  if(dir==='out'){for(var i=0;i<6;i++){go(i,{k:'dream'},MOVE.letGo,0);track(P[i].lits,LIT.dream,1600,0);}shown=shown.map(function(){return 'dream';});return api;}
+  for(i=0;i<6;i++){var pc=P[i];pc.base={k:'dream'};pc.segs=[];pc.lits=[];pc.lit=LIT.dream;}
+  for(var f=0;f<5;f++){go(at[f],place(cur[f],false,f),MOVE.gather,0);track(P[at[f]].lits,LIT[cur[f].status],1300,500);}
+  go(5,{k:'home'},MOVE.gather,0);track(P[5].lits,1,1300,500);
+  shown=cur.map(function(b){return b.status;});
+  flash(1,1270);drawn='';return api;
+ }
+
+ /* her reading: the landing's transition into her mark. From where they are the pieces let go a little, then gather, with the flash when whole */
+ function arrive(next){
+  if(next)set(next);prune();
+  for(var p=0;p<6;p++){var pc=P[p],A=pc.segs.length?pc.segs[pc.segs.length-1].to:pc.base;
+   if(A.k==='dream'||A.k==='part')continue;
+   go(p,{k:'part',a:A,b:{k:'dream'},f:.34},MOVE.apart,0);
+   var l=pc.segs[pc.segs.length-1];pc.segs.push({t0:l.t0+l.dur,dur:calm?1:MOVE.gather.dur,to:A,st:MOVE.gather});}
+  flash(1,calm?1:MOVE.apart.dur+1270);drawn='';return api;
+ }
+
+ /* ---------- drawing ---------- */
+ var DR=null,DSEAT={lean:0,len:1,gap:0},DDOCK={ease:function(u){return u;},lift:.16};   /* [landing v6] the driven state (see drive), a whole spike's seat, and the path of a dock: straight in, a little toward the eye, the caller's own ease */
+ var QUAL=1,TOPQ=1,LOWQ=.5,W=0,H=0,slow=0,quick=0,FIXQ=opts.quality||0;
+ function setQual(){var d=global.devicePixelRatio||1,big=stage.clientWidth>900;TOPQ=big?Math.min(2.25,Math.max(1.75,d)):Math.min(2,Math.max(1.25,d*.67));QUAL=FIXQ||(big?Math.min(2,Math.max(1.5,d)):TOPQ);LOWQ=big?1:.85;}
+ setQual();
+ function live(){var r=el.getBoundingClientRect(),s=stage===document.body?{left:0,top:0,width:innerWidth,height:innerHeight}:stage.getBoundingClientRect();return [r.left+r.width/2-s.left,r.top+r.height/2-s.top,Math.max(1,r.width/2/1.04),s.width,s.height];}
+ function draw(){
+  var g=live(),view=[g[0],g[1],g[2]];
+  if(glide){var u=(T-glide.t0)/glide.dur;if(u>=1&&!manual)glide=null;else{var e=ease(u);view=[mix(glide.from[0],g[0],e),mix(glide.from[1],g[1],e),mix(glide.from[2],g[2],e)];}}
+  var key=T+'|'+view.join(',')+'|'+g[3]+'x'+g[4]+'|'+QUAL;if(key===drawn)return;drawn=key;
+  var R=Math.min(view[0],g[3]-view[0])/view[2]-.3,RV=view[1]/view[2],t=T/1000,tt=calm?0:t;
+  var sway=opts.sway!=null?opts.sway:1,yaw=.16*sway*Math.sin(tt*.42),pitch=.07*sway*Math.sin(tt*.31+1.3);
+  var G=mul(rotAA([0,1,0],yaw),rotAA([1,0,0],pitch)),Gt=tr(G),breathe=1+.012*Math.sin(tt*1.05);
+  var rot=new Float32Array(54),off=new Float32Array(18),cen=new Float32Array(24),lit=new Float32Array(6),tris=new Float32Array(42),far=0,la=0,flat2=[];
+  for(var s=0;s<6;s++){
+   var pc=P[s],po,k;
+   if(DR){   /* [landing v6, change 2 of 3] driven: the caller says, each frame, how far each spike is from its loose place (0) to its seat (1); nothing is planned on this clock */
+    po=s<5?between(ringPose(s,T,R,RV,DR.gap,DR.rock),seatPose(s,DSEAT),clamp01(DR.dock[s]),DDOCK,s,0):{p:[CEN[5][0],CEN[5][1],0],q:QID};
+   }else{
+   po=placePose(s,pc.base,T,R,RV);
+   for(k=0;k<pc.segs.length;k++){var sg=pc.segs[k];if(T<sg.t0)break;po=between(po,placePose(s,sg.to,T,R,RV),Math.min(1,(T-sg.t0)/sg.dur),sg.st,s,(T-sg.t0)/1000);}
+   }
+   var rad=BRAD,v;
+   if(s<5){v=tri(po.w,po.lam,po.L);rad=0;for(k=0;k<3;k++){tris[s*6+k*2]=v[k*2];tris[s*6+k*2+1]=v[k*2+1];rad=Math.max(rad,Math.hypot(v[k*2],v[k*2+1]));}rad+=.1;}
+   else{v=BODY;for(k=0;k<6;k++)tris[30+k]=BODY[k];for(k=0;k<6;k++)tris[36+k]=BODY[6+k];}
+   var pos=[po.p[0]*breathe,po.p[1]*breathe,po.p[2]],Rs=qMat(po.q),Rt=tr(Rs);
+   rot.set(mul(Rt,Gt),s*9);off.set(app(Rt,pos),s*3);var c3=app(G,pos);cen.set([c3[0],c3[1],c3[2],rad],s*4);
+   far=Math.max(far,Math.hypot(pos[0],pos[1],pos[2])+rad);
+   var l,x;
+   if(DR)l=DR.lit[s];
+   else{
+   l=fold(pc.lit,pc.lits,T)+fold(pc.held,pc.helds,T)*.11*Math.sin(t*2.4);
+   for(k=0;k<pc.pulses.length;k++){x=(T-pc.pulses[k].t0)/1000;if(x>0)l+=pc.pulses[k].amp*Math.min(1,x/.12)*Math.exp(-x/.55);}
+   }
+   lit[s]=Math.max(.03,l);la+=Math.min(1,lit[s]);
+   if(svg)flat2.push([Rs,pos,v,lit[s],s]);
+  }
+  la/=6;
+  var fl=0;
+  if(DR)fl=DR.flash||0;
+  else for(k=0;k<flashes.length;k++){x=(T-flashes[k].t0)/1000;if(x>0)fl=Math.max(fl,flashes[k].amp*Math.min(1,x/.1)*Math.exp(-2.2*x));}
+  if(svg){
+   flat2.forEach(function(f,i){var d='',n=f[4]<5?3:6;for(var k=0;k<n;k++){var w=app(f[0],[f[2][k*2],f[2][k*2+1],0]);d+=(k%3?'L':'M')+(w[0]+f[1][0]).toFixed(4)+','+(-(w[1]+f[1][1])).toFixed(4)+(k%3===2?'Z':'');}
+    svg.childNodes[i].setAttribute('d',d);svg.childNodes[i].setAttribute('opacity',(.25+.75*Math.min(1,f[3])).toFixed(2));});
+   return;
+  }
+  if(!gl)return;
+  var w=Math.max(2,Math.round(g[3]*QUAL)),h=Math.max(2,Math.round(g[4]*QUAL));
+  if(w!==W||h!==H){W=w;H=h;cv.width=W;cv.height=H;gl.viewport(0,0,W,H);}
+  gl.uniform2f(U.uRes,W,H);
+  gl.uniform3f(U.uView,view[0]*QUAL,(g[4]-view[1])*QUAL,view[2]*QUAL);
+  gl.uniform1f(U.uTime,tt);gl.uniform3fv(U.uBg,BG);gl.uniform1f(U.uDark,DARK);
+  gl.uniformMatrix3fv(U.uRot,true,rot);gl.uniform3fv(U.uOff,off);gl.uniform4fv(U.uCen,cen);gl.uniform1fv(U.uLit,lit);gl.uniform2fv(U.uTri,tris);
+  gl.uniform4f(U.uAll,0,0,0,far+.3);
+  gl.uniform1f(U.uGlow,1+.22*Math.sin(tt*1.05)+(DR?DR.work||0:fold(work.v,work.segs,T))*.5*(.5+.5*Math.sin(tt*2.6)));
+  gl.uniform1f(U.uAA,1);gl.uniform1f(U.uFade,1);gl.uniform1f(U.uWash,0);
+  gl.uniform1f(U.uFloor,fold(floor.v,floor.segs,T));gl.uniform1f(U.uFlash,fl);gl.uniform1f(U.uLitAvg,la);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+ }
+ function frame(ts){
+  if(dead)return;raf=requestAnimationFrame(frame);
+  if(document.hidden)return;
+  var dt=Math.min(50,(ts-last)||16);last=ts;
+  if(!manual){
+   T+=dt*speed;
+   /* keep it fluid: give up sharpness before frames (the landing's rule) */
+   if(!FIXQ&&gl){if(dt>30){slow++;quick=0;if(slow>24&&QUAL>LOWQ){QUAL=Math.max(LOWQ,QUAL-.25);TOPQ=QUAL;slow=0;}}else if(dt<12){quick++;slow=0;if(quick>240&&QUAL<TOPQ){QUAL=Math.min(TOPQ,QUAL+.25);quick=0;}}else slow=0;}
+   if((ts|0)%64<17)prune();
+  }
+  draw();
+ }
+ function onSize(){drawn='';if(!FIXQ)setQual();if(glide&&!manual)glide=null;}
+ addEventListener('resize',onSize);
+ raf=requestAnimationFrame(frame);
+
+ var api={
+  set:set,
+  loose:function(){return set({phase:'person',areas:{}});},
+  read:function(){return set({phase:'person',reading:true,areas:state.areas});},
+  learn:function(i,value){return set(withArea(i,{how:'known',via:'said',value:value}));},
+  bet:function(i,value){return set(withArea(i,{how:'bet',value:value}));},
+  hit:function(i){var A=state.areas[areaOf(i)]||{};return set(withArea(i,{how:'known',via:A.how==='noticed'?'seen':'hit',value:A.value}));},
+  miss:function(i,value){return set(withArea(i,value==null?null:{how:'known',via:'missed',value:value}));},
+  settle:function(next,amp){return set(next||state,{flash:amp==null?1:amp});},
+  transition:transition,
+  arrive:arrive,
+  floor:function(v,dur){track(floor.segs,v,dur||1400,0);return api;},
+  work:function(on){track(work.segs,on?1:0,on?700:1100,0);return api;},
+  glide:function(ms){var g=live(),v=[g[0],g[1],g[2]];if(glide){var u=clamp01((T-glide.t0)/glide.dur),e=ease(u);v=[mix(glide.from[0],g[0],e),mix(glide.from[1],g[1],e),mix(glide.from[2],g[2],e)];}glide={t0:T,dur:calm?1:(ms||1400),from:v};return api;},
+  /* [landing v6, change 2 of 3] drive({dock:[5 numbers 0..1],lit:[6 numbers],flash:n,work:n,gap:n,rock:n}) = this frame's mark, said by the caller; drive(null) gives the mark back to its own plan */
+  drive:function(d){DR=d||null;drawn='';return api;},
+  /* [landing v6, change 3 of 3] quality(q): how sharp the picture is, set after mount (the caller keeps frames fluid when the clock is its own) */
+  quality:function(q){if(q!=null){FIXQ=q;QUAL=q;drawn='';}return QUAL;},
+  seek:function(ms){manual=true;T=ms;draw();return api;},
+  clock:function(){return T;},
+  pause:function(){manual=true;return api;},
+  play:function(){manual=false;return api;},
+  speed:function(x){if(x!=null)speed=x;return speed;},
+  until:until,
+  theme:function(){theme();return api;},
+  state:function(){return state;},
+  shown:function(){return cur.map(function(c,i){return {family:FAMILIES[i].id,name:FAMILIES[i].name,status:shown[i],lean:c.lean,len:c.len};});},
+  tip:function(i){var s=SEAT[i],c=cur[i],lam=s.lam+c.lean,L=s.L*c.len,ex=Math.cos(s.th),ey=Math.sin(s.th),g=live();
+   var dx=ex*Math.sin(lam)-ey*Math.cos(lam),dy=ey*Math.sin(lam)+ex*Math.cos(lam);
+   return {x:g[0]+(s.mid[0]+dx*L)*g[2],y:g[1]-(s.mid[1]+dy*L)*g[2],dx:dx,dy:-dy};},
+  gl:function(){return !!gl;},
+  canvas:cv,
+  destroy:function(){dead=true;cancelAnimationFrame(raf);removeEventListener('resize',onSize);if(cv.parentNode)cv.parentNode.removeChild(cv);if(svg&&svg.parentNode)svg.parentNode.removeChild(svg);}
+ };
+ return api;
+}
+
+global.RxMark={mount:mount,shape:shape,isKnown:isKnown,spikeOf:function(area){return FAM_OF[area]!=null?FAM_OF[area]:-1;},FAMILIES:FAMILIES,POLES:POLES,MOVE:MOVE,SEAT:SEAT};
+})(typeof window!=='undefined'?window:this);
+
+</script>
+<script>
+/* v6 (5 Dec): round five's order, words and forms; what is new is how each thing becomes the next.
+   Five glass terminals wait under «Agents don't work.», and the mark waits with them: its five spikes are loose, one for each agent.
+   The goal types in the box; «Move it»; one light leaves the box, comes down to the line and passes through the five in turn.
+   As the light enters a terminal, that terminal folds into the line and its words give way to its step; at the same moment ONE spike
+   travels home and docks into the mark. When the fifth has docked the mark is whole, and «Roxas does.» lights.
+   Then the one step that needs him lets a thread down, and the question hangs from it.
+   Everything on screen, the mark included, is a function of clocks kept here: T (the run), U (after his tap), X (one thing leaving for
+   the next) and I (time itself, which only goes forward: the mark's slow life). play only moves the clocks; seek(ms) shows any moment.
+   What the mark is given each frame goes through a follower with a top speed, so no change of state, however it comes
+   (Play again, Next example, his tap, a resize, the tab coming back), can move a spike in a step.
+   The words, the examples and the way an answer is made come from the accepted landing (research/heyroxas-site/landing-1/src.html:
+   GOK, GOW, goShape, ask), carried over as they are. Nothing loops: it plays once when the screen comes into view and rests alive. */
+(function(){
+var H=document.documentElement,CALM=matchMedia('(prefers-reduced-motion: reduce)').matches,FENCED=location.protocol==='about:';
+/* GOAPI names the address of the small function that asks the model (research/landing-first-screen-1dec/answer/worker.js).
+   It is empty in the accepted source too: the function is written, not deployed. Empty = the route is put together in the page, and the page says so. */
+var GOAPI='';
+function $(i){return document.getElementById(i);}
+function lang(){return (H.lang||'en').toLowerCase().indexOf('es')===0?'ES':'EN';}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+
+var GOK=[
+ {re:/client|customer|sell|sale|revenue|paying|mrr|income|\$|€|pay me|money|vend|venta|ingres|pagar|pago|paguen|dinero|plata/i,p:0,pc:65,
+  EN:{steps:['Pick who to reach first','Write the offer and the first message','Follow up each one, every day','Count answers; change what does not land'],t:'Who do I write to first?',q:'I draft the messages tonight; you only approve them.',a:['People who know you','Past clients','A cold list'],n:{2:{t:'Where is the list?',q:'I bring it in, clean it and write to each one; you only say where it is.',a:['Import from Google Sheets','Import a CSV file','Import from my CRM'],p:0,pc:60}}},
+  ES:{steps:['Elige a quién escribir primero','Escribe la oferta y el primer mensaje','Haz seguimiento a cada uno, cada día','Cuenta respuestas; cambia lo que no funciona'],t:'¿A quién le escribo primero?',q:'Redacto los mensajes esta noche; tú solo los apruebas.',a:['Gente que te conoce','Clientes anteriores','Una lista en frío'],n:{2:{t:'¿Dónde está la lista?',q:'La traigo, la limpio y le escribo a cada uno; tú solo dices dónde está.',a:['Importar de Google Sheets','Importar un archivo CSV','Importar de mi CRM'],p:0,pc:60}}}},
+ {re:/post|video|content|follow|audience|youtube|twitter|newsletter|reel|tiktok|subscribers|publica|seguidor|audiencia|contenido|bolet/i,p:0,pc:55,
+  EN:{steps:['Pick the one thing you post about','Draft a week of posts in your words','Queue them; you approve with a tap','Read what landed; do more of it'],t:'What is the one thing you post about?',q:'A week of drafts is ready tomorrow morning.',a:['What I am building','What I learned','My numbers']},
+  ES:{steps:['Elige el tema del que publicas','Redacta una semana de posts con tus palabras','Ponlos en cola; apruebas con un toque','Lee lo que funcionó; haz más de eso'],t:'¿Cuál es el tema del que publicas?',q:'Mañana temprano tienes una semana de borradores.',a:['Lo que estoy construyendo','Lo que aprendí','Mis números']}},
+ {re:/launch|waitlist|release|go live|publish|sign.?ups?|users|lanz|lista de espera|registr|usuarios/i,p:1,pc:60,
+  EN:{steps:['Decide what “launched” means','Cut it to the one version that can go live','Build what is missing, piece by piece','Put it live; count who comes'],t:'What counts as launched?',q:'The route is cut to reach this and nothing else.',a:['First stranger signs up','Ten people use it','First payment']},
+  ES:{steps:['Decide qué significa «lanzado»','Recórtalo a la versión que puede salir','Construye lo que falta, pieza por pieza','Publícalo; cuenta quién llega'],t:'¿Qué cuenta como lanzado?',q:'La ruta se recorta para llegar a esto y nada más.',a:['Se registra el primer desconocido','Diez personas lo usan','El primer pago']}},
+ {re:/build|app|feature|refactor|fix|bug|code|api|site|web|page|mvp|ship|migrat|deploy|test|constru|arregl|código|sitio|página|desplieg|prueba/i,p:0,pc:70,
+  EN:{steps:['Pick where to start','Split it into pieces, one agent each','Check every piece on the real thing','Bring you only what needs your eye'],t:'Where do I start?',q:'Each piece runs in its own agent while you do something else.',a:['Smallest thing that works','The hardest part','What users see first']},
+  ES:{steps:['Elige por dónde empezar','Divídelo en piezas, un agente cada una','Revisa cada pieza en lo real','Te trae solo lo que necesita tu ojo'],t:'¿Por dónde empiezo?',q:'Cada pieza corre en su propio agente mientras haces otra cosa.',a:['Lo más pequeño que funcione','La parte más difícil','Lo que ve el usuario primero']}},
+ {re:/./,p:0,pc:55,
+  EN:{steps:['Pick the first result worth having','Split the way there into small pieces','Move one piece every day','Bring you only what needs your tap'],t:'What would make this week count?',q:'I plan the pieces around your answer.',a:['A first version exists','One real person saw it','A number moved']},
+  ES:{steps:['Elige el primer resultado que valga la pena','Divide el camino en piezas pequeñas','Mueve una pieza cada día','Te trae solo lo que necesita tu toque'],t:'¿Qué haría que esta semana cuente?',q:'Planeo las piezas según tu respuesta.',a:['Existe una primera versión','Una persona real lo vio','Un número se movió']}}
+];
+var GOW={
+ EN:{why:['Agents don’t work.','Roxas does.'],btn:'Move it',ph:'What are you trying to get done?',step:'Step ',s0:'Goal kept. Said once.',done:'done',doneNow:'done · just now',needs:'needs your tap',yours:'your tap · done',on:'Roxas is on it',starts:'Roxas starts tonight',when:['','','tonight','this week','every day'],
+  cLive:'Five steps. Roxas takes four. <b>One needs your tap.</b>',cAfter:'That was all it needed from you today. <b>Where does Roxas bring the next one?</b>',cDemo:'Five steps moved. <b>One tap from you.</b>',
+  nPrev:'Preview: this answer is put together in the page from your words. On the site a model writes it.',nBusy:'Roxas’ live answer is busy right now: this is an example route.',wait:'Roxas is reading your goal',
+  tag1:'Example: Dimitri’s own goal, last week. Click the box and say yours.',tag:'Example, answered by the model. Click the box and say yours.',calm:'Say your goal. A route and the first thing that needs you come back.',
+  term:[['claude · ~/app','waiting for your approval · 40 min'],['claude · ~/api','context left 4% · compacting'],['claude · ~/site','explaining the goal again'],['claude · ~/docs','done 2 h ago · nobody looked'],['claude · ~/ops','which one was this?']],
+  demos:[['First hundred people on my waitlist',['Sign-up page built three ways','Waitlist form saves every answer','Launch video script written','Sign-ups counted every morning']],["Ship the billing refactor without breaking checkout", ["Pick the safety net that gates the release", "Map every code path where billing touches checkout", "Run old and new billing side by side on past orders", "Ship in small slices and report only what differs"], {"t": "What should stop this release if checkout looks wrong?", "q": "Roxas builds that check first, then runs it on every slice of the refactor before it goes out.", "a": ["Replay of last month's real orders", "Feature flag with instant rollback", "Staged rollout to a small share"], "p": 0, "pc": 72}],["Get my first 10 paying users for my SaaS", ["Pick who your first 10 buyers are", "Find 50 of them where they already talk about the problem", "Draft and send the first messages for you to approve", "Track replies and bring you the ones ready to pay"], {"t": "Who is the first person you want paying you?", "q": "Roxas builds a list of 50 people who fit and drafts the first outreach for you to approve.", "a": ["Solo founders and indie makers", "Small teams at growing companies", "Freelancers and agencies"], "p": 0, "pc": 62}]]},
+ ES:{why:['Los agentes no trabajan.','Roxas sí.'],btn:'Muévela',ph:'¿Qué quieres lograr?',step:'Paso ',s0:'Meta guardada. Dicha una vez.',done:'hecho',doneNow:'hecho · ahora mismo',needs:'necesita tu toque',yours:'tu toque · hecho',on:'Roxas está en eso',starts:'Roxas empieza esta noche',when:['','','esta noche','esta semana','cada día'],
+  cLive:'Cinco pasos. Roxas hace cuatro. <b>Uno necesita tu toque.</b>',cAfter:'Eso era todo lo que necesitaba de ti hoy. <b>¿Dónde te lleva Roxas el siguiente?</b>',cDemo:'Cinco pasos avanzaron. <b>Un toque tuyo.</b>',
+  nPrev:'Vista previa: esta respuesta se arma en la página con tus palabras. En el sitio la escribe un modelo.',nBusy:'La respuesta en vivo de Roxas está ocupada ahora: esta es una ruta de ejemplo.',wait:'Roxas está leyendo tu meta',
+  tag1:'Ejemplo: la meta del propio Dimitri, la semana pasada. Haz clic en la caja y di la tuya.',tag:'Ejemplo, respondido por el modelo. Haz clic en la caja y di la tuya.',calm:'Di tu meta. Vuelven una ruta y lo primero que te necesita.',
+  term:[['claude · ~/app','esperando tu aprobación · 40 min'],['claude · ~/api','queda 4% de contexto · compactando'],['claude · ~/site','explicando la meta otra vez'],['claude · ~/docs','listo hace 2 h · nadie lo miró'],['claude · ~/ops','¿cuál era esta?']],
+  demos:[['Las primeras cien personas en mi lista de espera',['Página de registro hecha de tres formas','El formulario guarda cada respuesta','Guion del video de lanzamiento escrito','Registros contados cada mañana']],["Lanzar mi tienda online este mes", ["Elegir qué vender primero y a quién", "Armar la tienda con catálogo, fotos y textos", "Conectar pagos, envíos y políticas de la tienda", "Preparar la salida y el primer aviso a clientes"], {"t": "¿Qué vas a vender primero para abrir la tienda?", "q": "Con tu respuesta, Roxas arma el catálogo inicial y deja lista la tienda para revisar contigo.", "a": ["Pocos productos, bien elegidos", "Todo mi catálogo desde el inicio", "Aún no lo tengo decidido"], "p": 0, "pc": 78}],["Conseguir trabajo remoto como desarrollador", ["Elegir el tipo de puesto que vas a buscar primero", "Armar tu CV y tu GitHub para ese puesto concreto", "Buscar ofertas remotas nuevas y filtrar las que encajan", "Preparar cada postulación y dejártela lista para enviar"], {"t": "¿Qué tipo de puesto remoto quieres que busque primero?", "q": "Roxas reúne ofertas de ese tipo y prepara tu CV a medida, para que lo revises esta semana.", "a": ["Frontend (web, React)", "Backend (APIs, datos)", "Full stack (de todo un poco)"], "p": 2, "pc": 58}]]}
+};
+
+
+/* the card of his own goal (the accepted page's taps.sets.claude[0]) */
+var FIRST={
+ EN:{t:'Your sign-up page is built three ways.',q:'Same words, three first screens. Which one goes live?',a:['The story','The proof first','The story, with your week inside'],p:2,pc:60},
+ ES:{t:'Tu página de registro está hecha de tres formas.',q:'Mismas palabras, tres primeras pantallas. ¿Cuál sale?',a:['La historia','La prueba primero','La historia, con tu semana dentro'],p:2,pc:60}};
+var XW={
+ EN:{pick:'Roxas’ pick',next:'Next example',nPage:'Preview: this route is put together in the page from your words. The model that answers is not connected here yet.'},
+ ES:{pick:'Lo que elegiría Roxas',next:'Otro ejemplo',nPage:'Vista previa: esta ruta se arma en la página con tus palabras. El modelo que responde aún no está conectado aquí.'}};
+var ORDER=[1,0,2];   /* the example a person who runs agents knows first (the one in his picture), then his own goal, then the third */
+
+/* an answer from the model is used only in the exact shape the page draws: four steps and one question with three options */
+function goShape(j){
+ function str(x,n){return typeof x==='string'&&x.trim().length>1&&x.length<=n;}
+ if(!j||!Array.isArray(j.steps)||j.steps.length!==4||!j.steps.every(function(x){return str(x,70);}))return null;
+ var c=j.card;if(!c||!str(c.t,80)||!str(c.q,110)||!Array.isArray(c.a)||c.a.length!==3||!c.a.every(function(x){return str(x,40);}))return null;
+ var p=c.p===0||c.p===1||c.p===2?c.p:0,pc=typeof c.pc==='number'&&c.pc>=50&&c.pc<=90?Math.round(c.pc):60;
+ return {steps:j.steps,card:{t:c.t,q:c.q,a:c.a,p:p,pc:pc}};
+}
+function goExample(goal){var k=GOK.filter(function(x){return x.re.test(goal);})[0],w=k[lang()]||k.EN;return {steps:w.steps,card:{t:w.t,q:w.q,a:w.a,p:k.p,pc:k.pc}};}
+/* the model's answer, or null: asked once, 7 seconds at most; every reason it did not come is written to the console */
+function ask(goal){
+ if(!GOAPI||FENCED)return Promise.resolve(null);
+ var o={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({goal:goal,lang:lang()})};
+ if(window.AbortSignal&&AbortSignal.timeout)o.signal=AbortSignal.timeout(7000);
+ return fetch(GOAPI,o).then(function(r){if(!r.ok)throw new Error('answer: the function said '+r.status);return r.json();})
+  .then(function(j){var a=goShape(j);if(!a)throw new Error('answer: not the shape the page draws');return a;})
+  .catch(function(e){console.error('goal answer not live, example shown instead:',e&&e.message||e);return null;});
+}
+
+var sec=$('gx'),wrap=$('gx-wrap'),stage=$('gx-stage'),fxs=$('gx-fxs'),probe=$('gx-probe'),box=$('gx-box'),field=$('gx-field'),inp=$('gx-in'),typ=$('gx-type'),typed=$('gx-typed'),btn=$('gx-go'),
+    under=$('gx-under'),tag=$('gx-tag'),nxt=$('gx-next'),row=$('gx-row'),zone=$('gx-zone'),zin=$('gx-zin'),cnt=$('gx-cnt'),card=$('gx-card'),note=$('gx-note'),join=$('gx-join'),ha=$('gx-a'),hb=$('gx-b'),
+    mkEl=$('gx-mark'),mkSt=$('gx-mst');
+var FX={};['stem','line','red','tailv','tailh','pt'].forEach(function(n){var e=el('i','gx-'+(n.indexOf('tail')===0?'tail':n));fxs.appendChild(e);FX[n]=e;});
+
+var W,XWD,DEMOS=[],cells=[],zitems=[],zbtns=[],g={c:[],h1:0},P=null,cur=null;
+/* the clocks (ms). T: the run. U: after his tap (-1 = not tapped). X: one thing leaving for the next (-1 = nothing leaving). I: time itself. */
+var T=0,U=-1,X=-1,I=0,UEND=3900,ust=0,SPEED=1,raf=0,last=0,running=false,near=false,inview=false,started=false,mode='before',di=0,turn=0,typN=-1,HAND=false,dirty=true,T0=Date.now();
+var xfn=null,xback=false,xrel=false,camDone=false;
+/* v7, a wide screen: when what is shown leaves for five that wait again, the five do not go out and come back: a step unfolds back into its terminal
+   (XK, while it leaves) and is simply there after (KEEPE). A phone keeps round six's way. */
+var XK=false,KEEPE=false;
+/* the run's numbers, in ms at speed 1: the same on every screen, so a change of size never moves the clock */
+var TYPE=44,STEM=520,RUN=800,RY=16.5,IN_ROW=900,CARD=950,DOCKD=1150,RELD=1000,REL0=420,RELS=120,XD=520,XB=420;
+var SP=[4,3,0,1,2];   /* step k is spike SP[k]: the mark fills round its body in the order the light crosses the five */
+function V(){return matchMedia('(max-width:860px)').matches;}
+function cl(x){return x<0?0:x>1?1:x;}
+function seg(t,a,d){return cl((t-a)/d);}
+function eio(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function eo(x){return 1-Math.pow(1-x,3);}
+function sm(x){x=cl(x);return x*x*x*(x*(x*6-15)+10);}   /* in and out with no start and no stop to feel: what the mark moves by */
+function two(n){return (n<10?'0':'')+n;}
+function px(e,l,t,w,h){var s=e.style;s.left=l.toFixed(1)+'px';s.top=t.toFixed(1)+'px';s.width=Math.max(0,w).toFixed(1)+'px';s.height=Math.max(0,h).toFixed(1)+'px';}
+function sv(e,n,x){e.style.setProperty(n,x.toFixed(3));}
+/* one run, as moments on the clock: n letters to type (0 = he typed them), hold = when the typing starts, rel = the spikes let go as the screen arrives (first time only) */
+/* v7: on a wide screen the mark is larger than round six's (it is sized for the screen), so a spike's way home is longer in px. Its travel takes
+   longer by the same share, so no piece moves more px in a frame than it did in round six. A phone: 1, as it was. */
+function markPace(){
+ if(V())return 1;
+ var w=mkEl.offsetWidth,w6=Math.max(118,Math.min(266,innerWidth*.104));   /* round six's mark at this width */
+ return w>w6?Math.min(1.6,w/w6):1;
+}
+function plan(n,hold,rel){
+ var p={n:n,hold:hold,rel:!!rel,type0:hold,typeDur:n*TYPE,mp:markPace()};p.dk=DOCKD*p.mp;p.rl=RELD*p.mp;
+ p.press=p.type0+p.typeDur+(n?650:140);   /* «Move it» */
+ p.light0=p.press+330;                    /* the light leaves the box */
+ p.row0=p.light0+STEM;                    /* it reaches the first of the five */
+ p.rowDur=5*CARD;p.rowEnd=p.row0+p.rowDur;   /* the line is whole */
+ p.whole=p.row0+4*CARD+60+p.dk;          /* the fifth spike is home: the mark is whole */
+ p.head=p.whole-360;                      /* «Agents don't work.» gives way to «Roxas does.» */
+ p.run=p.whole+1150;                      /* red runs from the kept goal to the step that needs him */
+ p.need=p.run+RUN;p.q=p.need+560;         /* that step lets its thread down, and the question hangs from it */
+ p.end=p.q+1750;return p;
+}
+
+/* ---------- the mark ----------
+   One module (roxas-mark.js, a copy with three small additions: see the hand-in). Here it is never played: each frame it is told
+   how far each spike is from loose to home, how lit each piece is, and what time it is. */
+var MK=null,MKX=false,MK0=4000,F={},pk=[1,1,1,1,1],ps=[1,1,1,1,1],SOFT=90,MQ=0,slowN=0;
+function markUp(){
+ if(MK||MKX||!window.RxMark)return;
+ try{MK=window.RxMark.mount(mkEl,{stage:mkSt,floor:0});MK.pause();MQ=MK.quality();}
+ catch(e){MK=null;MKX=true;console.error('the mark is not on this screen:',e&&e.message||e);}
+}
+/* a follower: goes to its goal no faster than up/down per ms (by hand it is simply there) */
+function fol(n,goal,up,down,d){
+ var v=F[n];if(v==null||HAND||CALM){F[n]=goal;return goal;}
+ if(goal>v)v=Math.min(goal,v+up*d);else if(goal<v)v=Math.max(goal,v-down*d);
+ F[n]=v;return v;
+}
+function soft(n,v,d){var w=F[n];if(w==null||HAND||CALM){F[n]=v;return v;}w+=(v-w)*(1-Math.exp(-d/SOFT));F[n]=w;return w;}
+function room(){   /* how far out the loose spikes may hover: as far as the screen and the line beside them allow, in the mark's own units */
+ var r=mkEl.getBoundingClientRect(),u=r.width/2/1.04,cx=r.left+r.width/2,hr=ha.getBoundingClientRect();
+ if(!(u>0))return .5;
+ var right=(innerWidth-2-cx)/u,left=g.V?(cx-hr.right-2)/u:9;
+ return Math.max(.26,Math.min(.6,right-1.16,left-1.16));
+}
+function markDraw(d){
+ markUp();if(!MK)return;
+ var p=P,t=T,k,dock=[0,0,0,0,0],lit=[0,0,0,0,0,0],sum=0,x;
+ for(k=0;k<5;k++){
+  var d0=p.row0+k*CARD+60,goal=t<d0?(p.rel?1-seg(t,REL0+k*RELS,p.rl):0):seg(t,d0,p.dk);
+  if(xrel&&X>=(4-k)*70)goal=0;                 /* leaving for the next run: they let go again, last home first */
+  if(mode==='before'&&!started)goal=1;         /* before the screen has been seen: whole */
+  if(HAND||CALM)pk[k]=ps[k]=goal;else{pk[k]=goal>pk[k]?Math.min(goal,pk[k]+d/p.dk):Math.max(goal,pk[k]-d/p.rl);ps[k]+=(pk[k]-ps[k])*(1-Math.exp(-d/SOFT));}   /* no faster than its own pace, and no change of speed in a step either */
+  var e=sm(ps[k]);dock[SP[k]]=e;sum+=e;
+  x=(t-d0-p.dk)/1000;                           /* home: one pulse of its own light */
+  lit[SP[k]]=fol('l'+k,.4+.6*sm(seg(ps[k],.45,.55))+(x>0&&ps[k]>.995?.5*Math.min(1,x/.12)*Math.exp(-x/.6):0),.004,.003,d);
+ }
+ lit[5]=fol('lb',.58+.42*sum/5,.002,.002,d);    /* the body brightens with each one that comes home */
+ var fl=0,wk=0;
+ x=(t-p.press-140)/1000;if(x>0&&mode!=='before')fl=.34*Math.min(1,x/.1)*Math.exp(-2.2*x);   /* «Move it»: Roxas hears it */
+ x=(t-p.whole)/1000;if(x>0&&sum>4.99)fl=Math.max(fl,Math.min(1,x/.1)*Math.exp(-2.2*x));       /* whole: the landing's own flash */
+ if(U>=0){x=(U-750)/1000;if(x>0)fl=Math.max(fl,.6*Math.min(1,x/.1)*Math.exp(-2.2*x));wk=.9*seg(U,1700,700)*(1-.65*seg(U,2700,1200));}
+ try{
+  MK.drive({dock:dock,lit:lit,flash:fol('fl',fl,.012,.004,d),work:fol('wk',wk,.0015,.0015,d),gap:soft('gs',fol('gap',room(),.0005,.0005,d),d),rock:.62});
+  MK.seek(MK0+I);
+ }catch(er){console.error('the mark did not move:',er&&er.message||er);}
+}
+/* keep it fluid: give up sharpness before frames (the module does this by itself only when it runs on its own clock) */
+function pace(dt){
+ if(!MK||HAND||!MQ)return;
+ if(dt>30){slowN++;if(slowN>24&&MQ>.75){MQ=Math.max(.75,MQ-.25);MK.quality(MQ);slowN=0;}}else if(dt<20)slowN=0;
+}
+new MutationObserver(function(){if(MK)try{MK.theme();}catch(e){console.error('the mark kept its old background:',e&&e.message||e);}dirty=true;kick();}).observe(H,{attributes:true,attributeFilter:['data-bg']});
+
+/* the first agent's clock only climbs */
+function clock(){var c=cells[0];if(!c||!c.ck)return;var s=40*60+14+Math.max(0,Math.floor((Date.now()-T0)/1000));c.ck.textContent=Math.floor(s/60)+':'+two(s%60);}
+setInterval(clock,1000);
+
+function build(){
+ W=GOW[lang()]||GOW.EN;XWD=XW[lang()]||XW.EN;
+ ha.textContent=W.why[0];
+ var m=/^(.*\s)(\S+?)([.!?]*)$/.exec(W.why[1]);hb.textContent='';
+ if(m){hb.appendChild(document.createTextNode(m[1]));hb.appendChild(el('em','',m[2]));hb.appendChild(document.createTextNode(m[3]));}else hb.textContent=W.why[1];
+ btn.textContent=W.btn;inp.placeholder=W.ph;inp.setAttribute('aria-label',W.ph);tag.textContent=W.calm;
+ nxt.textContent=XWD.next;nxt.appendChild(el('i','','→'));
+ cells.forEach(function(c){c.el.remove();});cells=[];
+ for(var k=0;k<5;k++){
+  var c=el('div','gx-cell'),sh=el('div','gx-shell'),tx=el('span','tx'),ck=null,parts=W.term[k][1].split(' · ');
+  c.style.setProperty('--i',k);sh.setAttribute('aria-hidden','true');sh.appendChild(el('i','gx-glass'));
+  if(k===0&&parts.length===2){tx.appendChild(document.createTextNode(parts[0]+' · '));ck=el('b');tx.appendChild(ck);}else tx.textContent=W.term[k][1];
+  tx.appendChild(el('i','gx-cur','▍'));
+  sh.appendChild(el('span','lb',W.term[k][0]));sh.appendChild(tx);
+  var sp=el('div','gx-step'),st=el('span','tx'),ss=el('span','st'),rg=el('i','gx-ring');
+  sp.appendChild(el('span','lb',W.step+(k+1)));sp.appendChild(st);sp.appendChild(ss);
+  c.appendChild(sh);c.appendChild(sp);c.appendChild(rg);row.insertBefore(c,zone);
+  cells.push({el:c,ck:ck,tx:st,st:ss,ring:rg,step:sp,shell:sh});
+ }
+ DEMOS=W.demos.map(function(d,i){return {goal:d[0],tag:i===0?W.tag1:W.tag,ans:{steps:d[1],card:d[2]||FIRST[lang()]||FIRST.EN}};});
+ clock();fit();
+}
+/* sizes that are settled before anything moves, so that nothing is pushed later: on a wide screen every step's words get the same
+   room; on a phone the five rows get one height; the question's room is kept under them from the start */
+var KEEP=202;   /* a phone: the room kept under the list for what comes after his tap */
+/* the whole stands where the first example put it: what a later one needs more (a longer question, a third line) goes below it, so nothing he is looking at moves when the example changes */
+var ANCH='';
+function anchor(){
+ if(V()){if(ANCH){sec.style.alignItems='';wrap.style.marginTop='';ANCH='';}return;}
+ var key=innerWidth+'x'+innerHeight+lang()+(cur?1:0);if(key===ANCH)return;ANCH=key;
+ sec.style.alignItems='flex-start';wrap.style.marginTop='0px';
+ var cs=getComputedStyle(sec),h=wrap.offsetHeight,roomY=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);   /* the section is as tall as the screen, or as its content when that is taller */
+ wrap.style.marginTop=Math.max(0,(roomY-h)/2).toFixed(1)+'px';
+}
+function fit(){
+ var m=0,zh,hd=ha.parentNode;hd.style.fontSize='';
+ if(V()){var room2=hd.parentNode.clientWidth-mkEl.offsetWidth-14,wd=Math.max(ha.offsetWidth,hb.offsetWidth);if(wd>room2)hd.style.fontSize=Math.max(22,Math.floor(parseFloat(getComputedStyle(hd).fontSize)*room2/wd*10)/10)+'px';}row.style.setProperty('--txh','0px');row.style.removeProperty('--rowh');row.style.removeProperty('--keep');zone.style.minHeight='';
+ if(!V()){cells.forEach(function(c){m=Math.max(m,c.tx.offsetHeight);});row.style.setProperty('--txh',m+'px');
+  zh=zin.offsetHeight;if(zh>zone.offsetHeight)zone.style.minHeight=zh+'px';}
+ else{
+  cells.forEach(function(c){m=Math.max(m,c.step.offsetHeight+4);});m=Math.ceil(m);row.style.setProperty('--rowh',m+'px');
+  /* the sheet opens from under the second row; the room kept under the list holds what it needs past the fifth */
+  row.style.setProperty('--zt',(2*m-3)+'px');
+  row.style.setProperty('--keep',Math.max(KEEP,ust>=2?0:2*m-3+zone.offsetHeight-5*m+10)+'px');
+ }
+ anchor();
+}
+function measure(){
+ g.V=V();g.bh=probe.offsetHeight;g.x0=box.offsetLeft;g.yBox=box.offsetTop+Math.min(box.offsetHeight,g.bh)/2;g.yRow=row.offsetTop;g.S1=Math.max(0,g.yRow-g.yBox);
+ for(var k=0;k<5;k++)g.c[k]=g.V?cells[k].el.offsetTop:cells[k].el.offsetLeft;
+ g.c[5]=g.c[4]+(g.V?cells[4].el.offsetHeight:cells[4].el.offsetWidth);
+ g.L=Math.max(1,g.c[5]);g.ch=cells[0].el.offsetHeight;g.ro=g.V?RY:0;
+}
+
+/* ---------- one moment of the clocks ---------- */
+function draw(){
+ var p=P,t=T,v,k,s=-1,tot,TAIL,a0,a1;
+ measure();v=g.V;tot=g.S1+g.L;TAIL=v?110:230;
+ /* one thing leaving for the next: out, and (when the same thing comes back in other words) in again */
+ sv(stage,'--xo',X<0?0:X<XD?eio(X/XD):xback?1-eio(seg(X,XD,XB)):1);
+ /* the screen arrives, in order: the line, the mark, the box, what is under it, then the five one by one */
+ sv(ha,'--ea',eo(seg(t,0,880)));sv(hb,'--eb',eo(seg(t,140,740)));sv(mkEl,'--em',eio(seg(t,60,800)));
+ sv(box,'--ebx',eo(seg(t,280,620)));sv(nxt,'--eu',eo(seg(t,420,480)));sv(tag,'--et',eo(seg(t,IN_ROW,620)));
+ /* the goal types itself in the box */
+ if(cur&&cur.typed){
+  var n=t<p.type0?0:Math.min(cur.goal.length,Math.floor((t-p.type0)/TYPE)+1);
+  if(n!==typN){typN=n;typed.textContent=cur.goal.slice(0,n);}
+  box.classList.toggle('typing',t>=p.type0-400);
+  field.style.minHeight=cur.h>g.h1+2?(g.h1+(cur.h-g.h1)*eio(seg(t,p.type0-420,420))).toFixed(1)+'px':'';
+  typ.style.setProperty('--co',t>=p.type0-380&&t<p.light0+160?1:0);
+ }
+ /* «Move it» presses; the box takes the goal and warms while the light leaves it */
+ var pr=seg(t,p.press,360);btn.style.transform=pr>0&&pr<1?'scale('+(1-.07*Math.sin(Math.PI*pr)).toFixed(4)+')':'';
+ box.style.setProperty('--warm',(t>=p.press?.9*Math.min(eo(seg(t,p.press,300)),1-eio(seg(t,p.row0+300,1500))):0).toFixed(3));
+ /* the light: down the stem from the left end of the box, then through the five, one in each CARD ms; s = how far along that path, in px */
+ if(t>=p.light0){
+  if(t<p.row0)s=g.S1*Math.pow(seg(t,p.light0,STEM),1.6);
+  else if(t<p.rowEnd){k=Math.min(4,Math.floor((t-p.row0)/CARD));s=g.S1+g.c[k]+(g.c[k+1]-g.c[k])*((t-p.row0)/CARD-k);}
+  else s=tot+(t-p.rowEnd)*(g.c[5]-g.c[4])/CARD;
+ }
+ var sb=s<0?0:Math.min(s,tot),lit=s>=0&&s-TAIL<tot;
+ px(FX.stem,g.x0,g.yBox,1,Math.min(sb,g.S1));
+ if(v)px(FX.line,g.x0,g.yRow,1,sb-g.S1);else px(FX.line,g.x0,g.yRow,sb-g.S1,1);
+ function al(u){return cl(1-(s-u)/TAIL);}
+ function gr(dir,u0,u1){return 'linear-gradient('+dir+',color-mix(in srgb,var(--red) '+(al(u0)*100).toFixed(1)+'%,transparent),color-mix(in srgb,var(--red) '+(al(u1)*100).toFixed(1)+'%,transparent))';}
+ FX.tailv.style.opacity=0;FX.tailh.style.opacity=0;
+ if(lit){
+  a0=Math.max(0,s-TAIL);a1=Math.min(s,v?tot:g.S1);
+  if(a1>a0){px(FX.tailv,g.x0-.5,g.yBox+a0,2,a1-a0);FX.tailv.style.background=gr('180deg',a0,a1);FX.tailv.style.opacity=1;}
+  if(!v){a0=Math.max(g.S1,s-TAIL);a1=Math.min(s,tot);
+   if(a1>a0){px(FX.tailh,g.x0+a0-g.S1,g.yRow-.5,a1-a0,2);FX.tailh.style.background=gr('90deg',a0,a1);FX.tailh.style.opacity=1;}}
+ }
+ var ho=s>=0&&s<=tot?Math.min(seg(t,p.light0,140),cl((tot-s)/70)):0,hx,hy;
+ if(v||s<=g.S1){hx=g.x0+.5;hy=g.yBox+Math.max(0,Math.min(s,tot));}else{hx=g.x0+Math.min(s,tot)-g.S1;hy=g.yRow+.5;}
+ /* the five. Before the light: a terminal, arriving in its turn. As the light enters it: the glass folds into the line (--fm),
+    its words leave (--to), the step's words come in their place (--si), the ring seats it on the line (--f) */
+ var b=[],glint=-1,back=XK&&!v&&X>=0?1-eio(seg(X,0,XD)):1,keep=KEEPE&&!v&&!HAND;
+ row.style.setProperty('--lv',XK&&!v?'0':'1');
+ for(k=0;k<5;k++){
+  var c=cells[k],tk=p.row0+k*CARD,m=seg(t,tk-40,880),f=0,h=0,d=0,nn=0,wo=0,so=0;
+  b[k]=g.c[k]+g.ro;
+  if(t>=tk+120){f=eo(seg(t,tk+120,460));h=1-eio(seg(t,tk+520,1200));}
+  if(back<1){m*=back;f*=back;h*=back;}
+  if(k===0){d=seg(t,p.run-320,420);wo=seg(t,p.run-320,520);so=wo;}
+  else if(k===1){nn=seg(t,p.need-120,420);wo=seg(t,p.need-120,520);so=seg(t,p.need,520);
+   if(U>=0){nn*=1-seg(U,750,320);d=seg(U,750,320);so*=Math.min(1,Math.abs(U-750)/240);}}
+  else{so=seg(t,p.need+180+(k-2)*150,560);
+   if(k===2&&U>=0){nn=seg(U,1640,360);wo=seg(U,1700,520);so*=Math.min(1,Math.abs(U-1700)/220);}
+   if(k>2&&U>=0){var tg=2350+(k-3)*520;h=Math.max(h,Math.sin(Math.PI*seg(U,tg-260,900)));wo=.55*Math.sin(Math.PI*seg(U,tg-260,1300));}}   /* after his tap the line goes on: a light visits what comes next */
+  var cs=c.el.style;
+  cs.setProperty('--e',keep?'1.000':eo(seg(t,IN_ROW+k*95,640)).toFixed(3));cs.setProperty('--fm',eio(m).toFixed(3));cs.setProperty('--fz',seg(m,.84,.16).toFixed(3));
+  cs.setProperty('--to',(1-seg(m,.02,.4)).toFixed(3));cs.setProperty('--si',eo(seg(m,.4,.6)).toFixed(3));
+  cs.setProperty('--f',f.toFixed(3));cs.setProperty('--h',h.toFixed(3));cs.setProperty('--d',d.toFixed(3));
+  cs.setProperty('--n',nn.toFixed(3));cs.setProperty('--on',wo.toFixed(3));cs.setProperty('--so',so.toFixed(3));
+ }
+ /* red: from the kept goal to the step that needs him; one step further after his tap */
+ var r01=eio(seg(t,p.run,RUN)),r12=U>=0?eio(seg(U,900,800)):0,ext=(b[1]-b[0])*r01+(b[2]-b[1])*r12;
+ if(v)px(FX.red,g.x0,g.yRow+b[0],1,ext);else px(FX.red,g.x0+b[0],g.yRow,ext,1);
+ FX.red.style.opacity=ext>0?1:0;
+ cells[1].ring.classList.toggle('pulse',t>=p.need&&U<0);
+ /* the light again, after his tap: from the step Roxas starts tonight on to the two that follow */
+ if(U>=2050&&U<3500){var gu=eio(seg(U,2050,1300)),gp=b[2]+(b[4]-b[2])*gu;ho=Math.sin(Math.PI*seg(U,2050,1450));
+  if(v){hx=g.x0+.5;hy=g.yRow+gp;}else{hx=g.x0+gp;hy=g.yRow+.5;}}
+ FX.pt.style.opacity=ho.toFixed(3);FX.pt.style.transform='translate('+hx.toFixed(1)+'px,'+hy.toFixed(1)+'px)';
+ /* the line over the screen: «Agents don't work.» gives way, «Roxas does.» lights from its first letter */
+ var ta=1-.72*eio(seg(t,p.head,1100)),tl=eio(seg(t,p.head+120,1300)),fd=FD;
+ ha.style.setProperty('--a',fol('ha',ta,.0012,.0012,fd).toFixed(3));hb.style.setProperty('--lit',fol('hl',tl,.0012,.0012,fd).toFixed(3));
+ /* after his tap: his step is done, the next one is Roxas' */
+ if(U>=750&&ust<1){ust=1;cells[1].st.textContent=W.yours;cells[1].el.classList.remove('now');cells[1].el.classList.add('done');}
+ if(U>=1100&&ust<2){ust=2;cnt.innerHTML=W.cAfter;card.textContent='';note.textContent='';join.hidden=false;zitems=[cnt,join];zbtns=[];zone.classList.add('gx-aft');row.classList.add('gx-aft');}
+ if(U>=1700&&ust<3){ust=3;cells[2].st.textContent=W.starts;cells[2].el.classList.add('now');}
+ /* the question hangs from the step that needs him: the thread comes down, then the words, then the three answers one by one */
+ var fo=U>=0?1-seg(U,300,400):1,fi=U>=0?eo(seg(U,1900,800)):0;
+ var th=eio(seg(t,p.need+240,1100))*(U>=0?1-eio(seg(U,450,560)):1);
+ sv(zin,'--th',th);sv(zone,'--zo',ust>=2?1:th);
+ zitems.forEach(function(e,i){e.style.setProperty('--o',(ust>=2?fi:eo(seg(t,p.q+i*160,760))*fo).toFixed(3));});
+ zbtns.forEach(function(e,i){e.style.setProperty('--bo',(eo(seg(t,p.q+3*160+i*110,640))*fo).toFixed(3));});
+ zone.style.pointerEvents=t>=p.q+900?'auto':'none';
+ /* a tall screen: the whole stands lower while the question's room is empty, and rises as the question comes; once, never again after */
+ var cam=0;
+ if(CAM&&!v&&!camDone){
+  /* v7: by half of the room the question takes, so that what is on screen before it is centred on the screen; the rise takes as long as its way asks
+     (15.5 ms a px, a little under round six's own pace at any width: the mark, which rides with it, moves no faster than it did) and ends when round six's did */
+  var camD=Math.max(0,(row.offsetHeight-g.ch)/2),camT=Math.max(1250,camD*15.5);
+  cam=camD*(1-sm(seg(t,p.need+1390-camT,camT)));if(!HAND&&t>=p.need+1400)camDone=true;}
+ wrap.style.setProperty('--cam',cam.toFixed(1)+'px');
+}
+var FD=0,CAM=true;
+function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick);}}
+function tick(now){
+ raf=0;var dt=Math.max(0,Math.min(50,now-last)),d=dt*SPEED;last=now;   /* a frame is never longer than 50 ms on these clocks: a tab that comes back goes on from where it was */
+ if(X>=0){X+=d;dirty=true;
+  if(xfn&&X>=XD){var fn=xfn;xfn=null;fn();}
+  if(!xfn&&X>=(xback?XD+XB:XD)){X=-1;xback=false;xrel=false;XK=false;}}
+ else if(running&&(near||mode==='live')){T+=d;dirty=true;var stop=P.stop||P.end;if(T>=stop){T=stop;running=false;}}
+ if(U>=0&&U<UEND){U=Math.min(UEND,U+d);dirty=true;}
+ I+=d;FD=d;pace(dt);
+ if(dirty||settling()){dirty=false;draw();}
+ markDraw(d);
+ if(near||running||X>=0||(U>=0&&U<UEND))raf=requestAnimationFrame(tick);
+}
+function settling(){var p=P,ta=1-.72*eio(seg(T,p.head,1100)),tl=eio(seg(T,p.head+120,1300));return F.ha!=null&&(Math.abs(F.ha-ta)>.0005||Math.abs(F.hl-tl)>.0005);}
+
+/* ---------- what a run holds ---------- */
+function resetRun(){
+ U=-1;ust=0;cur=null;typN=-1;typed.textContent='';field.style.minHeight='';box.classList.remove('typing');
+ cells.forEach(function(c){c.el.classList.remove('done','now');c.st.textContent='';});
+ cnt.textContent='';card.textContent='';note.textContent='';join.hidden=true;zitems=[];zbtns=[];zone.classList.remove('gx-aft');row.classList.remove('gx-aft');
+}
+function setRun(D,isTyped){
+ cur={goal:D.goal,typed:isTyped,card:D.card,h:0};
+ var all5=[W.s0].concat(D.steps);
+ cells.forEach(function(c,k){c.tx.textContent=all5[k];c.st.textContent=k===0?(D.fresh?W.doneNow:W.done):k===1?W.needs:W.when[k];c.el.classList.toggle('done',k===0);c.el.classList.toggle('now',k===1);});
+ /* the one question, with Roxas' pick */
+ var d=D.card,t=el('p','t',d.t),q=el('p','q',d.q),ops=el('div','ops');
+ cnt.innerHTML=W.cLive;card.textContent='';join.hidden=true;zbtns=[];
+ d.a.forEach(function(a,k){var b=el('button',k===d.p?'pk':'');b.type='button';b.appendChild(el('span','',a));
+  if(k===d.p)b.appendChild(el('small','','✓ '+XWD.pick+' · '+d.pc+'%'));
+  b.onclick=function(){if(U>=0||T<P.q+900)return;b.classList.add('ch');ops.classList.add('done');U=0;kick();};ops.appendChild(b);zbtns.push(b);});
+ [t,q,ops].forEach(function(e){card.appendChild(e);});note.textContent=D.note||'';zitems=[cnt,t,q,note];fit();
+ box.classList.toggle('demo',isTyped);typN=-1;typed.textContent='';field.style.minHeight='';g.h1=field.offsetHeight;
+ if(isTyped){typed.textContent=D.goal;cur.h=field.offsetHeight;typed.textContent='';}
+}
+/* one thing leaves for the next: what is shown goes out (and the spikes let go, when a run follows), fn changes it, the next comes in on the run's own clock */
+function leave(fn,back,rel){
+ if(CALM||!started||T<IN_ROW){XK=false;KEEPE=false;fn();dirty=true;kick();return;}
+ running=false;xfn=fn;xback=!!back;xrel=!!rel;XK=!!rel&&!V();if(XK)KEEPE=true;X=0;dirty=true;kick();
+}
+/* an example says itself, once */
+function demo(i,first){
+ if(WARM){PEND=function(){demo(i,first);};return;}   /* asked while the run is being made ready: it plays the moment that is done */
+ var D=DEMOS[ORDER[i%ORDER.length]],mine=++turn;if(document.activeElement===inp)inp.blur();
+ leave(function(){
+  if(mine!==turn)return;
+  resetRun();inp.value='';inp.style.height='';
+  setRun({goal:D.goal,steps:D.ans.steps,card:D.ans.card,note:'',fresh:false},true);
+  tag.textContent=D.tag;P=plan(D.goal.length,first?2700:IN_ROW+1250,first);T=CALM?P.end:first?0:IN_ROW;mode='demo';started=true;running=!CALM;dirty=true;kick();
+ },false,true);
+}
+/* the box is his: the five wait again */
+function toBefore(){
+ if(WARM)return;
+ turn++;
+ leave(function(){box.classList.remove('demo');tag.textContent=W.calm;resetRun();mode='before';P=plan(0,IN_ROW+1250);P.stop=IN_ROW+1200;T=IN_ROW;running=true;dirty=true;},false,true);
+}
+function go(){
+ if(WARM){PEND=go;return;}
+ if(mode==='demo'){inp.focus();return;}
+ var goal=inp.value.replace(/\s+/g,' ').trim();if(goal.length<3){inp.focus();return;}
+ var mine=++turn,live=!!GOAPI&&!FENCED;
+ function run(){
+  if(mine!==turn)return;
+  tag.textContent=live?W.wait+'…':'';
+  ask(goal).then(function(ans){
+   if(mine!==turn)return;
+   var R=ans||goExample(goal),at=T;
+   resetRun();
+   setRun({goal:goal,steps:R.steps,card:R.card,note:ans?'':(live?W.nBusy:XWD.nPage),fresh:true},false);
+   tag.textContent='';P=plan(0,Math.max(at+160,IN_ROW+1100));T=CALM?P.end:at;mode='live';started=true;running=!CALM;dirty=true;kick();
+  });
+ }
+ if(mode==='before'&&started&&X<0&&U<0)run();   /* the five already wait for him: the light leaves at once, nothing steps out */
+ else leave(function(){if(mine!==turn)return;resetRun();mode='before';P=plan(0,IN_ROW+1250);P.stop=IN_ROW+1200;T=IN_ROW;running=true;run();},false,true);
+}
+inp.onfocus=function(){if(mode==='demo')toBefore();};
+inp.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();go();}};
+inp.addEventListener('input',function(){inp.value=inp.value.replace(/\s+/g,' ');inp.style.height='auto';inp.style.height=inp.scrollHeight+'px';});
+btn.onclick=go;
+nxt.onclick=function(){di=(di+1)%ORDER.length;demo(di,false);};
+/* a change of size never moves the clock (the run's numbers are the same on every screen); when the screen changes kind, wide to phone or back, it steps out and comes back in its new shape */
+var WASV=V(),swapN=0;
+addEventListener('resize',function(){
+ var v=V();
+ if(v!==WASV){WASV=v;var mine=++swapN;wrap.style.transition='none';wrap.classList.add('swap');void wrap.offsetWidth;wrap.style.transition='';
+  setTimeout(function(){if(mine===swapN)wrap.classList.remove('swap');},90);}
+ if(cur)fit();else anchor();dirty=true;draw();markDraw(0);kick();
+});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){last=performance.now();kick();}});
+
+build();P=plan(0,IN_ROW+1250);P.stop=IN_ROW+1200;draw();
+function see(){if(WARM)return;if(!started&&mode==='before'&&document.activeElement!==inp)demo(0,true);else kick();}
+/* ---------- made ready with the page ----------
+   A browser makes each kind of drawing ready the first time it is used (the light, a glass folding, a glow, the mark's own picture), and that first time
+   costs a frame of 0.1 to 0.3 s: measured here, a dozen such frames in a first run, none in the second. So the run is drawn once now, one moment
+   of it every tenth of a second, over the top of the page at 1% (nobody can see it), while the page itself is still arriving. When he gets to the run nothing in it is new. */
+var WARM=false,WSTEP=100,WSTOP=false,PEND=null;
+function look(){   /* where the screen really is (asked directly: the watcher below only speaks when something changes) */
+ var r=sec.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)),was=inview;
+ near=vis>0;inview=near&&r.height>0&&(vis/r.height>=.45||vis>=innerHeight*.6);
+ if(inview&&!was)see();else if(near)kick();
+}
+function warm(){
+ if(CALM||WARM||started||!window.requestAnimationFrame||!DEMOS.length)return;
+ WARM=true;
+ var keep=wrap.getAttribute('style'),D=DEMOS[ORDER[0]],n=0,K,L0=lang();
+ sec.style.minHeight=sec.offsetHeight+'px';   /* the screen keeps its place and its length in the page (it is still where «go to the box» goes); only what it holds is lifted out */
+ wrap.style.cssText=(keep||'')+';position:fixed;left:calc(50vw - var(--W)/2);top:6vh;margin:0;transform:none;transition:none;opacity:.01;z-index:3;pointer-events:none';   /* no fade on the way: it is at 1% from its first frame */
+ HAND=true;resetRun();setRun({goal:D.goal,steps:D.ans.steps,card:D.ans.card,note:'',fresh:false},true);P=plan(D.goal.length,2700,true);mode='demo';
+ /* one moment every tenth of a second; around the moment the light enters the row, every frame (what is first drawn there lasts less than a tenth) */
+ K=[];for(n=0;n<=P.end;n+=WSTEP){K.push([n,-1]);if(n<P.row0&&n+WSTEP>P.row0)for(var q=P.row0-34;q<P.row0+150;q+=17)K.push([q,-1]);}
+ for(n=0;n<=UEND;n+=WSTEP*1.5)K.push([P.end,n]);n=0;
+ (function f(){
+  var b,o;
+  if(n<K.length&&!WSTOP){
+   T=K[n][0];I=T;
+   if(K[n][1]>=0){if(U<0){b=card.querySelector('.ops button.pk');o=card.querySelector('.ops');if(b)b.classList.add('ch');if(o)o.classList.add('done');}U=K[n][1];}
+   try{draw();markDraw(0);}catch(er){console.error('the run was not made ready:',er&&er.message||er);n=K.length;}
+   n++;requestAnimationFrame(f);return;
+  }
+  /* back to how the page starts: the five wait, the mark whole, nothing said */
+  resetRun();box.classList.remove('demo');tag.textContent=W.calm;mode='before';P=plan(0,IN_ROW+1250);P.stop=IN_ROW+1200;T=0;I=0;camDone=false;
+  if(keep==null)wrap.removeAttribute('style');else wrap.setAttribute('style',keep);
+  sec.style.minHeight='';
+  if(lang()!==L0){build();try{wk();}catch(er){}}   /* the language changed meanwhile */
+  ANCH='';anchor();pk=[1,1,1,1,1];ps=[1,1,1,1,1];F={};started=false;XK=false;KEEPE=false;draw();markDraw(0);HAND=false;WARM=false;WSTOP=false;
+  look();   /* in view already: the first run starts, which is also what «play again» asked for */
+  if(PEND===go){PEND=null;go();}PEND=null;
+ })();
+}
+if(!window.IntersectionObserver){near=inview=true;see();}
+else{
+ new IntersectionObserver(function(e){if(!WARM)look();else if(e[0].isIntersecting)WSTOP=true;   /* he is already here: the run starts at once, made ready or not */
+ },{threshold:[0,.2,.45,.7]}).observe(sec);
+ warm();
+}
+
+/* ---------- the founder's week (round three, as it was) ---------- */
+var WK={
+EN:{wkP:'“I typed every next step myself.”',wkH:'Then Roxas started <em>asking</em>.',
+ wkL:'Roxas is built by someone who runs his own work through it. Prompts he typed in a terminal, per day:',
+ bars:[['22 Nov',152],['23',131],['24',92],['25',204],['26',79],['27',1],['28',4],['29',0]],cut:'Roxas brings the next step',
+ pf:[['18<em>of</em>19','of his messages on the last day answered something Roxas brought him.'],['3.5','words: his median message that day.'],['0','prompts typed in a terminal that day.']],
+ wkN:'One person, one week, counted on his own record (22 to 29 Nov 2026; the 29th is half a day). He did not type less in total: what he types now is answers, not instructions. Your week will be your own.'},
+ES:{wkP:'«Cada paso siguiente lo escribía yo.»',wkH:'Entonces Roxas empezó a <em>preguntar</em>.',
+ wkL:'Roxas lo construye alguien que pasa su propio trabajo por él. Prompts que escribió en una terminal, por día:',
+ bars:[['22 nov',152],['23',131],['24',92],['25',204],['26',79],['27',1],['28',4],['29',0]],cut:'Roxas trae el siguiente paso',
+ pf:[['18<em>de</em>19','de sus mensajes del último día respondieron algo que Roxas le trajo.'],['3,5','palabras: su mensaje típico ese día.'],['0','prompts escritos en una terminal ese día.']],
+ wkN:'Una persona, una semana, contada en su propio registro (22 al 29 nov 2026; el 29 es medio día). No escribió menos en total: lo que escribe ahora son respuestas, no instrucciones. Tu semana será la tuya.'}};
+var WKSHOWN=false;
+function wk(){
+ var l=WK[lang()];$('wk-p').textContent=l.wkP;$('wk-h').innerHTML=l.wkH;$('wk-l').textContent=l.wkL;$('wk-n').textContent=l.wkN;
+ var bs=$('wk-bars');bs.textContent='';
+ l.bars.forEach(function(b,i){var d=document.createElement('div');if(i>=4)d.className='pg';d.innerHTML='<em></em><b></b><small></small>';d.children[0].textContent=b[1];d.children[1].dataset.h=Math.max(1.5,b[1]/204*80);d.children[2].textContent=b[0];bs.appendChild(d);});
+ var cut=document.createElement('p');cut.className='cut';cut.style.left='calc(50% - clamp(3px,.6vw,9px))';cut.innerHTML='<span></span>';cut.firstChild.textContent=l.cut+' →';bs.appendChild(cut);
+ var f=$('wk-f');f.textContent='';l.pf.forEach(function(x){var d=document.createElement('div');d.innerHTML='<b>'+x[0]+'</b><span></span>';d.children[1].textContent=x[1];f.appendChild(d);});
+ if(WKSHOWN)grow();
+}
+function grow(){WKSHOWN=true;Array.prototype.forEach.call($('wk-bars').querySelectorAll('b'),function(b){b.style.height=b.dataset.h+'%';});}
+wk();
+if(CALM||!window.IntersectionObserver)grow();
+else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){grow();io.disconnect();}},{threshold:.35});io.observe($('wk-bars'));}
+
+
+/* ---------- words follow the page's language: what is shown steps out, and comes back in the other words, at the same moment of the run ---------- */
+var LAST=lang();
+new MutationObserver(function(){
+ if(lang()===LAST)return;LAST=lang();
+ if(WARM)return;
+ var was=mode,mine=++turn;
+ leave(function(){
+  if(mine!==turn)return;
+  var hold=P.hold,first=P.rel,at=T,u=U,stop=P.stop;build();wk();resetRun();
+  if(was==='demo'){var D=DEMOS[ORDER[di%ORDER.length]];setRun({goal:D.goal,steps:D.ans.steps,card:D.ans.card,note:'',fresh:false},true);
+   tag.textContent=D.tag;P=plan(D.goal.length,hold,first);T=Math.min(P.end,at>=P.type0?Math.max(at,P.end):at);running=T<P.end&&!CALM;}
+  else{mode='before';box.classList.remove('demo');P=plan(0,IN_ROW+1250);P.stop=IN_ROW+1200;T=P.stop;}
+  dirty=true;
+ },true,false);
+}).observe(H,{attributes:true,attributeFilter:['lang']});
+
+/* the clocks, for whoever looks at the movement: seek(ms) shows one moment of the run, tapAt(ms) one moment after his tap, prep(i) sets example i at its start without playing */
+window.__gx6={
+ seek:function(ms){HAND=true;running=false;X=-1;xfn=null;T=Math.max(0,Math.min(P.end,ms));I=ms;T0=Date.now()-ms;clock();draw();markDraw(0);return Math.round(T);},
+ tapAt:function(ms){HAND=true;running=false;X=-1;T=P.end;I=P.end+ms;if(U<0){var b=card.querySelector('.ops button.pk'),o=card.querySelector('.ops');if(b)b.classList.add('ch');if(o)o.classList.add('done');}U=Math.max(0,Math.min(UEND,ms));draw();markDraw(0);return Math.round(U);},
+ prep:function(i,hold){var D;XK=false;KEEPE=false;di=i||0;D=DEMOS[ORDER[di%ORDER.length]];turn++;HAND=true;running=false;X=-1;xfn=null;resetRun();inp.value='';
+  setRun({goal:D.goal,steps:D.ans.steps,card:D.ans.card,note:'',fresh:false},true);tag.textContent=D.tag;P=plan(D.goal.length,hold==null?2700:hold,true);T=0;I=0;mode='demo';started=true;draw();markDraw(0);return P;},
+ hand:function(on){HAND=!!on;if(!on)kick();return HAND;},
+ replay:function(){demo(di,false);},
+ next:function(){nxt.onclick();},
+ speed:function(x){if(x)SPEED=x;return SPEED;},
+ cam:function(on){CAM=!!on;camDone=false;dirty=true;kick();return CAM;},
+ state:function(){return {mode:mode,t:Math.round(T),u:Math.round(U),x:Math.round(X),i:Math.round(I),end:P.end,plan:P,speed:SPEED,mark:!!MK,near:near,inview:inview,running:running,pk:pk.slice(),q:MQ,warm:WARM};}
+};
 })();
 </script>
 </body>
