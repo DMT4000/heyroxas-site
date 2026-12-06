@@ -36,6 +36,7 @@ main,header.top,.talk{position:relative;z-index:1}
 /* top bar */
 header.top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px);pointer-events:none}
 header.top>*{pointer-events:auto}
+header.top::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-22px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0,var(--bg) 66%,color-mix(in srgb,var(--bg) 0%,transparent) 100%)}   /* [a2202] */
 .logo{height:28px;width:auto;display:block;color:var(--ink)}
 .lang{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:500;letter-spacing:.08em;color:var(--soft);transition:border-color .25s,color .25s}
 .lang:hover{border-color:var(--red);color:var(--ink)}
@@ -372,6 +373,9 @@ html[data-bg=paper] .gx-pt,html[data-bg=white] .gx-pt{background:var(--red);box-
     background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     -webkit-clip-path:inset(0 0 calc((1 - var(--zo,0))*100%) 0 round 14px);clip-path:inset(0 0 calc((1 - var(--zo,0))*100%) 0 round 14px);opacity:min(1,calc(var(--zo,0)*8))}
   .gx-zin{padding:13px 14px 14px}
+  /* [a2202] a phone: no live blur behind the box and the sheet (on an iPhone a blur over the moving 3D picture is re-done every frame of a scroll); their own fill stays */
+  .gx-box,.gx-zone{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .gx-zone.gx-aft{background:none}
   .gx-zin::before{display:none}
   .gx-zone.gx-aft{position:relative;grid-column:1;grid-row:6;left:auto;top:auto;min-height:var(--keep,0px);border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-clip-path:none;clip-path:none;opacity:1}
   .gx-row.gx-aft{padding-bottom:0}
@@ -1546,13 +1550,22 @@ else{
  gl.uniform2fv(U.uTri,FLAT);
  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();document.documentElement.classList.add('no-gl');cv.style.display='none';gl=null;});
 }
-var FIXQ=parseFloat(q.get('q'))||0,PX1=new Uint8Array(4),PACE=window.RxGrid.pacer(function(v){QUAL=v;size();},function(){var t=performance.now();gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,PX1);return performance.now()-t;}),QUAL=FIXQ||PACE.q(),W=0,HH=0;
+var FIXQ=parseFloat(q.get('q'))||0,PX1=new Uint8Array(4),PACE=window.RxGrid.pacer(function(v){QUAL=v;size();},function(){var t=performance.now();gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,PX1);return performance.now()-t;}),QUAL=FIXQ||PACE.q(),W=0,HH=0,TOUCH=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches),VW=innerWidth,VH=tallest();
+function tallest(){   /* [a2202] a phone: the screen's height with the toolbar hidden (100lvh), so the toolbar never re-sizes the canvas */
+ if(!TOUCH)return innerHeight;
+ var d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+ document.documentElement.appendChild(d);var h=d.getBoundingClientRect().height;d.parentNode.removeChild(d);
+ return Math.max(innerHeight,Math.round(h)||0);
+}
 function size(){
  if(!gl)return;
- W=Math.max(2,Math.round(innerWidth*QUAL));HH=Math.max(2,Math.round(innerHeight*QUAL));
+ W=Math.max(2,Math.round(innerWidth*QUAL));HH=Math.max(2,Math.round(VH*QUAL));
  if(cv.width!==W||cv.height!==HH){cv.width=W;cv.height=HH;gl.viewport(0,0,W,HH);}
+ if(cv.style.height!==VH+'px')cv.style.height=VH+'px';
 }
-addEventListener('resize',function(){if(!FIXQ)QUAL=PACE.fit();size();});
+addEventListener('resize',function(){
+ if(TOUCH&&innerWidth===VW&&Math.abs(innerHeight-VH)<VH*.3){if(innerHeight>VH){VH=innerHeight;size();}return;}   /* [a2202] only the toolbar moved */
+ VW=innerWidth;VH=tallest();if(!FIXQ)QUAL=PACE.fit();size();});
 var marks={};all('[data-mark]').forEach(function(m){marks[m.dataset.mark]=m;});
 var AIN=[$('ain1'),$('ain2'),$('ain3'),$('ain4')],AIS=[3,0,1,2];
 /* [a2190-t9183, 5 Dec; the page's own section since a2195] «The AI you already pay for»: the logo does the moving, type does the telling, nothing drawn.
@@ -1689,7 +1702,7 @@ function frame(ts){
  size();
  gl.uniform2f(U.uRes,W,HH);
  var sk=show>=1?1:ease(show);   /* closing or opening in its seat: its size only, never its place; closed, it is off the picture */
- gl.uniform3f(U.uView,view[0]*QUAL,(innerHeight-(sk>0?view[1]:-1e5))*QUAL,view[2]*QUAL*Math.max(.02,sk));
+ gl.uniform3f(U.uView,view[0]*QUAL,(VH-(sk>0?view[1]:-1e5))*QUAL,view[2]*QUAL*Math.max(.02,sk));
  gl.uniform1f(U.uTime,tt);
  gl.uniform3fv(U.uBg,BG);gl.uniform1f(U.uDark,DARK);
  gl.uniformMatrix3fv(U.uRot,true,rot);gl.uniform3fv(U.uOff,off);gl.uniform4fv(U.uCen,cen);gl.uniform1fv(U.uLit,lit);
@@ -2748,8 +2761,10 @@ inp.addEventListener('input',function(){inp.value=inp.value.replace(/\s+/g,' ');
 btn.onclick=go;
 nxt.onclick=function(){di=(di+1)%ORDER.length;demo(di,false);};
 /* a change of size never moves the clock (the run's numbers are the same on every screen); when the screen changes kind, wide to phone or back, it steps out and comes back in its new shape */
-var WASV=V(),swapN=0;
+var WASV=V(),swapN=0,GXW=innerWidth,GXT=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 addEventListener('resize',function(){
+ if(GXT&&V()&&innerWidth===GXW){kick();return;}   /* [a2202] a phone whose toolbar showed or hid: nothing here depends on the height, so nothing is measured or re-laid out mid-scroll */
+ GXW=innerWidth;
  var v=V();
  if(v!==WASV){WASV=v;var mine=++swapN;wrap.style.transition='none';wrap.classList.add('swap');void wrap.offsetWidth;wrap.style.transition='';
   setTimeout(function(){if(mine===swapN)wrap.classList.remove('swap');},90);}
