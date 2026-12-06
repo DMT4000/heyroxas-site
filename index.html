@@ -356,7 +356,11 @@ html[data-bg=paper] .gx-pt,html[data-bg=white] .gx-pt{background:var(--red);box-
   .gx-row{grid-template-columns:minmax(0,1fr);padding-bottom:var(--keep,0px)}
   .gx-cell{grid-column:1;height:var(--rowh,auto)}
   .gx-shell{align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin:0 0 7px;min-height:0;padding:0 12px 0 22px}
-  .gx-glass{right:auto;bottom:0;height:auto;min-height:0;width:calc((1 - var(--fm,0))*100%);min-width:1px;border-radius:calc((1 - var(--fm,0))*10px)}
+  /* [a2181] a waiting terminal hangs beside the line, 11 px off it, not on it: the light, its point and the rings ride the line alone and no line lies over a card.
+     Its words stay where they were (22 px from the line, where the step's words come). It folds toward the line as before and is gone before it is a sliver,
+     so no second line is left standing beside the first. Before: the glass's left edge was the line itself */
+  .gx-glass{left:11px;right:auto;bottom:0;height:auto;min-height:0;width:calc((1 - var(--fm,0))*(100% - 11px));min-width:1px;border-radius:calc((1 - var(--fm,0))*10px);
+    opacity:calc((1 - var(--fz,0))*min(1,calc((1 - var(--fm,0))*8)))}
   .gx-shell .lb{font-size:11px}
   .gx-shell .tx{margin-top:1px;font-size:13.5px}
   .gx-step{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-content:start;padding:8px 0 0 22px}
@@ -568,6 +572,72 @@ body.talking main{opacity:0;pointer-events:none}
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+<script>
+/* [a2181, 5 Dec] One rule for how sharp the page's two 3D pictures are drawn: the film in the back and the mark beside the box.
+   Why: on a phone with 3 screen pixels per CSS px the big logo was drawn at 1.25 px per CSS px, 42% of the screen's pixels each way,
+   and stretched over them; the mark beside the box at 2 at most; and 25 long frames in a row (a page still loading is enough)
+   lowered either one for the rest of the visit.
+   top(): canvas px per CSS px at its sharpest. The screen's own pixels on a 1.5x, 2x or 3x screen; twice them under 1.5x
+          (four of the picture's pixels in each of the screen's, averaged); half of them past 3.5x.
+   pacer(apply, cost): still «fluid before sharp», but it asks before it lowers anything. cost() draws the picture once more and
+          waits for it: the ms the picture itself takes at its present size. The pacer times the page's frames itself (the callers'
+          clocks stop at 50 ms a frame, which hides how slow a slow device is), a stretch at a time (20 frames, or 1.2 s when
+          frames are very long).
+          Most frames of a stretch long: it measures its picture (the least of three; once when frames are already over 100 ms)
+            and the page's other picture when that one is being drawn too. Together 12 ms or more (7 once it is under its top
+            and frames are only one refresh late): the pictures are what is slow, and it goes down (0.75 of the px per CSS px
+            a level, three at most) to where they should take 16 ms or less together. Less: it is not the pictures (the page loading, a scroll, a phone halving its frame
+            rate to save battery) and nothing changes; it measures again after 6 more long stretches, then 12, then every 24.
+            Frames of 400 ms or more: no time to measure, the lowest at once.
+          Under its top, after 480 frames of good stretches (they need not be in a row), it measures again and goes one level up
+            when the pictures should take 11 ms or less there, and a tenth less than when it left that level; if not, or if it
+            had to come down again soon after a climb, it asks again after twice as many. */
+window.RxGrid=(function(){
+ var ALL=[];
+ function top(){var d=window.devicePixelRatio||1;return d>=3.5?d/2:d>=1.5?d:d*2;}
+ function one(f){try{var v=f();return v>=0?v:0;}catch(e){console.error('a picture could not be timed:',e&&e.message||e);return 0;}}   /* 0 = «not this picture»: nothing is lowered on a reading that failed */
+ function pacer(apply,cost){
+  var T=top(),lv=0,idle=1200,n=0,sum=0,slow=0,good=0,need=480,since=1e9,rest=0,gap=6,last=0,skip=1,seen=0,S=.5625,left=[],me;
+  function q(){return T*Math.pow(.75,lv);}
+  function to(l){lv=l;n=sum=slow=0;idle=100;apply(q());}
+  function own(k){var a=one(cost);return k>1?Math.min(a,one(cost),one(cost)):a;}
+  function others(){var o=0,t=performance.now();ALL.forEach(function(p){if(p!==me&&t-p.seen()<500)o+=one(p.cost);});return o;}
+  document.addEventListener('visibilitychange',function(){skip=1;});   /* the first frame after the tab comes back is not a frame's length */
+  me={
+   cost:cost,
+   seen:function(){return seen;},
+   q:q,
+   level:function(){return lv;},
+   fit:function(){T=top();return q();},        /* the screen changed (a zoom, another monitor) */
+   gap:function(){skip=1;},                    /* the caller's loop starts again after a pause: the time since is not a frame */
+   tick:function(dt){                          /* once a frame, before the picture is drawn; dt is given only by a test */
+    var t=performance.now();seen=t;
+    if(dt==null){dt=t-last;last=t;if(skip){skip=0;return;}}
+    if(!(dt>=0))return;
+    if(idle>0){idle-=dt;return;}               /* the first 1.2 s of the page, and the frames right after a change of size, are not judged */
+    n++;sum+=dt;if(dt>28)slow++;
+    if(n<20&&!(sum>=1200&&n>=2))return;
+    var k=n,avg=sum/n,bad=slow>=n*.65,c,o,l;n=sum=slow=0;since+=k;
+    if(bad){
+     if(lv>=3)return;
+     if(avg>=400){good=0;to(3);return;}
+     if(rest>0){rest--;return;}
+     c=own(avg>=100?1:3);o=others();
+     if(c>=3&&(c+o>=12||(lv>0&&c+o>=7&&avg<=36))){
+      for(l=lv+1;l<3&&c*Math.pow(S,l-lv)+o>16;)l++;
+      if(since<2*need)need=Math.min(need*2,7680);
+      left[lv]=c+o;good=0;gap=6;to(l);
+     }else{rest=gap;gap=Math.min(gap*2,24);}
+     return;
+    }
+    if(lv>0){good+=k;if(good>=need){good=0;c=own(3);o=others();if(c/S+o<=Math.min(11,.9*(left[lv-1]||99))){since=0;to(lv-1);}else need=Math.min(need*2,7680);}}
+   }
+  };
+  ALL.push(me);return me;
+ }
+ return {top:top,pacer:pacer};
+})();
+</script>
 
 <header class="top">
 <a href="#" id="home" aria-label="Roxas"><svg class="logo" viewBox="0 -917 4402.1 1300" xmlns="http://www.w3.org/2000/svg" role="img"><svg x="0" y="-917" width="1300" height="1300" viewBox="0 0 200 200"><rect width="200" height="200" rx="46" fill="#d12e55"></rect><g style="color:#fff" transform="translate(20.47 19.58) scale(0.8837)"><path d="M45.53,80.20L80.51,89.44L40.00,16.00Z" fill="currentColor"></path><path d="M84.75,90.56L115.49,98.68L104.00,6.00Z" fill="currentColor"></path><path d="M119.73,99.80L147.29,107.08L176.00,36.00Z" fill="currentColor"></path><path d="M41.70,92.57L64.50,119.57L4.00,98.00Z" fill="currentColor"></path><path d="M68.30,124.07L90.34,150.17L26.00,158.00Z" fill="currentColor"></path><mask id="m4" maskUnits="userSpaceOnUse" x="-20" y="-20" width="260" height="260"><rect x="-20" y="-20" width="260" height="260" fill="#fff"></rect><path d="M96.00,138.00L113.00,110.00L130.00,138.00Z" fill="#000"></path></mask><g mask="url(#m4)"><path d="M44.00,86.00L150.00,114.00L120.00,176.00Z" fill="currentColor"></path></g></g></svg><g transform="translate(1521 0)"><path fill="currentColor" d="M79 0V-543H189V-313H186Q186 -429.5 236 -489.75Q286 -550 383 -550H403V-429H365Q294.5 -429 256.250 -391.25Q218 -353.5 218 -282.5V0ZM756.5 19Q685 19 630 -4Q575 -27 537 -66.25Q499 -105.5 479.5 -155.5Q460 -205.5 460 -260V-281Q460 -336.5 480.25 -387.25Q500.5 -438 539 -477.25Q577.5 -516.5 632.5 -539.25Q687.5 -562 756.5 -562Q826 -562 880.75 -539.25Q935.5 -516.5 974 -477.25Q1012.5 -438 1032.75 -387.25Q1053 -336.5 1053 -281V-260Q1053 -205.5 1033.5 -155.5Q1014 -105.5 976 -66.25Q938 -27 883 -4Q828 19 756.5 19ZM756.5 -100Q807.5 -100 842.5 -122.25Q877.5 -144.5 895.75 -183.25Q914 -222 914 -270.5Q914 -320.5 895.250 -359.25Q876.5 -398 841.25 -420.5Q806 -443 756.5 -443Q707.5 -443 672 -420.5Q636.5 -398 617.75 -359.25Q599 -320.5 599 -270.5Q599 -222 617.25 -183.25Q635.5 -144.5 670.75 -122.25Q706 -100 756.5 -100ZM2187.6 0V-161H2164.6V-340Q2164.6 -386.5 2141.6 -409.75Q2118.6 -433 2071.1 -433Q2046.1 -433 2011.1 -432Q1976.1 -431 1940.6 -429.5Q1905.1 -428 1877.1 -426V-544Q1900.1 -546 1928.85 -547.75Q1957.6 -549.5 1988.35 -550.25Q2019.1 -551 2046.1 -551Q2129.6 -551 2185.35 -528.75Q2241.1 -506.5 2269.35 -459.5Q2297.6 -412.5 2297.6 -336.5V0ZM2012.6 14Q1953.6 14 1909.35 -6.75Q1865.1 -27.5 1840.6 -66.75Q1816.1 -106 1816.1 -161Q1816.1 -220.5 1845.35 -258.75Q1874.6 -297 1928.1 -315.75Q1981.6 -334.5 2053.6 -334.5H2179.6V-251.5H2051.6Q2004.1 -251.5 1978.6 -228.25Q1953.1 -205 1953.1 -167.5Q1953.1 -130.5 1978.6 -107.75Q2004.1 -85 2051.6 -85Q2080.6 -85 2105.35 -95.5Q2130.1 -106 2146.35 -131.25Q2162.6 -156.5 2164.6 -201L2198.6 -162Q2193.6 -105 2171.1 -66Q2148.6 -27 2109.1 -6.5Q2069.6 14 2012.6 14ZM2644.1 17Q2531.6 17 2468.35 -30.25Q2405.1 -77.5 2401.6 -161.5H2526.6Q2529.6 -133.5 2557.85 -110.75Q2586.1 -88 2646.1 -88Q2695.6 -88 2725.35 -106Q2755.1 -124 2755.1 -154.5Q2755.1 -181.5 2732.6 -197.5Q2710.1 -213.5 2655.6 -219L2607.6 -224Q2516.6 -233.5 2467.6 -275.75Q2418.6 -318 2418.6 -387.5Q2418.6 -443.5 2446.6 -481.5Q2474.6 -519.5 2524.1 -539.25Q2573.6 -559 2637.6 -559Q2738.1 -559 2800.1 -514.75Q2862.1 -470.5 2865.1 -385.5H2740.1Q2737.6 -414 2711.85 -434Q2686.1 -454 2636.6 -454Q2593.1 -454 2568.850 -437Q2544.6 -420 2544.6 -392.5Q2544.6 -367 2564.1 -353Q2583.6 -339 2627.6 -334L2675.6 -329Q2771.6 -319 2826.35 -276Q2881.1 -233 2881.1 -159.5Q2881.1 -106 2851.6 -66.25Q2822.1 -26.5 2768.85 -4.75Q2715.6 17 2644.1 17Z"/><path fill="#d12e55" d="M1450.39,-273.79L1745.1,-568.5L1647.38,-249.6ZM1444.84,-254.66L1739.55,40.05L1420.65,-57.67ZM1425.710,-260.21L1131,34.5L1228.72,-284.4ZM1431.26,-279.34L1136.55,-574.05L1455.45,-476.33Z"/></g></svg></a>
@@ -826,8 +896,10 @@ void main(){
     hh=sqrt(hh);
     float t=max(-b-hh,0.),tEnd=-b+hh;
     vec2 m=vec2(1.);bool hit=false;
+    float nd=1e4,nt=0.,nid=-1.,cov=1.;vec3 under=col;
     for(int i=0;i<84;i++){
       m=map(ro+rd*t);
+      if(m.x<nd){nd=m.x;nt=t;nid=m.y;}
       float lit=m.y<0.?0.:uLit[int(m.y)];
       float st=max(m.x*.92,.004);
       glow+=exp(-m.x*8.5)*st*lit;
@@ -835,8 +907,13 @@ void main(){
       t+=st;
       if(t>tEnd)break;
     }
+    if(!hit&&nid>=0.){
+      float pw=1.5*nt/(S*length(vec3(sp,0.)-ro));
+      if(nd<pw){hit=true;t=nt;m=vec2(nd,nid);cov=1.-nd/pw;}
+    }
     if(hit){
       vec3 p=ro+rd*t,n=nrm(p);
+      if(cov<1.){p-=n*nd;n=nrm(p);}
       float lit=uLit[int(m.y)];
       float ndv=clamp(dot(n,-rd),0.,1.);
       float F=.05+.95*pow(1.-ndv,5.);
@@ -869,7 +946,7 @@ void main(){
       vec3 h1=normalize(normalize(vec3(-.55,.7,.46))-rd),h2=normalize(normalize(vec3(.82,.18,.54))-rd);
       sc+=(pow(max(dot(n,h1),0.),60.)*1.1+pow(max(dot(n,h2),0.),40.)*.7)*vec3(1.,.95,.96)*(.35+.65*lit);
       sc+=RUBY*pow(1.-ndv,3.)*.28*(.2+lit)*dark+vec3(.5,.1,.2)*ed*.22*(1.-lit)*dark;
-      col=sc;
+      col=mix(under,sc,cov);
     }
   }
   if(dark>.5)col+=vec3(.95,.16,.32)*glow*.42*breath;
@@ -1453,13 +1530,13 @@ else{
  gl.uniform2fv(U.uTri,FLAT);
  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();document.documentElement.classList.add('no-gl');cv.style.display='none';gl=null;});
 }
-var TOPQ=innerWidth>900?1.75:1.25,FIXQ=parseFloat(q.get('q'))||0,QUAL=FIXQ||(innerWidth>900?1.5:1.25),W=0,HH=0;
+var FIXQ=parseFloat(q.get('q'))||0,PX1=new Uint8Array(4),PACE=window.RxGrid.pacer(function(v){QUAL=v;size();},function(){var t=performance.now();gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,PX1);return performance.now()-t;}),QUAL=FIXQ||PACE.q(),W=0,HH=0;
 function size(){
  if(!gl)return;
  W=Math.max(2,Math.round(innerWidth*QUAL));HH=Math.max(2,Math.round(innerHeight*QUAL));
  if(cv.width!==W||cv.height!==HH){cv.width=W;cv.height=HH;gl.viewport(0,0,W,HH);}
 }
-addEventListener('resize',size);
+addEventListener('resize',function(){if(!FIXQ)QUAL=PACE.fit();size();});
 var marks={};all('[data-mark]').forEach(function(m){marks[m.dataset.mark]=m;});
 var AIN=[$('ain1'),$('ain2'),$('ain3'),$('ain4')],AIS=[3,0,1,2];
 var view=null,seat=null,glide=false,form=CALM?1:0,lit=[1,1,1,1,1,1],tilt=[0,0],tiltGoal=[0,0],floorK=1,born=0,TT=0,last=0,slow=0,quick=0,wasWhole=CALM;
@@ -1475,10 +1552,8 @@ function frame(ts){
  if(!gl||document.hidden)return;
  if(!born)born=ts;
  var dt=Math.min(.05,(ts-last)/1000||.016);last=ts;TT+=dt;var t=TT;
- /* keep it fluid: give up sharpness before frames */
- if(FIXQ){}else if(dt>.03){slow++;quick=0;if(slow>24&&QUAL>.5){QUAL=Math.max(.5,QUAL-.25);TOPQ=QUAL;slow=0;size();}}
- else if(dt<.012){quick++;slow=0;if(quick>240&&QUAL<TOPQ){QUAL=Math.min(TOPQ,QUAL+.25);quick=0;size();}}
- else{slow=0;}
+ /* keep it fluid: give up sharpness before frames, by the page's one rule (rx-grid.js) */
+ if(!FIXQ)PACE.tick();
  var el=pickMark(),r=el.getBoundingClientRect();
  var goal=[r.left+r.width/2,r.top+r.height/2,r.width/2/1.04];
  /* the mark follows its place; it glides only when its place changes */
@@ -2044,10 +2119,11 @@ function mount(el,opts){
 
  /* ---------- drawing ---------- */
  var DR=null,DSEAT={lean:0,len:1,gap:0},DDOCK={ease:function(u){return u;},lift:.16};   /* [landing v6] the driven state (see drive), a whole spike's seat, and the path of a dock: straight in, a little toward the eye, the caller's own ease */
- var QUAL=1,TOPQ=1,LOWQ=.5,W=0,H=0,slow=0,quick=0,FIXQ=opts.quality||0;
- function setQual(){var d=global.devicePixelRatio||1,big=stage.clientWidth>900;TOPQ=big?Math.min(2.25,Math.max(1.75,d)):Math.min(2,Math.max(1.25,d*.67));QUAL=FIXQ||(big?Math.min(2,Math.max(1.5,d)):TOPQ);LOWQ=big?1:.85;}
+ var QUAL=1,TOPQ=1,LOWQ=.5,W=0,H=0,BOX='',slow=0,quick=0,FIXQ=opts.quality||0;
+ /* [a2181] the picture is drawn on the screen's own pixels (twice them under 1.5x, half of them past 3.5x): the same rule as rx-grid.js top(). Before: 2 canvas px per CSS px at most on a 3x phone, 1.25 on a 1x screen, stretched to fit */
+ function setQual(){var d=global.devicePixelRatio||1;TOPQ=d>=3.5?d/2:d>=1.5?d:d*2;QUAL=FIXQ||TOPQ;LOWQ=TOPQ*.42;}
  setQual();
- function live(){var r=el.getBoundingClientRect(),s=stage===document.body?{left:0,top:0,width:innerWidth,height:innerHeight}:stage.getBoundingClientRect();return [r.left+r.width/2-s.left,r.top+r.height/2-s.top,Math.max(1,r.width/2/1.04),s.width,s.height];}
+ function live(){var r=el.getBoundingClientRect(),s=stage===document.body?{left:0,top:0,width:innerWidth,height:innerHeight}:stage.getBoundingClientRect();return [r.left+r.width/2-s.left,r.top+r.height/2-s.top,Math.max(1,r.width/2/1.04),s.width,s.height,s.left,s.top];}
  function draw(){
   var g=live(),view=[g[0],g[1],g[2]];
   if(glide){var u=(T-glide.t0)/glide.dur;if(u>=1&&!manual)glide=null;else{var e=ease(u);view=[mix(glide.from[0],g[0],e),mix(glide.from[1],g[1],e),mix(glide.from[2],g[2],e)];}}
@@ -2091,8 +2167,12 @@ function mount(el,opts){
   if(!gl)return;
   var w=Math.max(2,Math.round(g[3]*QUAL)),h=Math.max(2,Math.round(g[4]*QUAL));
   if(w!==W||h!==H){W=w;H=h;cv.width=W;cv.height=H;gl.viewport(0,0,W,H);}
+  /* [a2181] the picture's pixels lie on the screen's: the canvas is exactly as large as its pixels say and starts on a whole screen pixel; the mark stays where it was.
+     Before: the canvas was stretched over the stage's box, which starts on a half pixel on a phone, so every pixel shown was a blend of two */
+  var dp=global.devicePixelRatio||1,ox=Math.round(g[5]*dp)/dp-g[5],oy=Math.round(g[6]*dp)/dp-g[6],box=W/QUAL+'x'+H/QUAL+'@'+ox.toFixed(3)+','+oy.toFixed(3);
+  if(box!==BOX){BOX=box;cv.style.width=W/QUAL+'px';cv.style.height=H/QUAL+'px';cv.style.transform='translate('+ox.toFixed(4)+'px,'+oy.toFixed(4)+'px)';}
   gl.uniform2f(U.uRes,W,H);
-  gl.uniform3f(U.uView,view[0]*QUAL,(g[4]-view[1])*QUAL,view[2]*QUAL);
+  gl.uniform3f(U.uView,(view[0]-ox)*QUAL,H-(view[1]-oy)*QUAL,view[2]*QUAL);
   gl.uniform1f(U.uTime,tt);gl.uniform3fv(U.uBg,BG);gl.uniform1f(U.uDark,DARK);
   gl.uniformMatrix3fv(U.uRot,true,rot);gl.uniform3fv(U.uOff,off);gl.uniform4fv(U.uCen,cen);gl.uniform1fv(U.uLit,lit);gl.uniform2fv(U.uTri,tris);
   gl.uniform4f(U.uAll,0,0,0,far+.3);
@@ -2289,10 +2369,10 @@ function plan(n,hold,rel){
 /* ---------- the mark ----------
    One module (roxas-mark.js, a copy with three small additions: see the hand-in). Here it is never played: each frame it is told
    how far each spike is from loose to home, how lit each piece is, and what time it is. */
-var MK=null,MKX=false,MK0=4000,F={},pk=[1,1,1,1,1],ps=[1,1,1,1,1],SOFT=90,MQ=0,slowN=0;
+var MK=null,MKX=false,MK0=4000,F={},pk=[1,1,1,1,1],ps=[1,1,1,1,1],SOFT=90,MQ=0,MP=null;
 function markUp(){
  if(MK||MKX||!window.RxMark)return;
- try{MK=window.RxMark.mount(mkEl,{stage:mkSt,floor:0});MK.pause();MQ=MK.quality();}
+ try{MK=window.RxMark.mount(mkEl,{stage:mkSt,floor:0});MK.pause();MP=window.RxGrid.pacer(function(v){MQ=MK.quality(v);},markCost);MQ=MK.quality(MP.q());}   /* [a2181] as sharp as the screen (rx-grid.js) */
  catch(e){MK=null;MKX=true;console.error('the mark is not on this screen:',e&&e.message||e);}
 }
 /* a follower: goes to its goal no faster than up/down per ms (by hand it is simply there) */
@@ -2330,10 +2410,17 @@ function markDraw(d){
   MK.seek(MK0+I);
  }catch(er){console.error('the mark did not move:',er&&er.message||er);}
 }
-/* keep it fluid: give up sharpness before frames (the module does this by itself only when it runs on its own clock) */
+/* keep it fluid: give up sharpness before frames (the module does this by itself only when it runs on its own clock).
+   [a2181] by the page's one rule (rx-grid.js): only when the picture is what makes frames long, and it comes back. Before: 25 long frames lowered it by a quarter, down to 0.75, for the rest of the visit */
 function pace(dt){
- if(!MK||HAND||!MQ)return;
- if(dt>30){slowN++;if(slowN>24&&MQ>.75){MQ=Math.max(.75,MQ-.25);MK.quality(MQ);slowN=0;}}else if(dt<20)slowN=0;
+ if(!MK||HAND||!MP)return;
+ MP.tick();   /* it times the frames itself: dt here stops at 50 ms */
+}
+/* the ms the mark's picture takes to draw as it is now: drawn once more with what the last frame set, and waited for (reading a pixel back waits). 0 = no WebGL: nothing to make lighter */
+var PX1=new Uint8Array(4);
+function markCost(){
+ var g=MK&&MK.gl()?MK.canvas.getContext('webgl2'):null;if(!g)return 0;
+ var t=performance.now();g.drawArrays(g.TRIANGLES,0,3);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,PX1);return performance.now()-t;
 }
 new MutationObserver(function(){if(MK)try{MK.theme();}catch(e){console.error('the mark kept its old background:',e&&e.message||e);}dirty=true;kick();}).observe(H,{attributes:true,attributeFilter:['data-bg']});
 
@@ -2489,7 +2576,7 @@ function draw(){
  wrap.style.setProperty('--cam',cam.toFixed(1)+'px');
 }
 var FD=0,CAM=true;
-function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick);}}
+function kick(){if(!raf){last=performance.now();if(MP)MP.gap();raf=requestAnimationFrame(tick);}}   /* [a2181] the loop starts again: the time it stood still is not a frame (rx-grid.js) */
 function tick(now){
  raf=0;var dt=Math.max(0,Math.min(50,now-last)),d=dt*SPEED;last=now;   /* a frame is never longer than 50 ms on these clocks: a tab that comes back goes on from where it was */
  if(X>=0){X+=d;dirty=true;
@@ -2576,6 +2663,7 @@ addEventListener('resize',function(){
  var v=V();
  if(v!==WASV){WASV=v;var mine=++swapN;wrap.style.transition='none';wrap.classList.add('swap');void wrap.offsetWidth;wrap.style.transition='';
   setTimeout(function(){if(mine===swapN)wrap.classList.remove('swap');},90);}
+ if(MK&&MP)MQ=MK.quality(MP.fit());   /* [a2181] another screen, or a zoom: its pixels again */
  if(cur)fit();else anchor();dirty=true;draw();markDraw(0);kick();
 });
 document.addEventListener('visibilitychange',function(){if(!document.hidden){last=performance.now();kick();}});
