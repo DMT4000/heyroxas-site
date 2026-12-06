@@ -458,6 +458,21 @@ html[data-bg=paper] .gx-pt,html[data-bg=white] .gx-pt{background:var(--red);box-
 }
 @media (prefers-reduced-motion:reduce){.bars b{transition:none}}
 
+/* [a2190-t9183, 5 Dec; the page's own section since a2195] «The AI you already pay for»: type only. Every rule sits behind html[data-ai], which the page sets itself.
+   The mark takes the size it has at the top of the page. Under it, two lines: the one that works today, strong, with NOW in the brand red;
+   the three that come next, quiet, on one line, with one NEXT. No box, no line, no chip, no dot. */
+/* room over the mark for its open pose: a spike never reaches the headline */
+html[data-ai] .ai .mk{width:min(40vh,74vw);margin-top:clamp(34px,5.6vh,64px)}
+html[data-ai] .ai-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.55em 0;width:100%;margin-top:clamp(10px,2.4vh,30px);font-size:clamp(12.5px,1.02vw,18px);font-weight:400;letter-spacing:0;color:color-mix(in srgb,var(--ink) 50%,transparent)}
+html[data-ai] .ai-names span{padding:0;white-space:nowrap}
+html[data-ai] .ai-names span:first-child{flex:0 0 100%;font-size:clamp(22px,2.1vw,38px);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+html[data-ai] .ai-names small{display:inline;margin:0 0 0 1.1em;font-size:.72em;font-weight:500;letter-spacing:.16em;color:inherit}
+html[data-ai] .ai-names span:first-child small{margin-left:.85em;font-size:.4em;font-weight:600;letter-spacing:.18em;vertical-align:.32em;color:var(--red)}
+html[data-ai] .ai-names span:not(:first-child):not(:last-child){margin-right:1.5em}
+/* the three share one NEXT: the word stays in the page for a reader that reads it aloud */
+html[data-ai] .ai-names span:not(:first-child):not(:last-child) small{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+html[data-ai] .ai .lead{margin-top:clamp(26px,4.6vh,48px)}
+
 /* the end */
 .end{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px 30px}
 .end .mk{width:min(34vh,62vw)}
@@ -962,6 +977,7 @@ void main(){
 var $=function(i){return document.getElementById(i)};
 var all=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var q=new URLSearchParams(location.search);
+document.documentElement.setAttribute('data-ai','1');
 var S={v:'A',bg:'black',l:'EN',o:'1'};
 if(/^[1-6]$/.test(q.get('o')||''))S.o=q.get('o');
 function ASKS(){return S.o==='3'||S.o==='6';}
@@ -1052,7 +1068,7 @@ ES:{
  rungs:['Escucha','Sugiere','Redacta','Actúa y te avisa','Lo lleva solo'],rungL:'Se gana cada paso acertando contigo.',
  aiP:'«Ya pago una IA. Y sigue esperando a que yo escriba.»',aiH:'La IA que ya pagas, puesta a <em>trabajar</em>.',
  aiL:'Roxas se conecta una vez a tu suscripción de Claude, la que ya pagas, y empieza a terminar cosas: respuestas redactadas, citas reservadas, trabajo hecho mientras duermes. Sin una segunda cuenta de IA. Después vienen ChatGPT, las claves de API y los modelos locales.',
- aiN:[['Suscripción de Claude','ahora'],['Suscripción de ChatGPT','después'],['Clave de API','después'],['Modelo local','después']],
+ aiN:[['Suscripción de Claude','ahora'],['ChatGPT','después'],['Clave de API','después'],['Modelo local','después']],
  moreH:'Más, si quieres.',
  more:[['¿Es solo Claude Code?','Claude Code espera a que escribas. Roxas guarda tu meta, la trabaja con esa misma suscripción y vuelve con eso hecho.'],
        ['¿Es privado?','Corre en tu propia computadora y usa solo lo que tú permites. Lo que no se puede deshacer, como enviar un mensaje o pagar, espera tu sí.'],
@@ -1539,7 +1555,70 @@ function size(){
 addEventListener('resize',function(){if(!FIXQ)QUAL=PACE.fit();size();});
 var marks={};all('[data-mark]').forEach(function(m){marks[m.dataset.mark]=m;});
 var AIN=[$('ain1'),$('ain2'),$('ain3'),$('ain4')],AIS=[3,0,1,2];
-var view=null,seat=null,glide=false,form=CALM?1:0,lit=[1,1,1,1,1,1],tilt=[0,0],tiltGoal=[0,0],floorK=1,born=0,TT=0,last=0,slow=0,quick=0,wasWhole=CALM;
+/* [a2190-t9183, 5 Dec; the page's own section since a2195] «The AI you already pay for»: the logo does the moving, type does the telling, nothing drawn.
+   «It still waits for me to type»: the mark is open, its five spikes hover apart along their own directions, dim, idle (the mark's own open pose, roxas-mark.js › ringPose).
+   «put to work»: the spikes come home one after another, each lights as it locks, the whole mark flashes once and the horizon comes up.
+   At rest it is whole and alive: a slow turn in depth, and every few seconds light runs through the spikes in order (a beat of work).
+   The scroll draws the first pieces in under the finger; past the middle it finishes by itself.
+   Cost: the film draws what it drew (same shader, same six pieces); added per frame: one rect read. */
+var AIX=null;
+(function(){
+ /* [a2195] the beat at rest, clearly alive on a phone: every BEAT seconds each spike takes GLOW more light and lifts LIFT off its seat, in turn; the body answers with BODY */
+ var PI=Math.PI,ORD=[4,3,0,1,2],OUT=.28,DIM=.13,BEAT=3.4,GLOW=1.35,LIFT=.085,BODY=.38,STEP=.15,RUN=.42,HOME=.4,GO=.9;
+ /* each spike: the direction of its own length (middle of its base to its tip), which passes through its centre */
+ var AX=[];
+ for(var i=0;i<5;i++){var t=TRI[i],bx=(t[0][0]+t[1][0])/2,by=(t[0][1]+t[1][1])/2,dx=t[2][0]-bx,dy=t[2][1]-by,l=Math.hypot(dx,dy);AX.push([dx/l,dy/l,0]);}
+ var c=1,latch=true,was=1,beat=0,K=[1,1,1,1,1,1],L=[1,1,1,1,1,1],W=[0,0,0,0,0],seatK=0,ID=[1,0,0,0,1,0,0,0,1];
+ function sm(x){x=x<0?0:x>1?1:x;return x*x*x*(x*(x*6-15)+10);}
+ function bell(x){return x<=0||x>=1?0:Math.pow(Math.sin(PI*x),2);}
+ var O={open:false,L:L,yaw:0,pitch:0,floor:.3,t:0,
+  pose:function(s,pos){
+   if(s===5)return {p:[pos[0],pos[1],pos[2]-.18*(1-K[5])],R:ID};
+   var k=K[s],u=1-k,d=DRIFT[s],a=AX[s],g=u*(OUT+.035*Math.sin(O.t*.6+d.ph))+LIFT*W[s];
+   /* out along its own length; a little toward the eye on the way; it rocks on its own length while it waits and is flat when it lands */
+   return {p:[pos[0]+a[0]*g,pos[1]+a[1]*g,pos[2]+.2*Math.sin(PI*k)+.1*u*Math.sin(O.t*.4+d.ph)],
+           R:u>0?rotAA(a,u*.45*Math.sin(O.t*.5+d.ph)+(s%2?.5:-.5)*Math.sin(PI*k)):ID};
+  }};
+ AIX=function(on,dt,tt){
+  O.t=tt;
+  var want=1,seen=true;
+  if(on&&!CALM){
+   var r=marks.ai.getBoundingClientRect(),yc=(r.top+r.height/2)/innerHeight,s=Math.min(1,Math.max(0,(.92-yc)/.34));
+   if(s>.5)latch=true;else if(s<.22)latch=false;
+   want=latch?1:s;
+   seen=r.top<innerHeight&&r.bottom>0;
+  }
+  /* never a jump: the clock goes to its goal at a set pace, slower coming home than letting go; out of sight it is simply there */
+  if(!seen)c=want;
+  else c=want>c?Math.min(want,c+dt*HOME):Math.max(want,c-dt*GO);
+  var span=4*STEP+RUN,open=0;
+  for(var i=0;i<5;i++){var sp=ORD[i],k=sm((c*span-i*STEP)/RUN);K[sp]=k;if(1-k>open)open=1-k;}
+  K[5]=sm(c*1.15);
+  /* each spike lights as it locks; the body takes light with every one that arrives */
+  var sum=0;
+  for(var j=0;j<5;j++){var kk=K[j];sum+=kk*kk*kk;L[j]=DIM+(1-DIM)*sm((kk-.8)/.2);}
+  L[5]=DIM+(1-DIM)*Math.pow(sum/5,1.5);
+  /* whole: one flash; the first beat follows a moment later */
+  if(c>=1&&was<1){FLASH=Math.max(FLASH,1);beat=BEAT-1.6;}
+  was=c;
+  /* the beat of work: light runs through the spikes in order, each lifts off its seat and sits again */
+  var live=on&&c>=1&&!CALM;
+  for(var w=0;w<5;w++)W[w]=0;
+  if(live){
+   beat+=dt;if(beat>BEAT)beat-=BEAT;
+   for(var b=0;b<5;b++){var x=bell((beat-b*.13)/.7);W[ORD[b]]=x;L[ORD[b]]=1+GLOW*x;}
+   L[5]=1+BODY*bell((beat-.5)/.9);
+  }else beat=BEAT-1.6;
+  O.open=open>.0005||live;
+  /* the slow turn in depth; none of it when the visitor asked for less motion */
+  seatK+=((on&&!CALM?1:0)-seatK)*(1-Math.exp(-dt*2));
+  O.yaw=seatK*(.19*Math.sin(tt*.61+.4)+(1-c)*.1*Math.sin(tt*.23));O.pitch=seatK*.075*Math.sin(tt*.47);
+  O.floor=.3+.7*sm(c*c);
+  return O;
+ };
+ AIX.peek=function(){return {c:+c.toFixed(3),latch:latch,beat:+beat.toFixed(2),floor:+O.floor.toFixed(2)};};
+})();
+var view=null,seat=null,glide=false,show=1,form=CALM?1:0,lit=[1,1,1,1,1,1],tilt=[0,0],tiltGoal=[0,0],floorK=1,born=0,TT=0,last=0,slow=0,quick=0,wasWhole=CALM;
 addEventListener('pointermove',function(e){tiltGoal=[(e.clientX/innerWidth-.5)*.5,(e.clientY/innerHeight-.5)*.34];},{passive:true});
 function pickMark(){
  if(MARK)return marks[MARK];
@@ -1554,36 +1633,44 @@ function frame(ts){
  var dt=Math.min(.05,(ts-last)/1000||.016);last=ts;TT+=dt;var t=TT;
  /* keep it fluid: give up sharpness before frames, by the page's one rule (rx-grid.js) */
  if(!FIXQ)PACE.tick();
- var el=pickMark(),r=el.getBoundingClientRect();
+ var el=pickMark(),hop=false;
+ if(!CALM&&!MARK&&seat&&seat!==marks.talk&&el!==seat&&(el===marks.ai||seat===marks.ai)){
+  var sr=seat.getBoundingClientRect(),sg=sr.height*.4;
+  if(show>0&&sr.bottom>-sg&&sr.top<innerHeight+sg){show=Math.max(0,show-dt/.3);el=seat;}
+  else{show=0;hop=true;}
+ }else if(show<1)show=Math.min(1,show+dt/.75);
+ var r=el.getBoundingClientRect();
  var goal=[r.left+r.width/2,r.top+r.height/2,r.width/2/1.04];
  /* the mark follows its place; it glides only when its place changes */
  if(el!==seat){
   var onS=function(v){var m=v[2]*2.4;return v[1]>-m&&v[1]<innerHeight+m&&v[0]>-m&&v[0]<innerWidth+m;};
-  if(seat&&!CALM&&view&&onS(view)&&onS(goal)){var gd=Math.hypot(goal[0]-view[0],goal[1]-view[1]);glide={from:view.slice(),t0:t,dur:Math.min(1.7,.8+gd/900)};}
+  if(seat&&!CALM&&!hop&&view&&onS(view)&&onS(goal)){var gd=Math.hypot(goal[0]-view[0],goal[1]-view[1]);glide={from:view.slice(),t0:t,dur:Math.min(1.7,.8+gd/900)};}
   else{glide=false;if(seat)floorK=0;}
   seat=el;
  }
  if(!view||!glide)view=goal;
  else{var gu=(t-glide.t0)/glide.dur;if(gu>=1){glide=false;view=goal;}else{var ge=gu*gu*gu*(gu*(gu*6-15)+10);view=[glide.from[0]+(goal[0]-glide.from[0])*ge,glide.from[1]+(goal[1]-glide.from[1])*ge,glide.from[2]+(goal[2]-glide.from[2])*ge];}}
  /* bring your own AI: four blades rest over the four names, then join */
- var aiT=null;
- if(el===marks.ai&&!TALK&&view[2]>1){
+ var aiT=null,aiH=AIX(el===marks.ai&&!TALK&&view[2]>1,dt,t);
+ if(AIX){}
+ else if(el===marks.ai&&!TALK&&view[2]>1){
   aiT={};
   for(var ai=0;ai<4;ai++){var nr=AIN[ai].getBoundingClientRect();aiT[AIS[ai]]=[(nr.left+nr.width/2-view[0])/view[2],(view[1]-nr.top)/view[2]+.5,0];}
   var nm=AIN[0].getBoundingClientRect(),aiP=1-smooth(.7,.9,(nm.top+nm.height/2)/innerHeight);
  }
- var fg=TALK?1:(t<.45?0:(el===marks.end?1:aiT?aiP:formAt(P)));
+ var fg=TALK?1:(t<.45?0:(el===marks.end||el===marks.ai?1:aiT?aiP:formAt(P)));
  form+=(fg-form)*(1-Math.exp(-dt*(fg>form?2.1:2.8)));
  if(CALM)form=fg;
  if(form>.93&&!wasWhole){FLASH=Math.max(FLASH,1);wasWhole=true;}
  if(form<.6)wasWhole=false;
  FLASH*=Math.exp(-dt*2.2);
  var dream=!TALK&&el===marks.film&&P>CUTS[3]&&P<CUTS[4]?.42:1,la=0;
- for(var j=0;j<6;j++){var g=TALK?(LITGOAL[j]?1:.1):LITGOAL[j]*dream;lit[j]+=(g-lit[j])*(1-Math.exp(-dt*4));la+=lit[j];}
+ for(var j=0;j<6;j++){var g=TALK?(LITGOAL[j]?1:.1):LITGOAL[j]*dream*aiH.L[j];lit[j]+=(g-lit[j])*(1-Math.exp(-dt*4));la+=lit[j];}
  la/=6;
  tilt[0]+=(tiltGoal[0]-tilt[0])*(1-Math.exp(-dt*3));tilt[1]+=(tiltGoal[1]-tilt[1])*(1-Math.exp(-dt*3));
  var tt=CALM?0:t;
  var yaw=tilt[0]+.16*Math.sin(tt*.42)+(aiT?0:(1-form)*.5*Math.sin(tt*.13)),pitch=tilt[1]*.9+.07*Math.sin(tt*.31+1.3);
+ yaw+=aiH.yaw;pitch+=aiH.pitch;
  var G=mul(rotAA([0,1,0],yaw),rotAA([1,0,0],pitch)),Gt=tr(G);
  var breathe=1+.012*Math.sin(tt*1.05);
  var rot=new Float32Array(54),off=new Float32Array(18),cen=new Float32Array(24),far=0;
@@ -1592,14 +1679,17 @@ function frame(ts){
   var bob=[Math.sin(tt*d.sp+d.ph)*.22*u,Math.cos(tt*d.sp*1.3+d.ph)*.2*u+Math.sin(tt*.8+d.ph)*.006*e,Math.sin(tt*d.sp*.7+d.ph*2)*.3*u];
   var pos=[(CEN[s][0]*e+tp[0]*u)*breathe+bob[0],(CEN[s][1]*e+tp[1]*u)*breathe+bob[1],tp[2]*u+bob[2]];
   var Rs=rotAA(aiT?[0,1,0]:d.ax,aiT?u*(.5*Math.sin(tt*.7+d.ph)):u*(d.ang+tt*d.sp*1.6)),Rt=tr(Rs);
+  if(aiH.open&&!TALK){var ah=aiH.pose(s,pos);pos=ah.p;Rs=ah.R;Rt=tr(Rs);}
   var M=mul(Rt,Gt),o3=app(Rt,pos),c3=app(G,pos);
   rot.set(M,s*9);off.set(o3,s*3);cen.set([c3[0],c3[1],c3[2],RAD[s]],s*4);
   far=Math.max(far,Math.hypot(pos[0],pos[1],pos[2])+RAD[s]);
  }
- floorK+=((TALK?0:el===marks.ways||el===marks.ai?.3:1)-floorK)*(1-Math.exp(-dt*3));
+ floorK+=((TALK?0:el===marks.ai?aiH.floor:el===marks.ways?.3:1)-floorK)*(1-Math.exp(-dt*3));
+ if(show<1)floorK=Math.min(floorK,show*show*show*show);   /* the horizon leaves before the mark closes and comes back after it opens */
  size();
  gl.uniform2f(U.uRes,W,HH);
- gl.uniform3f(U.uView,view[0]*QUAL,(innerHeight-view[1])*QUAL,view[2]*QUAL);
+ var sk=show>=1?1:ease(show);   /* closing or opening in its seat: its size only, never its place; closed, it is off the picture */
+ gl.uniform3f(U.uView,view[0]*QUAL,(innerHeight-(sk>0?view[1]:-1e5))*QUAL,view[2]*QUAL*Math.max(.02,sk));
  gl.uniform1f(U.uTime,tt);
  gl.uniform3fv(U.uBg,BG);gl.uniform1f(U.uDark,DARK);
  gl.uniformMatrix3fv(U.uRot,true,rot);gl.uniform3fv(U.uOff,off);gl.uniform4fv(U.uCen,cen);gl.uniform1fv(U.uLit,lit);
