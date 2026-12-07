@@ -294,6 +294,57 @@ html[data-agents=small] .hl .hv:nth-child(3) .ln:nth-child(2) .ag-s{font-size:1e
 html[data-agents=small] .hl .hv:nth-child(3) .ln:nth-child(n+3){font-size:1.8em}
 html[data-agents=out] .hl .hv:nth-child(3) .ln:nth-child(n+3){font-size:2em}
 @media (prefers-reduced-motion: reduce){.who em.try:before{animation:none}}
+
+/* ROUND 7: the proof (the founder's week of the page of 5 Dec), as dots on paper (round 6's option B, his pick).
+   Words and numbers are the old section's, as they were. Arrivals run on the clock, once, when a part comes into view. */
+.pf p{margin:0}
+.pf .ln{display:block;overflow:hidden;padding:0 .08em .14em 0;margin-bottom:-.14em}
+.pf .ln>i{display:block;font-style:normal;will-change:transform}
+.pf.arm [data-rv] .ln>i{transform:translate3d(0,114%,0)}
+.pf.arm [data-rv].seen .ln>i{transform:none;transition:transform .95s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*1ms)}
+.pf.arm [data-rv] .fd{opacity:0}
+.pf.arm [data-rv].seen .fd{opacity:1;transition:opacity .7s ease calc(var(--d,0)*1ms)}
+
+/* B · on paper, in the page's own hand: two tones of one headline, every prompt a dot, one red line, specimen numbers */
+.pfb{background:var(--paper);color:#111112;padding:clamp(80px,15vh,200px) 0 3vh}
+.pfb-h{font-size:clamp(33px,4.6vw,118px);font-weight:300;letter-spacing:-.052em;line-height:1.05}
+.pfb-h .q{color:#8a8883}
+.pfb-h em{font-style:normal;color:var(--r)}
+.pfb-lead{margin-top:clamp(20px,3.4vh,44px)!important;max-width:36em;font-size:clamp(16px,1.3vw,26px);line-height:1.45;color:#66656a;letter-spacing:-.008em}
+.pfb-chart{position:relative;display:grid;grid-template-columns:repeat(8,1fr);align-items:end;margin-top:clamp(70px,11vh,150px);border-bottom:1px solid rgba(0,0,0,.14);--half:calc((12.5% - var(--n)*var(--pp))/2)}
+.pfb-col{position:relative;display:flex;flex-direction:column;align-items:flex-start;color:var(--dot)}
+.pfb{--dot:#93928d}
+.pfb-col.r{color:var(--r)}
+.pfb-col em{font-style:normal;font-size:clamp(13px,1.45vw,34px);font-weight:350;letter-spacing:-.03em;line-height:1;margin-bottom:.55em;color:#111112}
+.pfb-col.r em{color:var(--r)}
+.pfb-col small{position:absolute;left:0;top:100%;margin-top:1em;font-size:clamp(10px,.85vw,15px);letter-spacing:.04em;color:#8a8883;white-space:nowrap}
+.pfb-f{position:relative;width:calc(var(--n)*var(--pp));height:calc(var(--rows)*var(--pp));margin-bottom:calc(var(--pp)*.2)}
+.pfb-f i{position:absolute;left:0;display:block;background-image:radial-gradient(circle at 50% 50%,currentColor calc(var(--pp)*.3),transparent calc(var(--pp)*.3 + .7px));background-size:var(--pp) var(--pp)}
+.pfb-f .b{bottom:0;width:100%;height:calc(var(--full)*var(--pp))}
+.pfb-f .t{bottom:calc(var(--full)*var(--pp));width:calc(var(--rem)*var(--pp));height:var(--pp)}
+.pfb-cut{position:absolute;left:calc(50% - var(--half));right:0;top:-14px;bottom:0;pointer-events:none}
+.pfb-cut:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--r);transform-origin:50% 0}
+.pfb-cut span{position:absolute;left:clamp(9px,.9vw,20px);right:0;top:-.2em;font-size:clamp(11px,.95vw,18px);letter-spacing:.02em;line-height:1.3;color:var(--r);font-weight:500}
+.pfb-figs{display:grid;grid-template-columns:repeat(3,1fr);column-gap:4vw;margin-top:clamp(92px,14vh,190px)}
+.pfb-figs>div{border-top:1px solid rgba(0,0,0,.14);padding-top:clamp(18px,2.6vh,40px)}
+.pfb-figs b{font-size:clamp(44px,6.6vw,168px);font-weight:300;letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.pfb-figs b em{font-style:normal;color:var(--r);font-size:.3em;letter-spacing:0;margin:0 .24em 0 .34em;font-weight:400}
+.pfb-figs span{display:block;margin-top:1em;max-width:24em;font-size:clamp(14px,1.05vw,21px);line-height:1.45;color:#66656a}
+.pfb-n{margin-top:clamp(40px,7vh,90px)!important;max-width:62em;font-size:clamp(12.5px,.85vw,15.5px);line-height:1.55;color:#8a8883}
+.pfb.arm [data-rv] .pfb-f{clip-path:inset(100% 0 0 0)}
+.pfb.arm [data-rv].seen .pfb-f{clip-path:inset(0 0 0 0);transition:clip-path calc(var(--du)*1ms) steps(var(--st)) calc(var(--t0)*1ms)}
+.pfb.arm [data-rv] .pfb-col em,.pfb.arm [data-rv] .pfb-cut span{opacity:0}
+.pfb.arm [data-rv].seen .pfb-col em{opacity:1;transition:opacity .45s ease calc((var(--t0) + var(--du))*1ms)}
+.pfb.arm [data-rv] .pfb-cut:before{transform:scaleY(0)}
+.pfb.arm [data-rv].seen .pfb-cut:before{transform:none;transition:transform .5s cubic-bezier(.6,0,.2,1) 1.15s}
+.pfb.arm [data-rv].seen .pfb-cut span{opacity:1;transition:opacity .5s ease 1.45s}
+html.m .pfb{padding:76px 0 8px}
+html.m .pfb-chart{margin-top:64px}
+html.m .pfb-figs{grid-template-columns:1fr;margin-top:76px}
+html.m .pfb-figs>div{display:grid;grid-template-columns:128px 1fr;column-gap:14px;align-items:baseline;padding:15px 0 17px}
+html.m .pfb-figs span{margin:0;font-size:13.5px}
+
+@media (prefers-reduced-motion: reduce){.pf *{transition:none!important}}
 </style>
 <style id="wl-css">
 /* the waitlist's conversation after the email: drawn only with the page's own colours and type (round 5, «Specimen»:
@@ -433,6 +484,9 @@ body.wl-locked{overflow:hidden}
   <div class="act"><button type="submit" form="wl" class="wlb" id="wlb"><svg viewBox="28 28 144 144" aria-hidden="true"><use href="#rx"/></svg>Join the waitlist</button></div>
 </div></div>
 </main>
+
+<!-- ROUND 7: the proof as dots on paper (filled by pfPaint from the old section's own words) -->
+<section class="pf pfb" id="pfb"></section>
 
 <section class="stub"><div class="wrap">
   <p class="k">How it works</p>
@@ -711,7 +765,7 @@ function setLang(l){
   setNeed(2-done.length);paintPicks();
   if(!busy)placeDC();
   if(G.two&&!busy){geom(1);dirty=true}
-  selPrep();
+  selPrep();pfPaint();
 }
 /* the waitlist forms: wired by the script «wl-js» at the end of the page (the live page's sign-up) */
 
@@ -880,8 +934,48 @@ function selCheck(){
   if(r.top>=0&&r.bottom<=vh)selPlay();
   else if(r.bottom<-vh*.2||r.top>vh*1.2)selReset();
 }
-var q0=/[?&](?:lang|l)=(es|en)/.exec(location.search);setLang(q0?q0[1]:'en');
+/* ROUND 7: the proof. The founder's week, word for word and number for number as on the page of 5 Dec (its WK table).
+   Shown as dots on paper; nothing here is counted again. */
+var WK={
+en:{wkP:'“I typed every next step myself.”',wkH:'Then Roxas started <em>asking</em>.',
+ wkL:'Roxas is built by someone who runs his own work through it. Prompts he typed in a terminal, per day:',
+ bars:[['22 Nov',152],['23',131],['24',92],['25',204],['26',79],['27',1],['28',4],['29',0]],cut:'Roxas brings the next step',
+ pf:[['18<em>of</em>19','of his messages on the last day answered something Roxas brought him.'],['3.5','words: his median message that day.'],['0','prompts typed in a terminal that day.']],
+ wkN:'One person, one week, counted on his own record (22 to 29 Nov 2026; the 29th is half a day). He did not type less in total: what he types now is answers, not instructions. Your week will be your own.'},
+es:{wkP:'«Cada paso siguiente lo escribía yo.»',wkH:'Entonces Roxas empezó a <em>preguntar</em>.',
+ wkL:'Roxas lo construye alguien que pasa su propio trabajo por él. Prompts que escribió en una terminal, por día:',
+ bars:[['22 nov',152],['23',131],['24',92],['25',204],['26',79],['27',1],['28',4],['29',0]],cut:'Roxas trae el siguiente paso',
+ pf:[['18<em>de</em>19','de sus mensajes del último día respondieron algo que Roxas le trajo.'],['3,5','palabras: su mensaje típico ese día.'],['0','prompts escritos en una terminal ese día.']],
+ wkN:'Una persona, una semana, contada en su propio registro (22 al 29 nov 2026; el 29 es medio día). No escribió menos en total: lo que escribe ahora son respuestas, no instrucciones. Tu semana será la tuya.'}};
+var PF={b:$('#pfb')},PG={n:0};
+function pfPaint(){
+  var l=WK[LANG],n=PG.n||10,keep={},o;
+  function put(q,r,t){$(q,r).textContent=t}
+  for(o in PF)keep[o]=$$('[data-rv]',PF[o]).map(function(g){return g.classList.contains('seen')});
+  /* B: every prompt is one dot, n to a row; the last row of a day holds what is left over */
+  PF.b.innerHTML='<div class="wrap"><div data-rv><h2 class="pfb-h"><span class="ln q"><i></i></span><span class="ln" style="--d:110"><i>'+l.wkH+'</i></span></h2><p class="pfb-lead fd" style="--d:420"></p></div>'+
+   '<div class="pfb-chart" data-rv>'+l.bars.map(function(b,i){var v=b[1],full=Math.floor(v/n),rem=v%n,rows=full+(rem?1:0),t0=i<4?i*120:1500+(i-4)*150;
+     return '<div class="pfb-col'+(i>=4?' r':'')+'" style="--rows:'+rows+';--full:'+full+';--rem:'+rem+';--du:'+(rows*34)+';--st:'+Math.max(1,rows)+';--t0:'+t0+'"><em>'+v+'</em><div class="pfb-f"><i class="t"></i><i class="b"></i></div><small>'+b[0]+'</small></div>'}).join('')+'<p class="pfb-cut"><span></span></p></div>'+
+   '<div class="pfb-figs" data-rv>'+l.pf.map(function(x,i){return '<div><b class="ln" style="--d:'+(i*110)+'"><i>'+x[0]+'</i></b><span class="fd" style="--d:'+(i*110+320)+'">'+x[1]+'</span></div>'}).join('')+'</div><p class="pfb-n"></p></div>';
+  put('.pfb-h .q i',PF.b,l.wkP);put('.pfb-lead',PF.b,l.wkL);put('.pfb-cut span',PF.b,l.cut+'\u00a0→');put('.pfb-n',PF.b,l.wkN);
+  for(o in PF)$$('[data-rv]',PF[o]).forEach(function(g,i){if(keep[o][i])g.classList.add('seen')});
+}
+/* the dots sit on whole pixels: ten to a row (six on a phone), as large as a day's column allows */
+function pfGeom(){
+  var w=$('.stub .wrap').clientWidth,m=root.clientWidth<760,n=m?6:10,pp=Math.max(3,Math.floor(w/8*(m?.88:.84)/n));
+  PF.b.style.setProperty('--n',n);PF.b.style.setProperty('--pp',pp+'px');
+  if(n!==PG.n){PG.n=n;pfPaint()}
+}
+/* a part arrives once, when it comes into view; the arrival itself runs on the clock */
+function pfCheck(){
+  var el=PF.b,vh=window.innerHeight;
+  $$('[data-rv]:not(.seen)',el).forEach(function(g){var r=g.getBoundingClientRect();if(r.top<vh*.8&&r.bottom>0)g.classList.add('seen')});
+}
+if(!reduce)for(var o1 in PF)PF[o1].classList.add('arm');
+var q0=/[?&](?:lang|l)=(es|en)/.exec(location.search);
+pfGeom();setLang(q0?q0[1]:'en');
 paintAdj();window.__adjust=adjust;
+addEventListener('scroll',pfCheck,{passive:true});addEventListener('resize',function(){pfGeom();pfCheck()});pfCheck();
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&dc.contains(ae))return;geom();readScroll();dirty=true},60)});
 addEventListener('scroll',readScroll);addEventListener('scroll',selCheck,{passive:true});addEventListener('resize',selCheck);
 /* a refresh starts at the top: the browser must not put a visitor back where they were, at the end of the page
