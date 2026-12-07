@@ -797,7 +797,7 @@ adj.addEventListener('click',function(e){
 DOMT.forEach(function(d){d[2]=$$(d[0]);d[3]=d[2][0].innerHTML});
 $('#idx').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(b)adjust('lang',b.dataset.l)});
 /* the end line: its last word is selected in red, letter by letter, when he gets there (his 6 Dec 20:22).
-   380 ms after the whole word is on screen, then 70 ms a letter; it plays again after the word has left the screen. */
+   a statement: 2.6 s after the whole word is on screen (time to read the line), then one letter every 250 ms; it plays again after the word has left the screen. */
 var SEL={w:null,L:[],t:[],on:false},SELN={c:null,d:null};
 function selStop(){SEL.t.forEach(clearTimeout);SEL.t=[];SEL.on=false}
 function selPrep(){
@@ -817,7 +817,7 @@ function selStep(i){
 function selPlay(){
   if(SEL.on)return;SEL.on=true;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  SEL.L.forEach(function(_,i){SEL.t.push(setTimeout(function(){selStep(i)},still?0:380+i*70))});
+  SEL.L.forEach(function(_,i){SEL.t.push(setTimeout(function(){selStep(i)},still?0:2600+i*250))});
 }
 function selReset(){
   selStop();
