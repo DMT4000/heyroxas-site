@@ -175,7 +175,7 @@ html.m2 .hl .hv:nth-child(3) .ln:nth-child(2){margin-left:-.06em}
 html.m .shadow,html.m .surf{border-radius:22px}
 html.m .dc{border-radius:16px}
 html.m .opt{padding:0 14px}
-html.m .lists{grid-template-columns:1fr;row-gap:10px}
+html.m .lists{grid-template-columns:1fr;row-gap:var(--lrg,10px)}
 html.m .li em{display:none}
 html.m .stub li em{display:none}
 /* the x keeps time: a quarter turn, like a second hand. It is the mark of what needs your tap */
@@ -581,7 +581,11 @@ function geom(force){
     if(two){G.two=1;G.hs2=twoSize(W-2*G.M);G.cy=84+Math.ceil(G.hs2*2.43)+16;
       var tq=Math.max(0,Math.min(1,(NEED-(H-G.cy-14))/82));
       G.rowH=40-8*tq;G.rowY0=130-16*tq;G.og=12-5*tq;G.optH=44-4*tq;G.dcGap=12-4*tq;G.logH=42-6*tq}
-    G.ch=H-G.cy-14;G.liY=G.chY+9*G.cellH+62;
+    G.ch=H-G.cy-14;
+    /* the third card (his screenshot, 6 Dec 21:55: «It cut here», the last row under the card's edge): its chart and its two lists
+       give back what the height is short of, so no row is ever cut */
+    var t3=Math.max(0,Math.min(1,(G.chY+9*16+62+280+12-G.ch)/126));
+    G.liH=30-8*t3;G.cellH=16-4.7*t3;G.lrg=10-6*t3;G.liY=G.chY+9*G.cellH+62-6*t3;
   }else{root.classList.remove('m2');k=Math.min(vh/1290,vw/2240);W=vw/k;H=vh/k;
     G={m:0,M:112+Math.max(0,(W-2880)/2),pad:56,cw:900,ch:950,rowY0:222,rowH:52,logH:60,mk:22,tmw:92,fs:21,fsS:15,ft:40,tl:52,ttlY:82,metaY:40,dcGap:26,cellH:24,chY:232,mkS:.8,hlCap:172,optH:56,fq:27,dcp:'26px 28px 24px',og:20,liH:36};
     G.cx=W-G.M-G.cw;G.cy=(H-G.ch)/2+26;G.liY=G.chY+9*G.cellH+100;
@@ -590,6 +594,7 @@ function geom(force){
   var cs=canvas.style;cs.width=W+'px';cs.height=H+'px';cs.transform='scale('+k+')';
   var v={M:G.M,cx:G.cx,cy:G.cy,cw:G.cw,ch:G.ch,pad:G.pad,rowH:G.rowH,mk:G.mk,tmw:G.tmw,fs:G.fs,fsS:G.fsS,ft:G.ft,tl:G.tl,ttlY:G.ttlY,metaY:G.metaY,cellH:G.cellH,chY:G.chY,optH:G.optH,fq:G.fq,og:G.og,liY:G.liY,liH:G.liH};
   for(var n in v)cs.setProperty('--'+n,v[n]+'px');
+  cs.setProperty('--lrg',(G.lrg==null?10:G.lrg)+'px');
   cs.setProperty('--dcp',G.dcp);
   var cxc=G.cx+G.cw/2,cyc=G.cy+G.ch/2;
   G.S=Math.max(cxc/(G.cw/2),(W-cxc)/(G.cw/2),cyc/(G.ch/2),(H-cyc)/(G.ch/2))*1.16;
