@@ -881,6 +881,11 @@ var q0=/[?&](?:lang|l)=(es|en)/.exec(location.search);setLang(q0?q0[1]:'en');
 paintAdj();window.__adjust=adjust;
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&dc.contains(ae))return;geom();readScroll();dirty=true},60)});
 addEventListener('scroll',readScroll);addEventListener('scroll',selCheck,{passive:true});addEventListener('resize',selCheck);
+/* a refresh starts at the top: the browser must not put a visitor back where they were, at the end of the page
+   (his words on his iPhone, 6 Dec 22:24: «i refresh it after i finish the landing and it is still in the bottom»). A link to a part of the page keeps its place. */
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+if(!location.hash)window.scrollTo(0,0);
+addEventListener('pageshow',function(e){if(e.persisted&&!location.hash){window.scrollTo(0,0);readScroll();dirty=true}});
 geom();readScroll();tween('intro',1,1300,120);tween('rise',1,760,620);requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geom(1);readScroll();dirty=true});
 })();
