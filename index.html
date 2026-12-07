@@ -326,12 +326,6 @@ html[data-agents=out] .hl .hv:nth-child(3) .ln:nth-child(n+3){font-size:2em}
 .pfb-cut{position:absolute;left:calc(50% - var(--half));right:0;top:-14px;bottom:0;pointer-events:none}
 .pfb-cut:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--r);transform-origin:50% 0}
 .pfb-cut span{position:absolute;left:clamp(9px,.9vw,20px);right:0;top:-.2em;font-size:clamp(11px,.95vw,18px);letter-spacing:.02em;line-height:1.3;color:var(--r);font-weight:500}
-.pfb-figs{display:grid;grid-template-columns:repeat(3,1fr);column-gap:4vw;margin-top:clamp(92px,14vh,190px)}
-.pfb-figs>div{border-top:1px solid rgba(0,0,0,.14);padding-top:clamp(18px,2.6vh,40px)}
-.pfb-figs b{font-size:clamp(44px,6.6vw,168px);font-weight:300;letter-spacing:-.06em;line-height:1;white-space:nowrap}
-.pfb-figs b em{font-style:normal;color:var(--r);font-size:.3em;letter-spacing:0;margin:0 .24em 0 .34em;font-weight:400}
-.pfb-figs span{display:block;margin-top:1em;max-width:24em;font-size:clamp(14px,1.05vw,21px);line-height:1.45;color:#66656a}
-.pfb-n{margin-top:clamp(40px,7vh,90px)!important;max-width:62em;font-size:clamp(12.5px,.85vw,15.5px);line-height:1.55;color:#8a8883}
 .pfb.arm [data-rv] .pfb-f{clip-path:inset(100% 0 0 0)}
 .pfb.arm [data-rv].seen .pfb-f{clip-path:inset(0 0 0 0);transition:clip-path calc(var(--du)*1ms) steps(var(--st)) calc(var(--t0)*1ms)}
 .pfb.arm [data-rv] .pfb-col em,.pfb.arm [data-rv] .pfb-cut span{opacity:0}
@@ -342,9 +336,6 @@ html[data-agents=out] .hl .hv:nth-child(3) .ln:nth-child(n+3){font-size:2em}
 html.m .pfb{padding:76px 0 8px}
 html.m .pfb-cap{margin-top:64px!important}
 html.m .pfb-chart{margin-top:30px}
-html.m .pfb-figs{grid-template-columns:1fr;margin-top:76px}
-html.m .pfb-figs>div{display:grid;grid-template-columns:128px 1fr;column-gap:14px;align-items:baseline;padding:15px 0 17px}
-html.m .pfb-figs span{margin:0;font-size:13.5px}
 
 @media (prefers-reduced-motion: reduce){.pf *{transition:none!important}}
 </style>
@@ -603,11 +594,11 @@ function setSwap(el,S,a,b){var dir=S.n>S.c?1:-1,e=S.n<0?0:ez(seg(S.x,a,b));for(v
   if(j===S.c){s.visibility='visible';s.transform='translate3d(0,'+(-dir*e*108).toFixed(2)+'%,0)'}
   else if(j===S.n){s.visibility='visible';s.transform='translate3d(0,'+(dir*(1-e)*108).toFixed(2)+'%,0)'}
   else s.visibility='hidden'}}
-var hl=$('#hl'),hv=$$('.hv',hl).map(function(v){return $$('.ln i',v)});
+var hl=$('#hl'),hvE=$$('.hv',hl),hv=hvE.map(function(v){return $$('.ln i',v)});
 /* red twins, in the layer that is not blended: the navigation, and the headline (only its red word shows) */
 var topL=$('.top'),idxR=$('#idx').cloneNode(true);idxR.removeAttribute('id');idxR.setAttribute('aria-hidden','true');topL.appendChild(idxR);
 var leftR=document.createElement('div'),hlR=hl.cloneNode(true);leftR.className='left';leftR.setAttribute('aria-hidden','true');hlR.removeAttribute('id');leftR.appendChild(hlR);topL.appendChild(leftR);
-var hvR=$$('.hv',hlR).map(function(v){return $$('.ln i',v)}),idxRs=$$('span',idxR),progR=$('#progR');
+var hvRE=$$('.hv',hlR),hvR=hvRE.map(function(v){return $$('.ln i',v)}),idxRs=$$('span',idxR),progR=$('#progR');
 var listI=$$('.lists h4 i, .lists .li i'),clk=$('#clk'),needle=$('#needle'),dawn=$('#dawn'),dstack=$('#dstack'),dc=$('#dc'),peek=$('#peek'),closing=$('#closing'),chart=$('#chart'),lists=$('#lists'),prog=$('#prog'),idx=$$('#idx span'),hint=$('#hint');
 clk.innerHTML='<u>1</u><u class="c">:</u><u>0</u><u>0</u><s>AM</s>';var clkU=$$('u',clk),clkLast='',clkR=$('#clkR');clkR.innerHTML=clk.innerHTML;var clkV=$$('u',clkR);
 var needL=$('#needLine'),needR=$('#needLineR');
@@ -812,7 +803,8 @@ function render(p){
   /* type: one set of lines leaves, then the next is set. The hand-over runs on the clock (under a second),
      so a scroll that stops anywhere finds one clean set of lines */
   var hdir=H3.n>H3.c?1:-1;
-  for(var v=0;v<3;v++){var L=hv[v],LR=hvR[v];for(var i=0;i<L.length;i++){
+  /* a set of lines that is not on screen is hidden, so a selection never paints it (its red peeked as strips over the shown lines) and the mouse reaches the shown set */
+  for(var v=0;v<3;v++){var L=hv[v],LR=hvR[v];hvRE[v].style.visibility=hvE[v].style.visibility=(v===H3.c||v===H3.n)?'visible':'hidden';for(var i=0;i<L.length;i++){
     var j=i*.02,hy=104;
     if(H3.n<0){if(v===H3.c)hy=v?0:(1-ez(seg(tw.intro,i*.1,.64+i*.1)))*104}
     else if(v===H3.c)hy=-hdir*ez(seg(H3.x,j,.42+j))*104;
@@ -958,8 +950,8 @@ function pfPaint(){
   PF.b.innerHTML='<div class="wrap"><div data-rv><h2 class="pfb-h"><span class="ln q"><i></i></span><span class="ln" style="--d:110"><i>'+l.wkH+'</i></span></h2><p class="pfb-lead fd" style="--d:420"></p></div>'+
    '<p class="pfb-cap"></p><div class="pfb-chart" data-rv>'+l.bars.map(function(b,i){var v=b[1],full=Math.floor(v/n),rem=v%n,rows=full+(rem?1:0),t0=i<4?i*120:1500+(i-4)*150;
      return '<div class="pfb-col'+(i>=4?' r':'')+'" style="--rows:'+rows+';--full:'+full+';--rem:'+rem+';--du:'+(rows*34)+';--st:'+Math.max(1,rows)+';--t0:'+t0+'"><em>'+v+'</em><div class="pfb-f"><i class="t"></i><i class="b"></i></div><small>'+b[0]+'</small></div>'}).join('')+'<p class="pfb-cut"><span></span></p></div>'+
-   '<div class="pfb-figs" data-rv>'+l.pf.map(function(x,i){return '<div><b class="ln" style="--d:'+(i*110)+'"><i>'+x[0]+'</i></b><span class="fd" style="--d:'+(i*110+320)+'">'+x[1]+'</span></div>'}).join('')+'</div><p class="pfb-n"></p></div>';
-  put('.pfb-h .q i',PF.b,l.wkP);var cut=l.wkL.indexOf('. ')+1;put('.pfb-lead',PF.b,l.wkL.slice(0,cut));put('.pfb-cap',PF.b,l.wkL.slice(cut+1).replace(/:$/,''));put('.pfb-cut span',PF.b,l.cut+'\u00a0→');put('.pfb-n',PF.b,l.wkN);
+   '</div>';
+  put('.pfb-h .q i',PF.b,l.wkP);var cut=l.wkL.indexOf('. ')+1;put('.pfb-lead',PF.b,l.wkL.slice(0,cut));put('.pfb-cap',PF.b,l.wkL.slice(cut+1).replace(/:$/,''));put('.pfb-cut span',PF.b,l.cut+'\u00a0→');
   for(o in PF)$$('[data-rv]',PF[o]).forEach(function(g,i){if(keep[o][i])g.classList.add('seen')});
 }
 /* the dots sit on whole pixels: ten to a row (six on a phone), as large as a day's column allows */
