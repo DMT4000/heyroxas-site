@@ -17,6 +17,9 @@ body{overflow-x:hidden}
 button,input{font:inherit;color:inherit}
 .track{position:relative;height:456vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+/* a phone browser hides its bars as you scroll: the stage reaches the bottom of what shows, the geometry keeps the small height (#svh) */
+html.m .stage{height:100lvh}
+#svh{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
 .canvas{position:absolute;left:0;top:0;width:2560px;height:1290px;transform-origin:0 0;isolation:isolate}
 .ground{position:absolute;inset:0;background:var(--paper)}
 .flood{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);background:var(--ink);clip-path:inset(100% 0 0 0);transform-origin:0 0;will-change:transform,clip-path}
@@ -163,6 +166,12 @@ html.m .idx{top:24px;font-size:13px}
 html.m .idx span,html.m .cap,html.m .hint,html.m .quote,html.m .sub,html.m .wl,html.m .note,html.m .foot,html.m .pre{display:none}
 html.m .grid{background-size:25% 100%}
 html.m .hl{top:0}
+/* a short phone screen (a browser with its bars): the headline sets in two lines, so the card under it shows whole */
+html.m2 .hl .hv{width:var(--lw)}
+html.m2 .hl .ln{float:left}
+html.m2 .hl .ln:nth-child(2n){margin-left:.06em}
+html.m2 .hl .ln:nth-child(3){clear:left}
+html.m2 .hl .hv:nth-child(3) .ln:nth-child(2){margin-left:-.06em}
 html.m .shadow,html.m .surf{border-radius:22px}
 html.m .dc{border-radius:16px}
 html.m .opt{padding:0 14px}
@@ -362,6 +371,7 @@ body.wl-locked{overflow:hidden}
 <g id="rm"><rect width="200" height="200" rx="46" fill="#d12e55"/><g fill="#fff" transform="translate(20.47 19.58) scale(0.8837)"><path d="M45.53,80.20L80.51,89.44L40.00,16.00Z"/><path d="M84.75,90.56L115.49,98.68L104.00,6.00Z"/><path d="M119.73,99.80L147.29,107.08L176.00,36.00Z"/><path d="M41.70,92.57L64.50,119.57L4.00,98.00Z"/><path d="M68.30,124.07L90.34,150.17L26.00,158.00Z"/><path d="M44.00,86.00L150.00,114.00L120.00,176.00ZM96.00,138.00L130.00,138.00L113.00,110.00Z" fill-rule="evenodd"/></g></g>
 </defs></svg>
 
+<div id="svh" aria-hidden="true"></div>
 <main class="track" id="track">
 <div class="stage" id="stage"><div class="canvas" id="canvas">
   <div class="ground"></div>
@@ -444,7 +454,7 @@ body.wl-locked{overflow:hidden}
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var root=document.documentElement,track=$('#track'),stage=$('#stage'),canvas=$('#canvas'),obj=$('#obj'),flood=$('#flood'),g2=$('#g2');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var SCR=.84,PMAX=3.14;
+var SCR=.84,PMAX=3.14,NEED=600;   /* NEED: the height the morning card takes on a phone with all three options showing */
 var LANG='en',HRS=['01:10','02:14','02:30','03:40','04:05','04:25','05:40','05:52','06:30'],MIND=[1,0,1,0,1,0,1,0,0];
 var TX={en:{
  log:['Went over your whole day: 41 things said','Reply to client Marta, the way you write','Put them in order: 3 goals, 9 open steps','Northwind, possible client: demo Thu 10 AM','Learned: no discounts, you give a month.','Your designer’s invoice checked: $240','Chose the first card for your morning','Week 2 report: 4 trials, 1 paying','3 follow-ups sent to quiet leads'],
@@ -550,13 +560,29 @@ function setNeed(n,anim){
     else el.innerHTML=XS+'<b>'+n+'</b> <span>'+N[n>1?0:1]+'</span>'});
 }
 
-function geom(){
-  var vw=root.clientWidth,vh=stage.clientHeight,m=vw<760,k,W,H;
+/* two lines: the size at which the widest pair of lines fits the width */
+function twoSize(avail){var S=40,wmax=0;hl.style.fontSize=S+'px';
+  hv.forEach(function(ls){for(var a=0;a<4;a+=2){var w1=ls[a].offsetWidth,w2=ls[a+1].offsetWidth,w=w1+w2+(w1&&w2?S*.2:0);if(w>wmax)wmax=w}});
+  return wmax>avail?Math.floor(S*avail/wmax):S}
+/* a phone browser shows more page when its bars hide: the stage grows to it once and stays; the scenes keep their geometry */
+function cover(){if(!G.m)return;var ih=window.innerHeight||0;if(ih>stage.offsetHeight+1)stage.style.height=ih+'px';
+  G.ext=Math.max(0,(stage.offsetHeight-G.vh)/G.k);track.style.height=Math.round(stage.offsetHeight+G.vh*SCR*PMAX)+'px'}
+function geom(force){
+  var vw=root.clientWidth,m=vw<760,sv=document.getElementById('svh'),vh=m?(sv.clientHeight||stage.clientHeight):stage.clientHeight,k,W,H;
+  /* on a phone a bar that hides, or the keyboard, changes nothing here: same width and same small height, same page */
+  if(!force&&m&&G.m&&G.vw0===vw&&G.vh===vh){cover();return}
+  if(!m)stage.style.height='';
   root.classList.toggle('m',m);
   if(m){W=480;k=vw/W;H=vh/k;
     G={m:1,M:16,pad:20,cw:448,rowY0:130,rowH:40,logH:42,mk:18,tmw:60,fs:16,fsS:12,ft:24,tl:32,ttlY:48,metaY:20,dcGap:12,cellH:16,chY:134,mkS:.62,hlCap:58,optH:44,fq:19,dcp:'16px 16px 14px',og:12,liH:30};
-    G.cx=16;G.cy=346;G.ch=H-G.cy-14;G.liY=G.chY+9*G.cellH+62;
-  }else{k=Math.min(vh/1290,vw/2240);W=vw/k;H=vh/k;
+    G.cx=16;G.cy=346;
+    /* under 930 of height (every iPhone browser with its bars) the headline takes two lines; what is still missing comes off the rows */
+    var two=H<930;root.classList.toggle('m2',two);
+    if(two){G.two=1;G.hs2=twoSize(W-2*G.M);G.cy=84+Math.ceil(G.hs2*2.43)+16;
+      var tq=Math.max(0,Math.min(1,(NEED-(H-G.cy-14))/82));
+      G.rowH=40-8*tq;G.rowY0=130-16*tq;G.og=12-5*tq;G.optH=44-4*tq;G.dcGap=12-4*tq;G.logH=42-6*tq}
+    G.ch=H-G.cy-14;G.liY=G.chY+9*G.cellH+62;
+  }else{root.classList.remove('m2');k=Math.min(vh/1290,vw/2240);W=vw/k;H=vh/k;
     G={m:0,M:112+Math.max(0,(W-2880)/2),pad:56,cw:900,ch:950,rowY0:222,rowH:52,logH:60,mk:22,tmw:92,fs:21,fsS:15,ft:40,tl:52,ttlY:82,metaY:40,dcGap:26,cellH:24,chY:232,mkS:.8,hlCap:172,optH:56,fq:27,dcp:'26px 28px 24px',og:20,liH:36};
     G.cx=W-G.M-G.cw;G.cy=(H-G.ch)/2+26;G.liY=G.chY+9*G.cellH+100;
   }
@@ -569,15 +595,17 @@ function geom(){
   G.S=Math.max(cxc/(G.cw/2),(W-cxc)/(G.cw/2),cyc/(G.ch/2),(H-cyc)/(G.ch/2))*1.16;
   /* the headline takes all the room the card leaves */
   var avail=m?(W-2*G.M):(G.cx-G.M-110),S=G.hlCap;
-  hl.style.fontSize=S+'px';var wmax=0;hv.forEach(function(ls){ls.forEach(function(l){wmax=Math.max(wmax,l.offsetWidth)})});
-  if(wmax>avail){S=Math.floor(S*avail/wmax)}
+  if(G.two)S=G.hs2;
+  else{hl.style.fontSize=S+'px';var wmax=0;hv.forEach(function(ls){ls.forEach(function(l){wmax=Math.max(wmax,l.offsetWidth)})});
+  if(wmax>avail){S=Math.floor(S*avail/wmax)}}
   var blockH=S*4.4+28+96+22+64+40;
   if(!m)S=Math.min(S,Math.floor((H-150-(blockH-S*4.4))/4.4));
   blockH=S*4.4+28+96+22+64+40;
   hl.style.fontSize=S+'px';cs.setProperty('--hs',S+'px');cs.setProperty('--lw',avail+'px');
   cs.setProperty('--y0',(m?84:Math.max(132,(H-blockH)/2+34))+'px');
   cs.setProperty('--subY',(S*4.4+28)+'px');
-  track.style.height=Math.round(vh*(1+SCR*PMAX))+'px';
+  G.vw0=vw;G.ext=m?Math.max(0,(stage.offsetHeight-vh)/k):0;
+  track.style.height=Math.round((m?stage.offsetHeight:vh)+vh*SCR*PMAX)+'px';
   buildChart();placeDC();fitRows();
 }
 function buildChart(){
@@ -674,18 +702,33 @@ function setLang(l){
   ['#wl button','#wlb','#wl2 button'].forEach(function(q){$(q).lastChild.nodeValue=tr('join')});
   setNeed(2-done.length);paintPicks();
   if(!busy)placeDC();
+  if(G.two&&!busy){geom(1);dirty=true}
   selPrep();
 }
 /* the waitlist forms: wired by the script «wl-js» at the end of the page (the live page's sign-up) */
 
-var target=0,p=-1,last=0;
-function readScroll(){target=Math.max(0,Math.min(PMAX,(window.scrollY||0)/(G.vh*SCR)));if(reduce)target=target<.55?0:target<2.25?1.9:PMAX}
+var target=0,p=-1,last=0,zone=0,past=false;
+function readScroll(){
+  var raw=(window.scrollY||0)/(G.vh*SCR),s=Math.max(0,Math.min(PMAX,raw));past=raw>=PMAX;
+  if(reduce){target=s<.55?0:s<2.25?1.9:PMAX;return}
+  if(!G.m){target=s;return}
+  /* a phone: a finger rests anywhere, so no transition is tied to it. Three screens (morning, night, it asks less);
+     each lands whole, the change between two plays on the clock, and only the night's list follows the scroll */
+  zone=zone<1?(s>=2.12?2:s>=.22?1:0):zone<2?(s>=2.12?2:s<.12?0:1):(s<2.02?(s<.12?0:1):2);
+  target=zone<1?0:zone<2?.82+(Math.max(.22,Math.min(2.12,s))-.22)/1.9*1.2:PMAX;
+}
 function frame(now){
   var dt=Math.min(64,now-last);last=now;var moved=false;
   var first=p<0;
   if(first){p=target;moved=true}
-  else if(p!==target){var a=reduce?1:1-Math.exp(-dt/85);p+=(target-p)*a;if(Math.abs(target-p)<.0006)p=target;moved=true}
-  stT.hd=gate(stT.hd,p,.80,.74,2.20,2.14);stT.cd=gate(stT.cd,p,.36,.30,2.54,2.48);
+  else if(p!==target){var a=reduce?1:1-Math.exp(-dt/85),dp=(target-p)*a;
+    /* a phone: a change of screen takes about a second whatever the finger did; faster only once the stage is leaving */
+    if(G.m&&!reduce){var lim=Math.max(1.25,Math.abs(target-p)*2.4)*(past?3:1)*dt/1000;if(Math.abs(dp)>lim)dp=dp>0?lim:-lim}
+    p+=dp;if(Math.abs(target-p)<.0006)p=target;moved=true}
+  var gh=gate(stT.hd,p,.80,.74,2.20,2.14),gc=gate(stT.cd,p,.36,.30,2.54,2.48);
+  /* a phone that jumps over the night (from the last screen to the first, or back) changes its words once, at the far side */
+  if(G.m&&!reduce&&zone!==1){if(zone<1){if(gh)gh=stT.hd;if(gc)gc=stT.cd}else{if(gh<2)gh=stT.hd;if(gc<2)gc=stT.cd}}
+  stT.hd=gh;stT.cd=gc;
   if(first||reduce){if(rest3(H3,stT.hd))moved=true;if(rest3(C3,stT.cd))moved=true}
   else{if(step3(H3,stT.hd,dt,900,.5))moved=true;if(step3(C3,stT.cd,dt,520,.1))moved=true}
   if(tweens.length){moved=true;for(var i=tweens.length-1;i>=0;i--){var t=tweens[i];if(now<t.t0)continue;if(t.from===null)t.from=t.o[t.prop];var x=Math.min(1,(now-t.t0)/t.ms);t.o[t.prop]=t.from+(t.to-t.from)*ez(x);if(x>=1){tweens.splice(i,1);if(t.done)t.done()}}}
@@ -698,7 +741,7 @@ function render(p){
   var night=tn*(1-w2),n=seg(p,.56,1.92),c=seg(p,2.70,3.06),ls=seg(p,2.72,3.12);
   var nc=night>.5,nd=fl*(1-w2)>.5;if(nc!==SELN.c){SELN.c=nc;root.classList.toggle('nc',nc)}if(nd!==SELN.d){SELN.d=nd;root.classList.toggle('nd',nd)}
   /* the ink leaves the card by its four edges and crosses every edge of the window at speed: no strip of paper is left at the far side */
-  var ovr=Math.max(G.W,G.H)*.14,fL=lerp(G.cx,-ovr,fl),fT=lerp(G.cy,-ovr,fl),fsx=(lerp(G.cx+G.cw,G.W+ovr,fl)-fL)/G.cw,fsy=(lerp(G.cy+G.ch,G.H+ovr,fl)-fT)/G.ch;
+  var ovr=Math.max(G.W,G.H)*.14+(G.ext||0),fL=lerp(G.cx,-ovr,fl),fT=lerp(G.cy,-ovr,fl),fsx=(lerp(G.cx+G.cw,G.W+ovr,fl)-fL)/G.cw,fsy=(lerp(G.cy+G.ch,G.H+ovr,fl)-fT)/G.ch;
   flood.style.clipPath='inset('+((1-tn)*100).toFixed(2)+'% 0 '+(w2*100).toFixed(2)+'% 0 round '+(G.rad/fsx).toFixed(2)+'px / '+(G.rad/fsy).toFixed(2)+'px)';
   g2.style.opacity=fl.toFixed(3);
   flood.style.transform='translate('+fL.toFixed(2)+'px,'+fT.toFixed(2)+'px) scale('+fsx.toFixed(4)+','+fsy.toFixed(4)+')';
@@ -834,7 +877,7 @@ paintAdj();window.__adjust=adjust;
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&dc.contains(ae))return;geom();readScroll();dirty=true},60)});
 addEventListener('scroll',readScroll);addEventListener('scroll',selCheck,{passive:true});addEventListener('resize',selCheck);
 geom();readScroll();tween('intro',1,1300,120);tween('rise',1,760,620);requestAnimationFrame(frame);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geom();dirty=true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geom(1);readScroll();dirty=true});
 })();
 </script>
 <script id="wl-js">
