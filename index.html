@@ -364,22 +364,43 @@ html.wl-listed .wl .wl-on i{color:#2ed1aa}   /* #wl sits in the page's differenc
 .ft a{color:inherit;text-decoration:none}
 .ft a:hover{text-decoration:underline}
 body.wl-locked{overflow:hidden}
-.wl-talk{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 20px 28px;background:var(--paper);color:var(--ink);font-family:var(--sans);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;overflow-y:auto}
+.wl-talk{--wly:max(168px,calc(42vh - 110px));position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:var(--wly) 20px 28px;background:var(--paper);color:var(--ink);font-family:var(--sans);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;overflow-y:auto}
 .wl-talk.open{opacity:1;visibility:visible;transition:opacity .4s}
 .wl-x{position:absolute;top:18px;right:20px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:13.5px;cursor:pointer}
-.wl-log{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px}
-.wl-log li{font-size:12.5px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* no jump (7 Dec): the question starts at one fixed height (--wly) on every step, so a longer question, its options or a new answer
+   above never move what is already there. The answers sit above that line and grow upward; the closing words have their own start (.fin). */
+@supports (height:1svh){.wl-talk{--wly:max(168px,calc(42svh - 110px))}}
+.wl-talk.fin{--wly:max(72px,calc(50vh - 262px))}
+@supports (height:1svh){.wl-talk.fin{--wly:max(72px,calc(50svh - 262px))}}
+.wl-col{position:relative;flex:none;width:100%;max-width:640px}
+.wl-log{position:absolute;left:0;right:0;bottom:100%;list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;transition:opacity .18s}
+.wl-log.off{opacity:0}
+.wl-log li{font-size:12.5px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px;max-width:min(100%,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wl-log li.later{color:var(--faint);border-style:dashed}
-.wl-qa{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;text-align:center}
+/* a phone: two answers to a row, so four answers are never more than two rows and never reach «Close» */
+@media (max-width:520px){.wl-log li{max-width:calc(50% - 3px)}}
+.wl-qa{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .18s}
+.wl-qa.off{opacity:0}
+/* what a question brings (hint, options or the box, «Skip») holds its room from the first frame and shows in place once the question is written;
+   answered, it fades where it stands */
+.wl-qa>.wl-hint,.wl-qa>.wl-opts,.wl-qa>.wl-line,.wl-qa>.wl-skip{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.wl-qa.in>.wl-hint,.wl-qa.in>.wl-opts,.wl-qa.in>.wl-line,.wl-qa.in>.wl-skip{opacity:1;visibility:visible;transition:opacity .3s ease}
+.wl-qa.in>.wl-skip{transition-delay:.12s}
+.wl-qa.said>.wl-hint,.wl-qa.said>.wl-line,.wl-qa.said>.wl-skip{opacity:0;pointer-events:none;transition:opacity .2s ease}
+.wl-qa.said .wl-opt{pointer-events:none}
+.wl-un{visibility:hidden}
 .wl-q{margin:0;font-family:var(--serif);font-size:clamp(28px,4.4vw,44px);line-height:1.12;letter-spacing:-.01em}
 .wl-hint{margin:10px 0 0;font-size:14px;color:var(--soft);min-height:1em}
-.wl-caret{display:inline-block;width:2px;height:.9em;margin-left:2px;background:var(--rose);vertical-align:-.08em}
+/* the caret takes no room in the line (an empty inline, its bar drawn beside it): the line breaks the same with and without it */
+.wl-caret{position:relative}
+.wl-caret:after{content:"";position:absolute;left:2px;bottom:.14em;width:2px;height:.9em;background:var(--rose)}
 .wl-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
 .wl-opt{min-width:160px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:11px;padding:13px 20px;font:inherit;font-size:15px;cursor:pointer}
 .wl-opt:hover,.wl-opt.pick{border-color:var(--ink)}
+.wl-opt{transition:opacity .2s ease,border-color .15s}
 .wl-opts.done .wl-opt:not(.pick){opacity:0;pointer-events:none}
 .wl-line{display:flex;gap:6px;width:100%;max-width:460px;margin-top:22px;background:var(--card);border:1px solid var(--line2);border-radius:11px;padding:4px}
-.wl-line textarea{flex:1;min-width:0;border:0;background:none;outline:0;resize:none;font:inherit;font-weight:300;font-size:15px;color:var(--ink);padding:12px}
+.wl-line textarea{flex:1;min-width:0;border:0;background:none;outline:0;resize:none;font:inherit;font-weight:300;font-size:15px;color:var(--ink);padding:12px;box-sizing:border-box;overflow:hidden;transition:height .24s ease}
 .wl-line button{border:0;border-radius:8px;background:var(--ink);color:var(--paper);padding:0 16px;font-size:16px;cursor:pointer}
 .wl-line button:disabled{opacity:.35;cursor:default}
 .wl-skip{margin-top:16px;border:0;background:none;color:var(--faint);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
@@ -985,7 +1006,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geo
 /* ---------- the waitlist: the live page's sign-up (heyroxas.com, round seven), carried over ----------
    Same Google Form, same fields, same values, same questions after the email, same words in both languages,
    same failure words. The words and Roxas' reply (T, SHEET, kind, tidy, R, compose) are pasted below verbatim
-   from site/index.html by wire_signup.py; only the drawing is new, because the new page has no 3D mark. */
+   from site/index.html by wire_signup.py; only the drawing is new, because the new page has no 3D mark.
+   7 Dec (his word, 15:40): the question «Do we set it up together, one to one?» is not asked any more: the answer to
+   «Where would you use me first?» lands on the end. Its field still travels, empty, exactly as «Skip» sent it.
+   And nothing on screen jumps: a line is in the page whole before it is written, what a question brings has its room
+   from the first frame, the answers above grow upward, and what leaves fades where it stands. */
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
@@ -1172,7 +1197,7 @@ function compose(lang,a){
 
 /* ---------- saving: the visitor's own answers, to Dimitri's Google Form (as on the live page) ---------- */
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLSevvYEEtIOIIloMcwK65zodFFPV5lZjVkpxoSHWFVU1T-H4ew/formResponse';
-var A={email:'',pay:'',pain:'',way:'',setup:''},STEP=0,ENDED=false,SHOWN=false,DRAFT='';
+var A={email:'',pay:'',pain:'',way:'',setup:''/* never set: kept for the reply's words (compose) */},STEP=0,ENDED=false,SHOWN=false,DRAFT='';
 function row(full){
  var b=new URLSearchParams();
  b.append('entry.226145044',A.email);
@@ -1181,7 +1206,7 @@ function row(full){
  if(full){
   b.append('entry.1591829264',A.pay?SHEET.pay[A.pay]:'');
   b.append('entry.295604647',A.pain);
-  b.append('entry.1221874905',A.setup?SHEET.setup[A.setup]:'');
+  b.append('entry.1221874905','');   /* «Set up with me»: not asked since 7 Dec; sent empty, as «Skip» on it always did, so the row keeps its six fields */
  }
  return b;
 }
@@ -1260,24 +1285,27 @@ new MutationObserver(function(){var l=lang();if(l===S.l)return;S.l=l;drawJoin();
 
 /* ---------- the conversation after the email (the live page's questions, words and order) ---------- */
 var talk=document.createElement('div');talk.className='wl-talk';talk.id='wl-talk';talk.setAttribute('role','dialog');talk.setAttribute('aria-modal','true');talk.setAttribute('aria-label','Roxas');
-talk.innerHTML='<button class="wl-x" id="wl-x" type="button"></button><ul class="wl-log" id="wl-log" aria-live="polite"></ul><div class="wl-qa" id="wl-qa"></div>';
+talk.innerHTML='<button class="wl-x" id="wl-x" type="button"></button><div class="wl-col"><ul class="wl-log" id="wl-log" aria-live="polite"></ul><div class="wl-qa" id="wl-qa"></div></div>';
 document.body.appendChild(talk);
 $('wl-x').textContent=T[S.l].close;
-var TALK=false,KEYS=['pay','pain','way','setup'],RUN=0,TURN=0,BUSY=false;
+var TALK=false,KEYS=['pay','pain','way'],RUN=0,TURN=0,BUSY=false;
 function wait(ms){return new Promise(function(r){setTimeout(r,CALM?Math.min(ms,60):ms);});}
 function type(el,pieces,cps){
  var run=++RUN;el.textContent='';
  var caret=document.createElement('span');caret.className='wl-caret';
  return new Promise(function(done){
-  var nodes=pieces.map(function(p){var n=document.createElement(p.q?'q':'span');n._t=p.q||p;el.appendChild(n);return n;});
-  el.appendChild(caret);
+  /* each piece holds two parts: what is written, and the rest, unseen but laid out, so the line never grows as it is written */
+  var nodes=pieces.map(function(p){var n=document.createElement(p.q?'q':'span');n._t=p.q||p;
+   n._a=document.createElement('span');n._b=document.createElement('span');n._b.className='wl-un';n._b.textContent=n._t;
+   n.appendChild(n._a);n.appendChild(n._b);el.appendChild(n);return n;});
+  if(nodes[0])nodes[0].insertBefore(caret,nodes[0]._b);
   var i=0,k=0,fast=CALM;
   function skip(){fast=true;}
   el.addEventListener('click',skip);
   (function tick(){
    if(run!==RUN){done(false);return;}
    if(fast||i>=nodes.length){nodes.forEach(function(n){n.textContent=n._t;});caret.remove();el.removeEventListener('click',skip);done(true);return;}
-   var n=nodes[i];k+=1;n.textContent=n._t.slice(0,k);
+   var n=nodes[i];k+=1;n._a.textContent=n._t.slice(0,k);n._b.textContent=n._t.slice(k);n.insertBefore(caret,n._b);
    var ch=n._t[k-1]||'';
    if(k>=n._t.length){i++;k=0;}
    setTimeout(tick,(/[.,:?]/.test(ch)?5:1)*1000/cps);
@@ -1289,7 +1317,7 @@ async function openTalk(){
  TALK=true;document.body.classList.add('wl-locked');talk.classList.add('open');
  if(STEP===0&&!$('wl-log').children.length){
   addLog(A.email);
-  var qa=$('wl-qa');qa.innerHTML='<p class="wl-q"></p>';
+  var qa=$('wl-qa');qa.className='wl-qa';talk.classList.remove('fin');qa.innerHTML='<p class="wl-q"></p>';
   if(!(await type(qa.firstChild,[T[S.l].hello],34)))return;
   await wait(700);
   if(my===TURN)ask(0);
@@ -1303,24 +1331,43 @@ function closeTalk(){
 function retalk(){if(TALK)ask(STEP,true);}
 $('wl-x').onclick=closeTalk;
 addEventListener('keydown',function(ev){if(ev.key==='Escape'&&TALK)closeTalk();});
-function addLog(text,later){var lg=$('wl-log').lastElementChild;if(later&&lg&&lg.className==='later')return;var li=document.createElement('li');li.textContent=text;if(later)li.className='later';$('wl-log').appendChild(li);}
+function addLog(text,later){
+ var ul=$('wl-log'),lg=ul.lastElementChild;if(later&&lg&&lg.className==='later')return;
+ var was=all('li',ul).map(function(n){return [n,n.getBoundingClientRect()];});
+ var li=document.createElement('li');li.textContent=text;if(later)li.className='later';ul.appendChild(li);
+ if(CALM||!li.animate)return;
+ /* the answers already there make room in one motion (never a jump); the new one fades in where it stays */
+ was.forEach(function(w){var r=w[0].getBoundingClientRect(),dx=w[1].left-r.left,dy=w[1].top-r.top;
+  if(Math.abs(dx)>.5||Math.abs(dy)>.5)w[0].animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});});
+ li.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease'});
+}
+/* what is on screen fades where it stands, then the next thing is written in the same place: nothing is pushed */
+function swapQa(html,my,now){
+ var qa=$('wl-qa');
+ function put(){qa.className='wl-qa';qa.innerHTML=html;return true;}
+ if(now||CALM||!qa.firstChild)return Promise.resolve(put());
+ qa.classList.add('off');
+ return wait(180).then(function(){return my===TURN&&put();});
+}
 async function ask(i,again){
  var my=++TURN;STEP=i;BUSY=false;
  if(i>=KEYS.length){finish();return;}
  var L=T[S.l],key=KEYS[i],qa=$('wl-qa');
- qa.innerHTML='<p class="wl-q"></p><p class="wl-hint"></p>';
- var qel=qa.children[0],hint=qa.children[1];
- if(!(await type(qel,[L.q[key][0]],again?400:30))||my!==TURN)return;
+ if(!(await swapQa('<p class="wl-q"></p><p class="wl-hint"></p>',my,again)))return;
+ var qel=qa.children[0],hint=qa.children[1],inp=null;
  hint.textContent=L.q[key][1];
  if(key==='pain'){
   var ln=document.createElement('div');ln.className='wl-line';
   ln.innerHTML='<textarea rows="1" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><button type="button" disabled aria-label="OK">&rarr;</button>';
-  var inp=ln.querySelector('textarea'),ok=ln.querySelector('button');
+  var ok=ln.querySelector('button');inp=ln.querySelector('textarea');
   inp.placeholder=L.painPh;inp.setAttribute('aria-label',L.q.pain[0]);
-  inp.oninput=function(){DRAFT=inp.value;ok.disabled=!inp.value.trim();inp.style.height='auto';inp.style.height=inp.scrollHeight+'px';};
+  /* the box grows with what is written, as one short motion (styles: height .24s): what is under it is never thrown down a line */
+  inp.oninput=function(){DRAFT=inp.value;ok.disabled=!inp.value.trim();
+   var was=inp.style.height;inp.style.transition='none';inp.style.height='auto';var h=inp.scrollHeight+'px';
+   inp.style.height=was;void inp.offsetHeight;inp.style.transition='';inp.style.height=h;};
   inp.onkeydown=function(ev){if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();ok.click();}};
   ok.onclick=function(){var v=inp.value.replace(/\s+/g,' ').trim();if(v)answer(i,v,v);};
-  qa.appendChild(ln);if(DRAFT){inp.value=DRAFT;inp.oninput();}setTimeout(function(){inp.focus();},CALM?0:350);
+  qa.appendChild(ln);inp.style.height=inp.scrollHeight+'px';if(DRAFT){inp.value=DRAFT;inp.oninput();}
  }else{
   var box=document.createElement('div');box.className='wl-opts';
   L.o[key].forEach(function(o){
@@ -1334,6 +1381,10 @@ async function ask(i,again){
  var sk=document.createElement('button');sk.type='button';sk.className='wl-skip';sk.textContent=L.skip;
  sk.onclick=function(){answer(i,'','');};
  qa.appendChild(sk);
+ /* the hint, the options or the box and «Skip» hold their room already (styles: unseen until .in); the question is written, then they show in place */
+ if(!(await type(qel,[L.q[key][0]],again?400:30))||my!==TURN)return;
+ qa.classList.add('in');
+ if(inp)setTimeout(function(){if(my===TURN)inp.focus({preventScroll:true});},CALM?0:350);
 }
 async function answer(i,val,label){
  if(BUSY||STEP!==i)return;
@@ -1342,20 +1393,21 @@ async function answer(i,val,label){
  if(val){EDITS++;addLog(label);}
  else addLog(L.later,true);
  var qa=$('wl-qa');
- ['.wl-skip','.wl-line'].forEach(function(s){var n=qa.querySelector(s);if(n)n.remove();});
- var h=qa.querySelector('.wl-hint');if(h)h.textContent='';
+ qa.classList.add('said');   /* the hint, «Skip», the box and the options not picked fade where they stand (styles); none is taken out, so nothing moves */
  await wait(val&&key!=='pain'?420:120);
  if(my!==TURN)return;
- qa.innerHTML='<p class="wl-q"></p>';
+ if(!(await swapQa('<p class="wl-q"></p>',my)))return;
  if(!(await type(qa.firstChild,[val?L.r[key==='pain'?'pain':val]:L.r.skip],34)))return;
  await wait(760);
  if(my===TURN)ask(i+1);
 }
 async function finish(){
- var my=TURN,L=T[S.l],qa=$('wl-qa');ENDED=true;
- $('wl-log').innerHTML='';
- qa.innerHTML='<div class="wl-reply"></div>';
+ var my=TURN,L=T[S.l],qa=$('wl-qa'),lg=$('wl-log');ENDED=true;
  var saved=saveAll();
+ if(!CALM&&lg.firstChild){lg.classList.add('off');qa.classList.add('off');await wait(180);if(my!==TURN){lg.classList.remove('off');return;}}
+ lg.innerHTML='';lg.classList.remove('off');
+ talk.classList.add('fin');qa.className='wl-qa';
+ qa.innerHTML='<div class="wl-reply"></div>';
  var parts=compose(S.l,A),typed=true;
  for(var n=0;n<parts.length&&typed;n++){
   var para=document.createElement('p');qa.firstChild.appendChild(para);
@@ -1389,6 +1441,7 @@ async function finish(){
   af.appendChild(b);
  }
  paint(ok);qa.appendChild(af);SHOWN=true;
+ if(!CALM&&af.animate)af.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease'});
 }
 window.__wl={A:A,row:function(f){return row(f).toString();}};   /* for the tests only: reads, never sends */
 })();
