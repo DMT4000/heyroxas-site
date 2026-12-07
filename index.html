@@ -178,6 +178,9 @@ html.m .opt{padding:0 14px}
 html.m .lists{grid-template-columns:1fr;row-gap:var(--lrg,10px)}
 html.m .li em{display:none}
 html.m .stub li em{display:none}
+/* the last row answers its two questions: on a phone its line shows under the title */
+html.m .stub li:nth-child(5){flex-wrap:wrap;row-gap:.2em}
+html.m .stub li:nth-child(5) em{display:block;flex-basis:100%;margin:0 0 0 calc(45px + 4vw);line-height:1.45}
 /* the x keeps time: a quarter turn, like a second hand. It is the mark of what needs your tap */
 @keyframes tick{0%,72%{transform:rotate(0)}100%{transform:rotate(90deg)}}
 .who svg,.ttl svg.x:not(.ck){animation:tick 2.6s cubic-bezier(.6,0,.2,1) infinite;transform-origin:50% 50%}
@@ -432,13 +435,13 @@ body.wl-locked{overflow:hidden}
 </main>
 
 <section class="stub"><div class="wrap">
-  <p class="k">The rest of the page</p>
+  <p class="k">How it works</p>
   <ol>
     <li><span>04</span>Say it once.<em>A thought, a voice note, a line in a chat</em></li>
     <li><span>05</span>It gets done.<em>Its own agents. What cannot be undone waits for your yes</em></li>
     <li><span>06</span>It wakes up sharper.<em>“I explain myself to it again every day.”</em></li>
     <li><span>07</span>On the AI you already pay for.<em>“I already pay for AI. It still waits for me to type.”</em></li>
-    <li><span>08</span>Questions.<em>Is it private? Should an AI decide for me?</em></li>
+    <li><span>08</span>Questions.<em>Is it private? On your own computer. Should an AI decide for me? Only what you always decide the same way.</em></li>
   </ol>
 </div></section>
 <section class="end" id="end"><div class="wrap">
@@ -501,12 +504,12 @@ var DOMT=[
  ['#t1 .v:nth-child(1) i','Mientras dormías: <b>5</b> cosas hechas.'],['#t1 .v:nth-child(2) i','Mientras duermes, trabaja.'],['#t1 .v:nth-child(3) i','Pregunta menos.'],
  ['#t2 .v:nth-child(3) i','La misma meta. Menos preguntas.'],
  ['#again','Repetir la mañana'],
- ['.stub .k','El resto de la página'],
+ ['.stub .k','Cómo funciona'],
  ['.stub li:nth-child(1)','<span>04</span>Dilo una vez.<em>Una idea, una nota de voz, una línea en un chat</em>'],
  ['.stub li:nth-child(2)','<span>05</span>Se hace.<em>Sus propios agentes. Lo que no se puede deshacer espera tu sí</em>'],
  ['.stub li:nth-child(3)','<span>06</span>Despierta más agudo.<em>“Le vuelvo a explicar todo cada día.”</em>'],
  ['.stub li:nth-child(4)','<span>07</span>Con la IA que ya pagas.<em>“Ya pago por IA. Y sigue esperando a que yo escriba.”</em>'],
- ['.stub li:nth-child(5)','<span>08</span>Preguntas.<em>¿Es privado? ¿Debe una IA decidir por mí?</em>'],
+ ['.stub li:nth-child(5)','<span>08</span>Preguntas.<em>¿Es privado? En tu propia computadora. ¿Debe una IA decidir por mí? Solo lo que siempre decides igual.</em>'],
  ['.end h2','<span>Tú lo sueñas. Roxas lo hace real.</span><br>Roxas es la jugada <span class="ac">final.</span>'],
  ['.ft span:nth-child(2)','<a href="/privacy.html">Privacidad</a> · <a href="mailto:support@heyroxas.com">Contacto</a>']];
 function tr(n){return TX[LANG][n]}
