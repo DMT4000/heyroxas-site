@@ -21,6 +21,8 @@ button,input{font:inherit;color:inherit}
 html.m .stage{height:100lvh}
 #svh{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
 .canvas{position:absolute;left:0;top:0;width:2560px;height:1290px;transform-origin:0 0;isolation:isolate}
+/* the first screen is not drawn until the script has placed it (the class rdy, set right after the first geom()) */
+html:not(.rdy) .canvas{opacity:0}
 .ground{position:absolute;inset:0;background:var(--paper)}
 .flood{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);background:var(--ink);clip-path:inset(100% 0 0 0);transform-origin:0 0;will-change:transform,clip-path}
 
@@ -608,7 +610,7 @@ html.wl-listed:not(.m) .grid{-webkit-mask:linear-gradient(#000,#000),linear-grad
   <div class="dif" id="dif">
     <div class="rule"></div><div class="prog" id="prog"></div>
     <div class="wm"><span class="lg rxw" title="Roxas"><svg class="rxw-i" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="46" fill="#d12e55"/><g fill="#fff" transform="translate(20.47 19.58) scale(0.8837)"><path d="M45.53,80.20L80.51,89.44L40.00,16.00Z"/><path d="M84.75,90.56L115.49,98.68L104.00,6.00Z"/><path d="M119.73,99.80L147.29,107.08L176.00,36.00Z"/><path d="M41.70,92.57L64.50,119.57L4.00,98.00Z"/><path d="M68.30,124.07L90.34,150.17L26.00,158.00Z"/><path d="M44.00,86.00L150.00,114.00L120.00,176.00ZM96.00,138.00L130.00,138.00L113.00,110.00Z" fill-rule="evenodd"/></g></svg><span class="rxw-w"><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M95,-470L95,-340L14,-505Z"/></svg></i>Ro<i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path fill="#d12e55" d="M354.39,-273.79L649.1,-568.5L551.38,-249.6ZM348.84,-254.66L643.55,40.05L324.65,-57.67ZM329.71,-260.21L35,34.5L132.72,-284.4ZM335.26,-279.34L40.55,-574.05L359.45,-476.33Z"/></svg></i><span class="rxw-x">x</span><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M508,-330L508,-210L584,-358Z"/></svg></i><span class="rxw-a">a</span><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M95,-430L175,-520L52,-558ZM451.5,-112L371.5,-22L494.5,16Z"/></svg></i>s</span></span></div>
-    <nav class="idx" id="idx"><span><b>01</b>Morning</span><span><b>02</b>Night</span><span><b>03</b>It asks less</span><span class="p4"><b>04</b><em class="p4-t">One real week</em></span><a href="#end">Join the waitlist</a><i class="lng"><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button></i></nav>
+    <nav class="idx" id="idx"><span><b>01</b>Morning</span><span><b>02</b>Night</span><span><b>03</b>It asks less</span><span class="p4"><b>04</b><em class="p4-t">One real week</em></span><a href="#end">Join the waitlist</a></nav>
     <div class="hint" id="hint"><i></i>Scroll: the night that did this</div>
     <div class="left">
       <div class="hl" id="hl">
@@ -928,7 +930,7 @@ $('#again').addEventListener('click',function(){
   placeDC();tween('rise',1,560);
 });
 function setLang(l){
-  LANG=l==='es'?'es':'en';A.lang=LANG;root.lang=LANG;document.title=tr('title');
+  LANG='en';/* English only (7 Dec 2026) */A.lang=LANG;root.lang=LANG;document.title=tr('title');
   DOMT.forEach(function(d){d[2].forEach(function(el){el.innerHTML=LANG==='es'?d[1]:d[3]})});
   /* the waitlist forms keep their markup; only what they say changes */
   $('#wl input').placeholder=tr('ph');$('#wl2 input').placeholder=tr('ph2');
@@ -1155,7 +1157,7 @@ addEventListener('scroll',readScroll);addEventListener('scroll',selCheck,{passiv
 try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
 if(!location.hash)window.scrollTo(0,0);
 addEventListener('pageshow',function(e){if(e.persisted&&!location.hash){window.scrollTo(0,0);readScroll();dirty=true}});
-geom();readScroll();tween('intro',1,1300,120);tween('rise',1,760,620);requestAnimationFrame(frame);
+geom();readScroll();tween('intro',1,1300,120);tween('rise',1,760,620);requestAnimationFrame(frame);root.classList.add('rdy');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geom(1);readScroll();dirty=true});
 })();
 </script>
