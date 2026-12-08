@@ -179,10 +179,10 @@ html.m .dc{border-radius:16px}
 html.m .opt{padding:0 14px}
 html.m .lists{grid-template-columns:1fr;row-gap:var(--lrg,10px)}
 html.m .li em{display:none}
-html.m .stub li em{display:none}
+html.pm .stub li em{display:none}
 /* the last row answers its two questions: on a phone its line shows under the title */
-html.m .stub li:nth-child(5){flex-wrap:wrap;row-gap:.2em}
-html.m .stub li:nth-child(5) em{display:block;flex-basis:100%;margin:0 0 0 calc(45px + 4vw);line-height:1.45}
+html.pm .stub li:nth-child(5){flex-wrap:wrap;row-gap:.2em}
+html.pm .stub li:nth-child(5) em{display:block;flex-basis:100%;margin:0 0 0 calc(45px + 4vw);line-height:1.45}
 /* the x keeps time: a quarter turn, like a second hand. It is the mark of what needs your tap */
 @keyframes tick{0%,72%{transform:rotate(0)}100%{transform:rotate(90deg)}}
 .who svg,.ttl svg.x:not(.ck){animation:tick 2.6s cubic-bezier(.6,0,.2,1) infinite;transform-origin:50% 50%}
@@ -336,9 +336,9 @@ html[data-agents=out] .hl .hv:nth-child(3) .ln:nth-child(n+3){font-size:2em}
 .pfb.arm [data-rv] .pfb-cut:before{transform:scaleY(0)}
 .pfb.arm [data-rv].seen .pfb-cut:before{transform:none;transition:transform .5s cubic-bezier(.6,0,.2,1) 1.15s}
 .pfb.arm [data-rv].seen .pfb-cut span{opacity:1;transition:opacity .5s ease 1.45s}
-html.m .pfb{padding:76px 0 8px}
-html.m .pfb-cap{margin-top:64px!important}
-html.m .pfb-chart{margin-top:30px}
+html.pm .pfb{padding:76px 0 8px}
+html.pm .pfb-cap{margin-top:64px!important}
+html.pm .pfb-chart{margin-top:30px}
 
 @media (prefers-reduced-motion: reduce){.pf *{transition:none!important}}
 </style>
@@ -560,7 +560,7 @@ body.wl-locked{overflow:hidden}
 .pfb-k{margin:0 0 clamp(22px,3.2vh,40px)!important;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#8a8883}
 .pfb-k b{font-weight:350;margin-right:1.6em;letter-spacing:.04em}
 .pfb-k em,.idx em{font-style:normal}
-html.m .pfb-k{font-size:13px}
+html.pm .pfb-k{font-size:13px}
 @media (max-width:599px){
  .w9-tq{left:16px;right:16px;top:92px}
  .w9-pills{gap:8px}
@@ -575,6 +575,19 @@ html.m .pfb-k{font-size:13px}
    difference, so a letter on a line took the line's tone and the line stood as a stroke inside the sentence (his picture, 7 Dec 19:39).
    The grid (day and night lines) is cut out inside that box; never on a phone, where that box is not shown. */
 html.wl-listed:not(.m) .grid{-webkit-mask:linear-gradient(#000,#000),linear-gradient(#000,#000) 2px calc(var(--y0) + var(--subY) + 118px)/calc(var(--wlw) - 4px) var(--wlh) no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000,#000),linear-gradient(#000,#000) 2px calc(var(--y0) + var(--subY) + 118px)/calc(var(--wlw) - 4px) var(--wlh) no-repeat;mask-composite:exclude}
+</style>
+<style id="sx-css">
+/* side by side in the phone's sizes (class sx, set by geom()): the left block of the wide composition, at .8 */
+html.m.sx .sub,html.m.sx .note,html.m.sx .left .wl-tiny{display:block;zoom:var(--sxz)}
+html.m.sx .wl{display:flex;zoom:var(--sxz);top:calc(var(--subY) + var(--fy))}
+html.m.sx .wl input{padding:0 10px 0 18px}
+html.m.sx .note,html.m.sx .left .wl-tiny{top:calc(var(--subY) + var(--fy) + 14px + var(--wlh))}
+html.m.sx:not(.wl-listed) .wlb{display:flex!important}
+html.m.sx .wlb{zoom:var(--sxz);left:calc(var(--M)/var(--sxz) + var(--wlw) - var(--wlbd) - 6px - var(--wlbw));top:calc(var(--y0)/var(--sxz) + var(--subY) + var(--fy) + var(--wlbd) + 6px)}
+html.wl-listed.m.sx .grid{-webkit-mask:linear-gradient(#000,#000),linear-gradient(#000,#000) 2px calc(var(--y0) + (var(--subY) + var(--fy))*var(--sxz))/calc(var(--wlw)*var(--sxz) - 4px) calc(var(--wlh)*var(--sxz)) no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000,#000),linear-gradient(#000,#000) 2px calc(var(--y0) + (var(--subY) + var(--fy))*var(--sxz))/calc(var(--wlw)*var(--sxz) - 4px) calc(var(--wlh)*var(--sxz)) no-repeat;mask-composite:exclude}
+/* found on the live phone page while walking the scenes (not asked): the third headline read «Agentsdon't work.», its two
+   words joined. The rule that pulls its second line left was written for the small «Agents» line, which stood alone */
+html[data-agents=big].m2 .hl .hv:nth-child(3) .ln:nth-child(2){margin-left:.06em}
 </style>
 <meta name="description" content="Say it once, anywhere. Roxas remembers, does the work, and wakes up sharper. Join the waitlist.">
 <link rel="canonical" href="https://heyroxas.com/">
@@ -797,31 +810,44 @@ function twoSize(avail){var S=40,wmax=0;hl.style.fontSize=S+'px';
 /* a phone browser shows more page when its bars hide: the stage grows to it once and stays; the scenes keep their geometry */
 function cover(){if(!G.m)return;var ih=window.innerHeight||0;if(ih>stage.offsetHeight+1)stage.style.height=ih+'px';
   G.ext=Math.max(0,(stage.offsetHeight-G.vh)/G.k);track.style.height=Math.round(stage.offsetHeight+G.vh*SCR*PMAX)+'px'}
-/* which composition (7 Dec 2026, «landing doesnt work on weird shapes»): the phone one under 1008 of width (it was 760: from 760
-   to 1008 the wide one came out at a third of its size). The phone one is fitted by the height too, a few lines down */
+/* THE WINDOW'S SHAPE says the arrangement (7 Dec 2026, second pass; «makes sense in multiple shapes»):
+   0 = wide · 2 = side by side in the phone's sizes (class sx) · 1 = stacked, the phone composition.
+   Nothing shrinks under the phone page's own sizes: a window too small shows less of the card */
+function shape(){var vw=root.clientWidth,sv=document.getElementById('svh'),vh=(sv&&sv.clientHeight)||stage.clientHeight;
+  return vw>=1178&&vh>=719?0:vw>=780&&vw>=vh*1.25&&ZOOM?2:1}
+var ZOOM=!!(window.CSS&&CSS.supports&&CSS.supports('zoom','.8'));   /* side by side sizes its left block by zoom: a browser without it gets the stacked one */
+/* under the first screen (the proof week, «How it works») the phone look stays where it was: under 1008 of width (class pm) */
 function phone(){return root.clientWidth<1008}
 function geom(force){
-  var vw=root.clientWidth,m=phone(),sv=document.getElementById('svh'),vh=m?(sv.clientHeight||stage.clientHeight):stage.clientHeight,k,W,H;
+  var vw=root.clientWidth,sh=shape(),m=sh>0,sx=sh===2,sv=document.getElementById('svh'),vh=m?(sv.clientHeight||stage.clientHeight):stage.clientHeight,k,W,H;
   /* on a phone a bar that hides, or the keyboard, changes nothing here: same width and same small height, same page */
   if(!force&&m&&G.m&&G.vw0===vw&&G.vh===vh){cover();return}
   if(!m)stage.style.height='';
-  root.classList.toggle('m',m);
-  if(m){W=480;k=vw/W;if(vh/k<760){k=vh/760;W=vw/k}H=vh/k;
+  root.classList.toggle('m',m);root.classList.toggle('sx',sx);root.classList.toggle('pm',phone());
+  if(m){W=480;k=vw/W;
+    if(sx){k=Math.max(.8125,Math.min(1.15,vw/1000,vh/700));W=vw/k}
+    else if(vh/k<760){root.classList.add('m2');   /* a window wider than a phone: the column and its two-line headline grow with it */
+      for(var h0=twoSize(448),k0=k,nd=760,it=0;it<3;it++){k=Math.max(vh/nd,Math.min(k0,.8125));W=vw/k;
+        nd=760+Math.ceil(Math.floor(h0*Math.max(448,Math.min(640,W-64))/448)*2.43)-Math.ceil(h0*2.43)}}
+    H=vh/k;
     G={m:1,M:16,pad:20,cw:448,rowY0:130,rowH:40,logH:42,mk:18,tmw:60,fs:16,fsS:12,ft:24,tl:32,ttlY:48,metaY:20,dcGap:12,cellH:16,chY:134,mkS:.62,hlCap:58,optH:44,fq:19,dcp:'16px 16px 14px',og:12,liH:30};
-    G.M=(W-448)/2;G.cx=G.M;G.cy=346;
+    G.cw=sx?448:Math.max(448,Math.min(640,W-64));G.M=sx?Math.max(32,(W-1136)/2):(W-G.cw)/2;G.cx=sx?W-G.M-448:G.M;G.cy=346;
     /* under 930 of height (every iPhone browser with its bars) the headline takes two lines; what is still missing comes off the rows */
-    var two=H<930;root.classList.toggle('m2',two);
-    if(two){G.two=1;G.hs2=twoSize(W-2*G.M);G.cy=84+Math.ceil(G.hs2*2.43)+16;
+    var two=!sx&&H<930;root.classList.toggle('m2',two);
+    if(two){G.two=1;G.hs2=Math.floor(twoSize(448)*G.cw/448);G.cy=84+Math.ceil(G.hs2*2.43)+16;
       var tq=Math.max(0,Math.min(1,(NEED-(H-G.cy-14))/82));
       G.rowH=40-8*tq;G.rowY0=130-16*tq;G.og=12-5*tq;G.optH=44-4*tq;G.dcGap=12-4*tq;G.logH=42-6*tq}
-    G.ch=H-G.cy-14;
+    G.ch=H-G.cy-14;if(two)G.ch=Math.max(G.ch,NEED-82);   /* too short a window: the card keeps its rows and runs off the bottom */
+    if(sx){G.ch=Math.max(NEED-82,Math.min(NEED,H-98));G.cy=Math.max(80,62+(H-62-G.ch)/2);
+      var tx=Math.max(0,Math.min(1,(NEED-G.ch)/82));
+      G.rowH=40-8*tx;G.rowY0=130-16*tx;G.og=12-5*tx;G.optH=44-4*tx;G.dcGap=12-4*tx;G.logH=42-6*tx}
     /* the third card (his screenshot, 6 Dec 21:55: «It cut here», the last row under the card's edge): its chart and its two lists
        give back what the height is short of, so no row is ever cut */
     var t3=Math.max(0,Math.min(1,(G.chY+9*16+62+280+12-G.ch)/126));
     G.liH=30-8*t3;G.cellH=16-4.7*t3;G.lrg=10-6*t3;G.liY=G.chY+9*G.cellH+62-6*t3;
-  }else{root.classList.remove('m2');k=Math.min(vh/1290,vw/2240);W=vw/k;H=vh/k;
+  }else{root.classList.remove('m2');k=Math.max(.62,Math.min(vh/1290,vw/2240));W=vw/k;H=vh/k;
     G={m:0,M:112+Math.max(0,(W-2880)/2),pad:56,cw:900,ch:950,rowY0:222,rowH:52,logH:60,mk:22,tmw:92,fs:21,fsS:15,ft:40,tl:52,ttlY:82,metaY:40,dcGap:26,cellH:24,chY:232,mkS:.8,hlCap:172,optH:56,fq:27,dcp:'26px 28px 24px',og:20,liH:36};
-    G.cx=W-G.M-G.cw;G.cy=(H-G.ch)/2+26;G.liY=G.chY+9*G.cellH+100;
+    G.cx=W-G.M-G.cw;G.cy=Math.max(160,(H-G.ch)/2+26);G.liY=G.chY+9*G.cellH+100;
   }
   G.rad=m?22:30;G.k=k;G.W=W;G.H=H;G.vh=vh;G.iw=G.cw-2*G.pad;G.pitch=G.iw/30;
   var cs=canvas.style;cs.width=W+'px';cs.height=H+'px';cs.transform='scale('+k+')';
@@ -832,16 +858,21 @@ function geom(force){
   var cxc=G.cx+G.cw/2,cyc=G.cy+G.ch/2;
   G.S=Math.max(cxc/(G.cw/2),(W-cxc)/(G.cw/2),cyc/(G.ch/2),(H-cyc)/(G.ch/2))*1.16;
   /* the headline takes all the room the card leaves */
-  var avail=m?(W-2*G.M):(G.cx-G.M-110),S=G.hlCap;
+  var z=sx?.8:1,fy=118,avail=sx?(G.cx-G.M-36):m?(W-2*G.M):(G.cx-G.M-110),S=sx?96:G.hlCap;
   if(G.two)S=G.hs2;
   else{hl.style.fontSize=S+'px';var wmax=0;hv.forEach(function(ls){ls.forEach(function(l){wmax=Math.max(wmax,l.offsetWidth)})});
   if(wmax>avail){S=Math.floor(S*avail/wmax)}}
-  var blockH=S*4.4+28+96+22+64+40;
+  var fix=sx?22+224*z:28+96+22+64+40,blockH=S*4.4+fix;   /* fix: what stands under the headline */
   if(!m)S=Math.min(S,Math.floor((H-150-(blockH-S*4.4))/4.4));
-  blockH=S*4.4+28+96+22+64+40;
+  if(sx){S=Math.max(38,Math.min(S,Math.floor((H-118-fix)/4.4)));   /* never under the phone page's headline */
+    /* a very short window: the gap over the email box gives way (--fy), then the air above and under the block */
+    var spare=H-90-S*4.4-fix;if(spare<0){fy=Math.max(84,118+spare/z);fix-=(118-fy)*z}}
+  blockH=S*4.4+fix;
   hl.style.fontSize=S+'px';cs.setProperty('--hs',S+'px');cs.setProperty('--lw',avail+'px');
-  cs.setProperty('--y0',(m?84:Math.max(132,(H-blockH)/2+34))+'px');
-  cs.setProperty('--subY',(S*4.4+28)+'px');
+  cs.setProperty('--y0',(sx?62+Math.max(8,(H-62-blockH)/2):m?84:Math.max(132,(H-blockH)/2+34))+'px');
+  cs.setProperty('--subY',((S*4.4+(sx?22:28))/z)+'px');
+  if(sx){var ww=Math.min(620,avail/z);cs.setProperty('--sxz',z);cs.setProperty('--fy',fy+'px');cs.setProperty('--wlw',ww+'px');cs.setProperty('--wlbw',Math.max(204,Math.min(236,ww-305))+'px')}
+  else['--sxz','--fy','--wlw','--wlbw'].forEach(function(n){cs.removeProperty(n)});
   G.vw0=vw;G.ext=m?Math.max(0,(stage.offsetHeight-vh)/k):0;
   track.style.height=Math.round((m?stage.offsetHeight:vh)+vh*SCR*PMAX)+'px';
   buildChart();placeDC();fitRows();
