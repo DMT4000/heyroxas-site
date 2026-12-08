@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-red="small" data-mark="red" data-agents="small" data-wl="vivid" data-pick="on" data-lang="en">
+<html lang="en" data-red="more" data-mark="red" data-agents="big" data-wl="vivid" data-pick="on" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -189,6 +189,7 @@ html.m .stub li:nth-child(5) em{display:block;flex-basis:100%;margin:0 0 0 calc(
 /* ROUND 4: his feedback as options. The choices are data-* on <html>; red that must read on paper AND on the night
    is drawn in layers that are not blended (.top, .obj2, .act), so it is the brand red everywhere */
 .top .idx span{color:var(--r);opacity:0}
+.idx .p4 em{font-style:normal}
 .top .idx span b{opacity:.8}
 .top .idx a{color:var(--r);border-bottom-color:var(--r);visibility:hidden}
 html[data-wl=vivid] .top .idx a{visibility:visible}
@@ -340,11 +341,9 @@ html.m .pfb-chart{margin-top:30px}
 @media (prefers-reduced-motion: reduce){.pf *{transition:none!important}}
 </style>
 <style id="wl-css">
-/* the waitlist's conversation after the email: drawn only with the page's own colours and type (round 5, «Specimen»:
-   Sora throughout, paper and ink, the red --r; the names the talk's styles use are set here from them) */
-.wl-talk,.wl-tiny{--rose:var(--r);--serif:inherit;--sans:inherit;--card:#fff;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.22);--soft:#5d5c58;--faint:#8a8883}
-.wl-talk{--ink:#111112}
-/* each form's status line: under #wl where the note is (the note steps aside while it speaks), and under #wl2 */
+/* the waitlist, round 8 (rough round, 7 Dec): drawn only with the page's own colours and type (Sora, paper, ink, the red --r) */
+.w8,.wl-tiny,.wl-on{--rose:var(--r);--card:#fff;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.22);--soft:#5d5c58;--faint:#8a8883}
+/* each form's status line (as on the live page) */
 .wl-tiny{margin:0;font-size:14px;letter-spacing:.01em;min-height:1.2em}
 .left .wl-tiny{position:absolute;left:0;top:calc(var(--subY) + 132px + var(--wlh));color:rgba(255,255,255,.72)}
 .left .wl-tiny.err{color:#fff;font-weight:500}
@@ -352,70 +351,228 @@ html.m .pfb-chart{margin-top:30px}
 .end .wl-tiny{margin-top:16px;color:#8a8883}
 .end .wl-tiny.err{color:var(--r)}
 html.m .left .wl-tiny{display:none}
-/* on the list: the fields go, the live page's line «You are on the list.» takes each form's place */
 html.wl-listed .wl input,html.wl-listed .wl>button,html.wl-listed .wlb,html.wl-listed .wl2 input,html.wl-listed .wl2>button{display:none!important}
 .wl-on{display:none}
-html.wl-listed .wl-on{display:flex;align-items:center;height:100%;padding:0 18px;font-size:20px;font-weight:500;letter-spacing:-.01em}
+html.wl-listed .wl-on{display:flex;align-items:center;height:100%;padding:0 18px;font-size:20px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
 html.wl-listed .wl .wl-on{color:#fff}
 html.wl-listed .wl2 .wl-on{color:#111112}
 .wl-on i{color:var(--r);font-style:normal}
-html.wl-listed .wl .wl-on i{color:#2ed1aa}   /* #wl sits in the page's difference layer: this draws as the red (#cc294d) over paper */
+html.wl-listed .wl .wl-on i{color:#2ed1aa}
+.wl-on .w8-onl{font-weight:400;color:#5d5c58;margin-left:.5em}
 .wl-lnk{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .ft a{color:inherit;text-decoration:none}
 .ft a:hover{text-decoration:underline}
 body.wl-locked{overflow:hidden}
-.wl-talk{--wly:max(168px,calc(42vh - 110px));position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:var(--wly) 20px 28px;background:var(--paper);color:var(--ink);font-family:var(--sans);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;overflow-y:auto}
-.wl-talk.open{opacity:1;visibility:visible;transition:opacity .4s}
-.wl-x{position:absolute;top:18px;right:20px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:13.5px;cursor:pointer}
-/* no jump (7 Dec): the question starts at one fixed height (--wly) on every step, so a longer question, its options or a new answer
-   above never move what is already there. The answers sit above that line and grow upward; the closing words have their own start (.fin). */
-@supports (height:1svh){.wl-talk{--wly:max(168px,calc(42svh - 110px))}}
-.wl-talk.fin{--wly:max(72px,calc(50vh - 262px))}
-@supports (height:1svh){.wl-talk.fin{--wly:max(72px,calc(50svh - 262px))}}
-.wl-col{position:relative;flex:none;width:100%;max-width:640px}
-.wl-log{position:absolute;left:0;right:0;bottom:100%;list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;transition:opacity .18s}
-.wl-log.off{opacity:0}
-.wl-log li{font-size:12.5px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px;max-width:min(100%,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wl-log li.later{color:var(--faint);border-style:dashed}
-/* a phone: two answers to a row, so four answers are never more than two rows and never reach «Close» */
-@media (max-width:520px){.wl-log li{max-width:calc(50% - 3px)}}
-.wl-qa{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .18s}
-.wl-qa.off{opacity:0}
-/* what a question brings (hint, options or the box, «Skip») holds its room from the first frame and shows in place once the question is written;
-   answered, it fades where it stands */
-.wl-qa>.wl-hint,.wl-qa>.wl-opts,.wl-qa>.wl-line,.wl-qa>.wl-skip{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
-.wl-qa.in>.wl-hint,.wl-qa.in>.wl-opts,.wl-qa.in>.wl-line,.wl-qa.in>.wl-skip{opacity:1;visibility:visible;transition:opacity .3s ease}
-.wl-qa.in>.wl-skip{transition-delay:.12s}
-.wl-qa.said>.wl-hint,.wl-qa.said>.wl-line,.wl-qa.said>.wl-skip{opacity:0;pointer-events:none;transition:opacity .2s ease}
-.wl-qa.said .wl-opt{pointer-events:none}
-.wl-un{visibility:hidden}
-.wl-q{margin:0;font-family:var(--serif);font-size:clamp(28px,4.4vw,44px);line-height:1.12;letter-spacing:-.01em}
-.wl-hint{margin:10px 0 0;font-size:14px;color:var(--soft);min-height:1em}
-/* the caret takes no room in the line (an empty inline, its bar drawn beside it): the line breaks the same with and without it */
-.wl-caret{position:relative}
-.wl-caret:after{content:"";position:absolute;left:2px;bottom:.14em;width:2px;height:.9em;background:var(--rose)}
-.wl-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
-.wl-opt{min-width:160px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:11px;padding:13px 20px;font:inherit;font-size:15px;cursor:pointer}
-.wl-opt:hover,.wl-opt.pick{border-color:var(--ink)}
-.wl-opt{transition:opacity .2s ease,border-color .15s}
-.wl-opts.done .wl-opt:not(.pick){opacity:0;pointer-events:none}
-.wl-line{display:flex;gap:6px;width:100%;max-width:460px;margin-top:22px;background:var(--card);border:1px solid var(--line2);border-radius:11px;padding:4px}
-.wl-line textarea{flex:1;min-width:0;border:0;background:none;outline:0;resize:none;font:inherit;font-weight:300;font-size:15px;color:var(--ink);padding:12px;box-sizing:border-box;overflow:hidden;transition:height .24s ease}
-.wl-line button{border:0;border-radius:8px;background:var(--ink);color:var(--paper);padding:0 16px;font-size:16px;cursor:pointer}
-.wl-line button:disabled{opacity:.35;cursor:default}
-.wl-skip{margin-top:16px;border:0;background:none;color:var(--faint);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
-.wl-reply{max-width:34em;display:flex;flex-direction:column;gap:.7em;font-size:clamp(17px,2vw,22px);font-weight:300;line-height:1.4;text-align:left}
-.wl-reply p{margin:0}
-.wl-reply q{quotes:none;font-family:var(--serif);font-size:1.12em}
-.wl-after{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.wl-after p{margin:0;font-size:14.5px;color:var(--soft)}
-.wl-after p.err{color:var(--rose)}
-.wl-share{display:flex;flex-direction:column;align-items:center;gap:8px}
-.wl-share p{color:var(--ink)}
-.wl-shl{display:flex;gap:6px;align-items:center;padding:4px;border:1px solid var(--line2);border-radius:11px;background:var(--card)}
-.wl-shl input{width:min(300px,54vw);background:none;border:0;outline:0;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink)}
-.wl-after button{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer}
-.wl-shl button{border:0;background:var(--ink);color:var(--paper)}
+
+/* ---------- the lockup: Roxas' mark and a word in Sora 600 (sizes from logo/tools/make_wordmark.py: capitals .56 of the mark, .24 of it to the first ink) ---------- */
+@property --w{syntax:"<length>";inherits:false;initial-value:0px}
+/* the mark hangs from the word's baseline (the zero-size marker .w8-b stands on it): its middle is the capitals' middle whatever the font's metrics */
+.w8-lk{display:inline-block;position:relative;padding-left:1.5486em;white-space:nowrap;font:600 1em/1.3036 Sora,sans-serif;font-kerning:none;letter-spacing:0;color:#111114}
+.w8-b{display:inline-block;position:relative;width:0;height:0;vertical-align:baseline}
+.w8-mk{position:absolute;left:-1.5486em;top:-1.0168em;display:block;width:1.3036em;height:1.3036em;overflow:visible}
+.w8-lk.bare{padding-left:1.3036em}
+.w8-lk.bare .w8-mk{left:-1.3036em}
+.w8-w{display:inline-block;position:relative}
+.w8-l{display:inline-block;position:relative}
+.w8-l.w8-r{margin-right:.035em}
+.w8-t{display:inline-block;position:relative;width:0;height:0;vertical-align:baseline;font-style:normal}
+.w8-t svg{position:absolute;left:0;top:-.8em;width:1em;height:1em;display:block;overflow:visible;fill:currentColor;pointer-events:none}
+.w8-x{width:.684em;text-align:center}
+.w8-x .w8-g{color:transparent}
+.w8-pin{fill:#d12e55;transform-origin:342px -267px}
+.w8-X{width:.889em}
+.w8-X .w8-t svg{width:1.3em;height:1.3em;top:-1.04em}
+/* the spikes: out of the body one by one while the name is typed; all there once it is a mark */
+.w8-sp{transform-box:fill-box;transform-origin:50% 50%;transform:translate(var(--dx),var(--dy)) scale(.12) rotate(-50deg);opacity:0;transition:transform .5s cubic-bezier(.2,1.5,.3,1),opacity .18s}
+.w8-sp.on,.w8-mk.full .w8-sp{transform:none;opacity:1}
+.w8-mk.wave .w8-sp{animation:w8wave .62s cubic-bezier(.3,.1,.2,1) both;animation-delay:calc(var(--n)*55ms)}
+@keyframes w8wave{0%{transform:none}42%{transform:translate(calc(var(--dx)*.42),calc(var(--dy)*.42)) scale(.62) rotate(-14deg)}100%{transform:none}}
+/* a breath is the light growing, the mark barely (page rule, 25 Nov) */
+.w8-lk.alive .w8-mk{animation:w8breath 4.6s ease-in-out infinite}
+@keyframes w8breath{0%,100%{filter:drop-shadow(0 0 0 rgba(209,46,85,0));transform:scale(1)}50%{filter:drop-shadow(0 .04em .22em rgba(209,46,85,.42));transform:scale(1.015)}}
+/* forging: the name is selected in red, letter by letter, at the mark's own height (the page's end line does this to its last word);
+   then the red lets go: ink, the thorns grown from the stems, an x turned into the red x, the mark's light once */
+.w8-sel{position:absolute;left:-.09em;top:-1.0168em;height:1.3036em;width:0;box-sizing:content-box;padding-right:.18em;margin-right:-.18em;background:var(--r);border-radius:.3em;opacity:0;transform-origin:0 50%;transition:width .09s cubic-bezier(.3,.6,.3,1),opacity .08s}
+.w8-lk.forging .w8-sel{opacity:1}
+.w8-lk.forging .w8-l{z-index:1;transition:color .1s}
+.w8-lk.forging .w8-l.sel{color:#fff}
+.w8-lk.forging .w8-th,.w8-lk.forging .w8-pin{transform:scale(0)}
+.w8-lk.forging.set .w8-sel{transform:scaleX(0);opacity:.0;transition:transform .42s cubic-bezier(.6,0,.2,1),opacity .2s .3s}
+.w8-lk.forging.set .w8-l{transition:color .18s;transition-delay:calc((var(--n,4) - 1 - var(--i))*38ms + 60ms)}
+.w8-lk.forging.set .w8-th{animation:w8thorn .46s cubic-bezier(.2,1.7,.3,1) both;animation-delay:calc(var(--i)*55ms + 260ms)}
+@keyframes w8thorn{0%{transform:scale(0)}100%{transform:none}}
+.w8-lk.forging.set .w8-pin{animation:w8pin .7s cubic-bezier(.2,1.3,.3,1) both;animation-delay:calc(var(--i)*40ms + 120ms)}
+@keyframes w8pin{0%{transform:rotate(-270deg) scale(0)}100%{transform:none}}
+/* an x keeps the room the typed x had until the red lets go, then opens to the red x's own room as one motion */
+.w8-lk.forging .w8-x{width:.587em}
+.w8-lk.forging .w8-X{width:.713em}
+.w8-lk.forging.set .w8-x{width:.684em;transition:width .3s}
+.w8-lk.forging.set .w8-X{width:.889em}
+.w8-lk.forging .w8-x .w8-g{color:inherit}
+.w8-lk.forging.set .w8-x .w8-g{color:transparent;transition:color .2s;transition-delay:calc(var(--i)*40ms + 120ms)}
+.w8-lk.forging.set .w8-mk{animation:w8set 1s ease-out both;animation-delay:.12s}
+@keyframes w8set{0%{filter:drop-shadow(0 0 0 rgba(209,46,85,0));transform:scale(1)}40%{filter:drop-shadow(0 .05em .34em rgba(209,46,85,.6));transform:scale(1.03)}100%{filter:drop-shadow(0 0 0 rgba(209,46,85,0));transform:scale(1)}}
+/* the small lockup in the page's end form, once on the list */
+.w8-lk.mini{font-size:22px;top:.1em}
+
+/* ---------- the overlay ---------- */
+.w8{--z:1;position:fixed;inset:0;z-index:50;background:var(--paper);color:#111112;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;overflow:hidden;font-weight:350}
+.w8.open{opacity:1;visibility:visible;transition:opacity .4s}
+.w8-cl{position:absolute;top:calc(18px*var(--z));right:calc(20px*var(--z));border:1px solid var(--line2);background:var(--card);color:#111112;border-radius:calc(999px*var(--z));padding:calc(8px*var(--z)) calc(16px*var(--z));font:inherit;font-size:calc(13.5px*var(--z));cursor:pointer}
+.w8-st{position:absolute;left:0;right:0;top:0;height:100%;--H:100vh;--cy:44vh;--k:1;--lh:60px}
+/* the lockup: one element for the whole flow; it glides to its place on each screen (one motion), it never jumps */
+.w8-lkw{position:absolute;left:50%;top:var(--cy);width:0;height:0;font-size:clamp(54px,8.6vw,calc(124px*var(--z)*1.08));transform:scale(var(--k));transform-origin:0 0;transition:transform .62s cubic-bezier(.2,.8,.2,1),top .62s cubic-bezier(.2,.8,.2,1)}
+.w8-lkw>.w8-lk{position:absolute;left:0;top:0;transform:translate(calc(var(--w) * -.5),calc(var(--up,0px) * -1));transition:--w .3s cubic-bezier(.4,.1,.4,1)}
+.w8-in{all:unset;box-sizing:content-box;display:inline-block;font:inherit;font-kerning:none;color:#111114;caret-color:var(--r);min-width:.1em;line-height:1.3036;height:1.3036em;vertical-align:baseline;text-align:left}
+.w8-in::placeholder{color:rgba(17,17,20,.16)}
+.w8-mir{position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none}
+/* a screen: everything in it hangs from the lockup's line at fixed distances, so nothing in it can push anything */
+.w8-scr{position:absolute;inset:0;transition:opacity .28s ease,transform .28s cubic-bezier(.2,.7,.2,1)}
+.w8-scr.out{opacity:0;transition:opacity .2s ease;pointer-events:none}
+.w8-scr.pre{opacity:0;transform:translateY(16px);transition:none}
+.w8-q{margin:0;font-weight:300;font-size:clamp(calc(25px*var(--z)),3vw,calc(42px*var(--z)));line-height:1.14;letter-spacing:-.03em;text-align:center;text-wrap:balance}
+.w8-nq{position:absolute;left:20px;right:20px;bottom:calc(var(--H) - var(--cy) + var(--lh) + clamp(calc(22px*var(--z)),4vh,calc(44px*var(--z))));transition:bottom .3s}
+.w8-cta{position:absolute;left:20px;right:20px;top:calc(var(--cy) + var(--lh) + clamp(calc(24px*var(--z)),4.4vh,calc(48px*var(--z))));height:calc(128px*var(--z));display:flex;flex-direction:column;align-items:center;transition:top .3s}
+.w8-hint{position:absolute;left:0;right:0;top:0;height:calc(54px*var(--z));display:flex;align-items:center;justify-content:center;margin:0;font-size:calc(15px*var(--z));color:var(--faint);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.w8-hint.on{opacity:1}
+.w8-hint.warn{color:var(--r)}
+.w8-go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:calc(54px*var(--z));padding:0 calc(30px*var(--z));border-radius:calc(13px*var(--z));background:var(--r);color:#fff;font-size:calc(18px*var(--z));font-weight:500;letter-spacing:-.01em;white-space:nowrap;max-width:100%;opacity:0;transform:translateY(6px);pointer-events:none;overflow:hidden;transition:opacity .25s,transform .25s,filter .15s,width .3s cubic-bezier(.4,.1,.4,1)}
+.w8-go.on{opacity:1;transform:none;pointer-events:auto}
+.w8-go.meas{transition:opacity .25s,transform .25s,filter .15s,width 0s}
+.w8-go:hover{filter:brightness(1.06)}
+.w8-go:focus-visible,.w8-opt:focus-visible,.w8-skip:focus-visible,.w8-cl:focus-visible,.w8-cp:focus-visible,.w8-px:focus-visible{outline:2px solid #111112;outline-offset:3px}
+.w8-skip{all:unset;cursor:pointer;margin-top:calc(14px*var(--z));padding:calc(6px*var(--z)) calc(10px*var(--z));font-size:calc(13.5px*var(--z));color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.w8-skip:hover{color:var(--soft)}
+/* a block under the lockup (the email, the end) */
+.w8-blk{position:absolute;left:20px;right:20px;top:calc(var(--cy) + var(--lh) + clamp(calc(18px*var(--z)),3.4vh,calc(40px*var(--z))));display:flex;flex-direction:column;align-items:center;text-align:center;transition:top .3s}
+.w8-mail{display:flex;width:min(calc(520px*var(--z)),100%);height:calc(64px*var(--z));margin-top:calc(26px*var(--z));border:1.5px solid rgba(0,0,0,.72);border-radius:calc(16px*var(--z));padding:calc(6px*var(--z));background:transparent}
+.w8-mail:focus-within{border-color:#000}
+.w8-mail input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 calc(16px*var(--z));font:inherit;font-size:calc(18px*var(--z));color:#111112}
+.w8-mail button{border:0;border-radius:calc(11px*var(--z));background:var(--r);color:#fff;padding:0 calc(22px*var(--z));font:inherit;font-size:calc(17px*var(--z));font-weight:500;cursor:pointer;white-space:nowrap}
+.w8-mail button:disabled{opacity:.6;cursor:default}
+.w8-say{margin:calc(12px*var(--z)) 0 0;min-height:1.3em;font-size:calc(14px*var(--z));color:var(--faint)}
+.w8-say.err,.w8-fine.err{color:var(--r)}
+/* a question: every part has its room whatever the question is, so the next one stands exactly where this one stood */
+.w8-qb{position:absolute;left:20px;right:20px;top:calc(var(--H)*.5 - calc(124px*var(--z)));display:flex;flex-direction:column;align-items:center;text-align:center}
+.w8-n{margin:0 0 calc(14px*var(--z));height:calc(16px*var(--z));font-size:calc(12.5px*var(--z));letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
+.w8-qb .w8-q{display:flex;align-items:flex-end;justify-content:center;min-height:2.28em;max-width:17em}
+.w8-h{margin:calc(12px*var(--z)) 0 0;height:calc(20px*var(--z));font-size:calc(14px*var(--z));color:var(--soft)}
+.w8-ctl{margin-top:calc(24px*var(--z));min-height:calc(62px*var(--z));width:100%;display:flex;justify-content:center;align-items:flex-start;gap:calc(10px*var(--z))}
+.w8-opt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:calc(12px*var(--z));height:calc(60px*var(--z));min-width:calc(170px*var(--z));padding:0 calc(22px*var(--z)) 0 calc(14px*var(--z));border:1px solid var(--line2);border-radius:calc(13px*var(--z));background:var(--card);font-size:calc(16.5px*var(--z));transition:opacity .22s,border-color .15s,transform .15s}
+@media (hover:hover){.w8-opt:hover{border-color:#111112}}
+.w8-opt.pick{border-color:var(--r);box-shadow:inset 0 0 0 1px var(--r)}
+.w8-opts.done .w8-opt:not(.pick){opacity:.25;pointer-events:none}
+.w8-opt kbd{flex:none;display:inline-flex;align-items:center;justify-content:center;width:calc(24px*var(--z));height:calc(24px*var(--z));border-radius:calc(6px*var(--z));border:1px solid var(--line);font:inherit;font-size:calc(12px*var(--z));color:var(--faint)}
+.w8-line{display:flex;gap:calc(6px*var(--z));width:min(calc(520px*var(--z)),100%);height:calc(60px*var(--z));background:var(--card);border:1px solid var(--line2);border-radius:calc(13px*var(--z));padding:calc(5px*var(--z))}
+.w8-line:focus-within{border-color:#111112}
+.w8-line textarea{flex:1;min-width:0;border:0;background:none;outline:0;resize:none;font:inherit;font-weight:300;font-size:calc(16px*var(--z));line-height:calc(22px*var(--z));color:#111112;padding:calc(13px*var(--z)) calc(12px*var(--z));height:100%}
+.w8-line button{border:0;border-radius:calc(9px*var(--z));background:#111112;color:var(--paper);padding:0 calc(18px*var(--z));font-size:calc(17px*var(--z));cursor:pointer}
+.w8-line button:disabled{opacity:.3;cursor:default}
+.w8-qb .w8-skip{margin-top:calc(16px*var(--z))}
+/* the end */
+.w8-t1{margin:0;font-weight:300;font-size:clamp(calc(24px*var(--z)),2.6vw,calc(36px*var(--z)));letter-spacing:-.03em;line-height:1.15}
+.w8-t2{margin:calc(10px*var(--z)) 0 0;font-size:calc(14.5px*var(--z));color:var(--soft)}
+.w8-re{margin:calc(18px*var(--z)) 0 0;max-width:30em;font-size:calc(16px*var(--z));font-weight:300;line-height:1.45;color:#111112}
+.w8-share{margin-top:clamp(calc(18px*var(--z)),3.4vh,calc(34px*var(--z)));width:min(calc(520px*var(--z)),100%);border:1px solid var(--line);border-radius:calc(16px*var(--z));background:var(--card);padding:calc(18px*var(--z)) calc(18px*var(--z)) calc(14px*var(--z))}
+.w8-film{margin:0;font-size:calc(17px*var(--z));font-weight:400;letter-spacing:-.01em;line-height:1.35}
+.w8-shb{display:flex;justify-content:center;gap:calc(8px*var(--z));margin-top:calc(14px*var(--z))}
+.w8-cp,.w8-px{all:unset;box-sizing:border-box;cursor:pointer;height:calc(40px*var(--z));padding:0 calc(16px*var(--z));display:inline-flex;align-items:center;border-radius:calc(9px*var(--z));font-size:calc(14px*var(--z));border:1px solid var(--line2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w8-px{background:#111112;color:var(--paper);border-color:#111112}
+.w8-acts{margin-top:clamp(calc(16px*var(--z)),3vh,calc(30px*var(--z)));display:flex;flex-direction:column;align-items:center}
+/* the way back to the page is there, second to passing the line on */
+.w8-acts .w8-go{background:var(--card);color:#111112;border:1px solid var(--line2);font-weight:400;font-size:calc(16px*var(--z));height:calc(48px*var(--z))}
+.w8-fine{margin:calc(12px*var(--z)) 0 0;min-height:1.3em;font-size:calc(12.5px*var(--z));color:var(--faint)}
+@media (min-width:1700px) and (min-height:900px){.w8{--z:1.25}}
+@media (min-width:2200px) and (min-height:1100px){.w8{--z:1.5}}
+@media (max-width:599px){
+ .w8-cl{top:12px;right:12px;padding:7px 13px}
+ .w8-go{width:100%;height:56px;font-size:17px}
+ .w8-cta{height:140px}
+ .w8-qb .w8-q{min-height:3.42em}
+ .w8-h{height:40px}
+ .w8-qb{top:max(100px,calc(var(--H)*.5 - 196px))}
+ .w8-ctl{margin-top:16px;min-height:0;flex-direction:column;align-items:stretch}
+ .w8-opt{height:56px;min-width:0;width:100%}
+ .w8-opt kbd{display:none}
+ .w8-opt{padding:0 20px;justify-content:center}
+ .w8-line{width:100%}
+ .w8-mail{height:60px}
+ .w8-mail button{padding:0 14px;font-size:15px}
+ .w8-mail input{font-size:16px;padding:0 10px}
+ .w8-share{padding:14px 14px 12px}
+ .w8-film{font-size:16px}
+}
+@media (hover:none){.w8-opt kbd{display:none}.w8-opt{padding-left:22px}}
+@media (prefers-reduced-motion:reduce){.w8-lk *,.w8-lkw,.w8-lkw>.w8-lk,.w8-scr,.w8-go,.w8-hint{animation:none!important;transition:none!important}}
+
+/* ================= round 9 (7 Dec 2026): added to round 8's styles above ================= */
+/* the questions written letter by letter (the live page's look), inside the stage: the mark small above, one spike per answer */
+.w9-tq{position:absolute;left:20px;right:20px;top:max(calc(150px*var(--z)),calc(var(--H)*.42 - 130px*var(--z)));display:flex;flex-direction:column;align-items:center;text-align:center}
+.w9-n{margin:0 0 calc(12px*var(--z));height:calc(16px*var(--z));line-height:calc(16px*var(--z));font-size:calc(12.5px*var(--z));letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-variant-numeric:tabular-nums}
+.w9-q{margin:0;display:flex;align-items:flex-end;justify-content:center;min-height:2.24em;width:100%;max-width:15em;font-weight:inherit;font-size:clamp(28px,4.4vw,calc(44px*var(--z)));line-height:1.12;letter-spacing:-.01em;font-kerning:none}
+.w9-qt{display:block;width:100%;text-wrap:balance;transition:opacity .16s ease}
+.w9-qt.off{opacity:0}
+.w9-un{visibility:hidden}
+.w9-caret{position:relative}
+.w9-caret:after{content:"";position:absolute;left:2px;bottom:.14em;width:2px;height:.9em;background:var(--r)}
+.w9-h{margin:calc(10px*var(--z)) 0 0;height:calc(20px*var(--z));line-height:calc(20px*var(--z));font-size:calc(14px*var(--z));color:var(--soft)}
+.w9-ctl{margin-top:calc(22px*var(--z));width:100%;max-width:calc(660px*var(--z));display:flex;flex-direction:column;align-items:center;gap:calc(12px*var(--z))}
+.w9-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(10px*var(--z))}
+.w9-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:calc(48px*var(--z));padding:0 calc(20px*var(--z));border:1px solid var(--line2);border-radius:calc(12px*var(--z));background:var(--card);color:#111112;font-size:calc(16px*var(--z));white-space:nowrap;transition:opacity .22s,border-color .15s,box-shadow .15s}
+@media (hover:hover){.w9-pill:hover{border-color:#111112}}
+.w9-pill.on{border-color:var(--r);box-shadow:inset 0 0 0 1px var(--r)}
+.w9-pill.wide{min-width:calc(216px*var(--z))}
+.w9-pill:focus-visible,.w9-skip:focus-visible,.w9-next:focus-visible,.w9-near:focus-visible{outline:2px solid #111112;outline-offset:3px}
+/* «$200 or more» opened: a small box for the amount in the pill's own place and size */
+.w9-amt{cursor:text;gap:calc(6px*var(--z));padding:0 calc(6px*var(--z)) 0 calc(16px*var(--z));justify-content:flex-start}
+.w9-amt i{font-style:normal;color:var(--soft)}
+.w9-amt input{all:unset;box-sizing:border-box;flex:1;min-width:0;width:calc(56px*var(--z));font:inherit;color:#111112;caret-color:var(--r);text-align:left}
+.w9-amt input::placeholder{color:rgba(17,17,20,.28)}
+.w9-amt button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:calc(36px*var(--z));height:calc(36px*var(--z));border-radius:calc(8px*var(--z));background:#111112;color:var(--paper);font-size:calc(16px*var(--z))}
+.w9-line{display:flex;gap:calc(6px*var(--z));width:min(calc(520px*var(--z)),100%);height:calc(56px*var(--z));box-sizing:border-box;background:var(--card);border:1px solid var(--line2);border-radius:calc(12px*var(--z));padding:calc(5px*var(--z));transition:opacity .22s}
+.w9-line:focus-within{border-color:#111112}
+.w9-line input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-weight:300;font-size:calc(16px*var(--z));color:#111112;padding:0 calc(12px*var(--z))}
+.w9-line button{border:0;border-radius:calc(8px*var(--z));background:#111112;color:var(--paper);padding:0 calc(18px*var(--z));font-size:calc(17px*var(--z));cursor:pointer}
+.w9-line button:disabled{opacity:.3;cursor:default}
+/* «Skip» and «Next» hold the same room: one shows, nothing moves */
+.w9-foot{display:grid;justify-items:center;align-items:center;margin-top:calc(14px*var(--z))}
+.w9-foot>*{grid-area:1/1}
+.w9-skip{all:unset;grid-area:1/1;cursor:pointer;padding:calc(8px*var(--z)) calc(12px*var(--z));font-size:calc(13.5px*var(--z));color:var(--faint);text-decoration:underline;text-underline-offset:3px;transition:opacity .2s}
+.w9-skip:hover{color:var(--soft)}
+.w9-skip.off{opacity:0;pointer-events:none}
+.w9-next{all:unset;grid-area:1/1;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;height:calc(40px*var(--z));padding:0 calc(22px*var(--z));border-radius:calc(10px*var(--z));background:#111112;color:var(--paper);font-size:calc(15px*var(--z));font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s}
+.w9-next.on{opacity:1;pointer-events:auto}
+/* hidden until the question is written, then shown in place; answered, what was not picked fades where it stands */
+.w9-tq>.w9-n,.w9-tq>.w9-h,.w9-tq>.w9-ctl,.w9-tq>.w9-foot{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.w9-tq.in>.w9-n,.w9-tq.in>.w9-h,.w9-tq.in>.w9-ctl,.w9-tq.in>.w9-foot{opacity:1;visibility:visible;transition:opacity .3s ease}
+.w9-tq.in>.w9-foot{transition-delay:.12s}
+.w9-tq.said>.w9-n,.w9-tq.said>.w9-h,.w9-tq.said>.w9-foot{opacity:0;pointer-events:none;transition:opacity .2s ease}
+.w9-tq.said .w9-pill:not(.on),.w9-tq.said .w9-line{opacity:0}
+.w9-tq.said .w9-ctl{pointer-events:none}
+/* the name: near names that are still free, offered in the hint's own place */
+.w8-hint .w9-near{all:unset;cursor:pointer;pointer-events:auto;margin-left:.55em;padding:calc(5px*var(--z)) calc(13px*var(--z));border:1px solid var(--r);border-radius:999px;color:#111112;background:var(--card);font-size:calc(14px*var(--z))}
+.w8-hint{flex-wrap:wrap}
+.w8-t2{max-width:46em;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
+.w9-nb{white-space:nowrap}
+/* the fourth part's number and name, above the proof week */
+.pfb-k{margin:0 0 clamp(22px,3.2vh,40px)!important;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#8a8883}
+.pfb-k b{font-weight:350;margin-right:1.6em;letter-spacing:.04em}
+.pfb-k em,.idx em{font-style:normal}
+html.m .pfb-k{font-size:13px}
+@media (max-width:599px){
+ .w9-tq{left:16px;right:16px;top:92px}
+ .w9-pills{gap:8px}
+ .w9-pill{height:46px;padding:0 15px;font-size:15.5px}
+ .w9-pill.wide{min-width:210px}
+ .w9-ctl{margin-top:16px}
+ .w9-line{width:100%}
+ .w8-hint{font-size:14px;line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){.w9-tq *,.w9-qt{transition:none!important}}
+/* on the list: no guide line of the page runs through the box that stands where the form was. Its words are white blended by
+   difference, so a letter on a line took the line's tone and the line stood as a stroke inside the sentence (his picture, 7 Dec 19:39).
+   The grid (day and night lines) is cut out inside that box; never on a phone, where that box is not shown. */
+html.wl-listed:not(.m) .grid{-webkit-mask:linear-gradient(#000,#000),linear-gradient(#000,#000) 2px calc(var(--y0) + var(--subY) + 118px)/calc(var(--wlw) - 4px) var(--wlh) no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000,#000),linear-gradient(#000,#000) 2px calc(var(--y0) + var(--subY) + 118px)/calc(var(--wlw) - 4px) var(--wlh) no-repeat;mask-composite:exclude}
 </style>
 <meta name="description" content="Say it once, anywhere. Roxas remembers, does the work, and wakes up sharper. Join the waitlist.">
 <link rel="canonical" href="https://heyroxas.com/">
@@ -451,7 +608,7 @@ body.wl-locked{overflow:hidden}
   <div class="dif" id="dif">
     <div class="rule"></div><div class="prog" id="prog"></div>
     <div class="wm"><span class="lg rxw" title="Roxas"><svg class="rxw-i" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="46" fill="#d12e55"/><g fill="#fff" transform="translate(20.47 19.58) scale(0.8837)"><path d="M45.53,80.20L80.51,89.44L40.00,16.00Z"/><path d="M84.75,90.56L115.49,98.68L104.00,6.00Z"/><path d="M119.73,99.80L147.29,107.08L176.00,36.00Z"/><path d="M41.70,92.57L64.50,119.57L4.00,98.00Z"/><path d="M68.30,124.07L90.34,150.17L26.00,158.00Z"/><path d="M44.00,86.00L150.00,114.00L120.00,176.00ZM96.00,138.00L130.00,138.00L113.00,110.00Z" fill-rule="evenodd"/></g></svg><span class="rxw-w"><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M95,-470L95,-340L14,-505Z"/></svg></i>Ro<i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path fill="#d12e55" d="M354.39,-273.79L649.1,-568.5L551.38,-249.6ZM348.84,-254.66L643.55,40.05L324.65,-57.67ZM329.71,-260.21L35,34.5L132.72,-284.4ZM335.26,-279.34L40.55,-574.05L359.45,-476.33Z"/></svg></i><span class="rxw-x">x</span><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M508,-330L508,-210L584,-358Z"/></svg></i><span class="rxw-a">a</span><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M95,-430L175,-520L52,-558ZM451.5,-112L371.5,-22L494.5,16Z"/></svg></i>s</span></span></div>
-    <nav class="idx" id="idx"><span><b>01</b>Morning</span><span><b>02</b>Night</span><span><b>03</b>It asks less</span><a href="#end">Join the waitlist</a><i class="lng"><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button></i></nav>
+    <nav class="idx" id="idx"><span><b>01</b>Morning</span><span><b>02</b>Night</span><span><b>03</b>It asks less</span><span class="p4"><b>04</b><em class="p4-t">One real week</em></span><a href="#end">Join the waitlist</a><i class="lng"><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button></i></nav>
     <div class="hint" id="hint"><i></i>Scroll: the night that did this</div>
     <div class="left">
       <div class="hl" id="hl">
@@ -505,11 +662,11 @@ body.wl-locked{overflow:hidden}
 <section class="stub"><div class="wrap">
   <p class="k">How it works</p>
   <ol>
-    <li><span>04</span>Say it once.<em>A thought, a voice note, a line in a chat</em></li>
-    <li><span>05</span>It gets done.<em>Its own agents. What cannot be undone waits for your yes</em></li>
-    <li><span>06</span>It wakes up sharper.<em>“I explain myself to it again every day.”</em></li>
-    <li><span>07</span>On the AI you already pay for.<em>“I already pay for AI. It still waits for me to type.”</em></li>
-    <li><span>08</span>Questions.<em>Is it private? On your own computer. Should an AI decide for me? Only what you always decide the same way.</em></li>
+    <li><span>05</span>Say it once.<em>A thought, a voice note, a line in a chat</em></li>
+    <li><span>06</span>It gets done.<em>Its own agents. What cannot be undone waits for your yes</em></li>
+    <li><span>07</span>It wakes up sharper.<em>“I explain myself to it again every day.”</em></li>
+    <li><span>08</span>On the AI you already pay for.<em>“I already pay for AI. It still waits for me to type.”</em></li>
+    <li><span>09</span>Questions.<em>Is it private? On your own computer. Should an AI decide for me? Only what you always decide the same way.</em></li>
   </ol>
 </div></section>
 <section class="end" id="end"><div class="wrap">
@@ -573,11 +730,11 @@ var DOMT=[
  ['#t2 .v:nth-child(3) i','La misma meta. Menos preguntas.'],
  ['#again','Repetir la mañana'],
  ['.stub .k','Cómo funciona'],
- ['.stub li:nth-child(1)','<span>04</span>Dilo una vez.<em>Una idea, una nota de voz, una línea en un chat</em>'],
- ['.stub li:nth-child(2)','<span>05</span>Se hace.<em>Sus propios agentes. Lo que no se puede deshacer espera tu sí</em>'],
- ['.stub li:nth-child(3)','<span>06</span>Despierta más agudo.<em>“Le vuelvo a explicar todo cada día.”</em>'],
- ['.stub li:nth-child(4)','<span>07</span>Con la IA que ya pagas.<em>“Ya pago por IA. Y sigue esperando a que yo escriba.”</em>'],
- ['.stub li:nth-child(5)','<span>08</span>Preguntas.<em>¿Es privado? En tu propia computadora. ¿Debe una IA decidir por mí? Solo lo que siempre decides igual.</em>'],
+ ['.stub li:nth-child(1)','<span>05</span>Dilo una vez.<em>Una idea, una nota de voz, una línea en un chat</em>'],
+ ['.stub li:nth-child(2)','<span>06</span>Se hace.<em>Sus propios agentes. Lo que no se puede deshacer espera tu sí</em>'],
+ ['.stub li:nth-child(3)','<span>07</span>Despierta más agudo.<em>“Le vuelvo a explicar todo cada día.”</em>'],
+ ['.stub li:nth-child(4)','<span>08</span>Con la IA que ya pagas.<em>“Ya pago por IA. Y sigue esperando a que yo escriba.”</em>'],
+ ['.stub li:nth-child(5)','<span>09</span>Preguntas.<em>¿Es privado? En tu propia computadora. ¿Debe una IA decidir por mí? Solo lo que siempre decides igual.</em>'],
  ['.end h2','<span>Tú lo sueñas. Roxas lo hace real.</span><br>Roxas es la jugada <span class="ac">final.</span>'],
  ['.ft span:nth-child(2)','<a href="/privacy.html">Privacidad</a> · <a href="mailto:support@heyroxas.com">Contacto</a>']];
 function tr(n){return TX[LANG][n]}
@@ -585,7 +742,7 @@ function hr(h){return +h.slice(0,2)+h.slice(2)+' AM'}
 var Q=[9,8,8,7,6,6,5,4,4,3,3,2,2,2,3,2,2,1,2,1,1,2,1,1,1,1,2,1,1,1];
 var G={},done=[],gone=[],open=0,ever=false,busy=false,tw={shift:0,col:0,rise:0,fin:0,intro:0},tweens=[];
 /* round 4: his choices (the control strip), and the two hand-overs that run on the clock */
-var A={red:'small',mark:'red',agents:'small',wl:'vivid',pick:'on',lang:'en'},st={hd:0,cd:0},stT={hd:0,cd:0};
+var A={red:'more',mark:'red',agents:'big',wl:'vivid',pick:'on',lang:'en'},st={hd:0,cd:0},stT={hd:0,cd:0};
 function gate(c,p,a,b,u,d){return c<1?(p>=u?2:p>=a?1:0):c<2?(p>=u?2:p<b?0:1):(p<b?0:p<d?1:2)}
 var H3={c:0,n:-1,x:0},C3={c:0,n:-1,x:0};
 function step3(S,want,dt,ms,re){if(S.n<0){if(want===S.c)return false;S.n=want;S.x=0}
@@ -781,7 +938,7 @@ function setLang(l){
   if(G.two&&!busy){geom(1);dirty=true}
   selPrep();pfPaint();
 }
-/* the waitlist forms: wired by the script «wl-js» at the end of the page (the live page's sign-up) */
+/* the waitlist forms: wired by the script «wl-js» at the end of the page */
 
 var target=0,p=-1,last=0,zone=0,past=false;
 function readScroll(){
@@ -968,7 +1125,7 @@ function pfPaint(){
   function put(q,r,t){$(q,r).textContent=t}
   for(o in PF)keep[o]=$$('[data-rv]',PF[o]).map(function(g){return g.classList.contains('seen')});
   /* B: every prompt is one dot, n to a row; the last row of a day holds what is left over */
-  PF.b.innerHTML='<div class="wrap"><div data-rv><h2 class="pfb-h"><span class="ln q"><i></i></span><span class="ln" style="--d:110"><i>'+l.wkH+'</i></span></h2><p class="pfb-lead fd" style="--d:420"></p></div>'+
+  PF.b.innerHTML='<div class="wrap"><p class="pfb-k"><b>04</b><em class="p4-t">'+(window.__p4?window.__p4():'One real week')+'</em></p><div data-rv><h2 class="pfb-h"><span class="ln q"><i></i></span><span class="ln" style="--d:110"><i>'+l.wkH+'</i></span></h2><p class="pfb-lead fd" style="--d:420"></p></div>'+
    '<p class="pfb-cap"></p><div class="pfb-chart" data-rv>'+l.bars.map(function(b,i){var v=b[1],full=Math.floor(v/n),rem=v%n,rows=full+(rem?1:0),t0=i<4?i*120:1500+(i-4)*150;
      return '<div class="pfb-col'+(i>=4?' r':'')+'" style="--rows:'+rows+';--full:'+full+';--rem:'+rem+';--du:'+(rows*34)+';--st:'+Math.max(1,rows)+';--t0:'+t0+'"><em>'+v+'</em><div class="pfb-f"><i class="t"></i><i class="b"></i></div><small>'+b[0]+'</small></div>'}).join('')+'<p class="pfb-cut"><span></span></p></div>'+
    '</div>';
@@ -1003,29 +1160,32 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geo
 })();
 </script>
 <script id="wl-js">
-/* ---------- the waitlist: the live page's sign-up (heyroxas.com, round seven), carried over ----------
-   Same Google Form, same fields, same values, same questions after the email, same words in both languages,
-   same failure words. The words and Roxas' reply (T, SHEET, kind, tidy, R, compose) are pasted below verbatim
-   from site/index.html by wire_signup.py; only the drawing is new, because the new page has no 3D mark.
-   7 Dec (his word, 15:40): the question «Do we set it up together, one to one?» is not asked any more: the answer to
-   «Where would you use me first?» lands on the end. Its field still travels, empty, exactly as «Skip» sent it.
-   And nothing on screen jumps: a line is in the page whole before it is written, what a question brings has its room
-   from the first frame, the answers above grow upward, and what leaves fades where it stands. */
+/* ---------- the waitlist (round 9, live since 7 Dec 2026) ----------
+   The email first; then four questions written letter by letter, one calm screen each, «Skip» always there; the name is
+   the end door: the last screen asks «What will you call yours?»; the end shows their wordmark, «<Name> is reserved.»,
+   their number and the line to post.
+   Names: anyone's own; not Roxas, not an assistant's or a company's, not an insult.
+   The number is handed out by a counting service (one request, nothing of the person in it); it is real or it is not shown.
+   Saved to the same Google Form and the same six fields as before; no mail is sent from here. */
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var all=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
 var q=new URLSearchParams(location.search);
 var CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* the live page's state: line letter (?v), option (always 1 here: the new page has one way to sell), language from the page */
 var S={v:'A',o:'1',l:'EN'};
 if(/^[ab]$/i.test(q.get('v')||''))S.v=q.get('v').toUpperCase();
-function lang(){return document.documentElement.lang==='es'?'ES':'EN';}
+function lang(){return root.lang==='es'?'ES':'EN';}
 S.l=lang();
 var FROM=/^(x|ig|tt|li|hn|rd|p|r-[a-z0-9]{4,10})$/.test(q.get('s')||'')?q.get('s'):'';
 var MYTAG=(function(){var a='abcdefghjkmnpqrstuvwxyz23456789',o='',r=new Uint8Array(6);
  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(r);else for(var i=0;i<6;i++)r[i]=Math.floor(Math.random()*256);
  for(var j=0;j<6;j++)o+=a[r[j]%a.length];return o;})();
+function flow(){return 'd';}
+function nameMode(){return '3';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function wait(ms){return new Promise(function(r){setTimeout(r,CALM?Math.min(ms,40):ms);});}
 
 var T={
 EN:{
@@ -1195,27 +1355,76 @@ function compose(lang,a){
 }
 
 
-/* ---------- saving: the visitor's own answers, to Dimitri's Google Form (as on the live page) ---------- */
+/* this flow's own words */
+var W={
+EN:{nameQ:'What will you call yours?',ph:'a name',hint:'Dimitri named his Roxas.',call:'Call it ',later:'Name it later',
+ taken:'Roxas is Dimitri’s. Yours needs its own name.',brand:' is someone else’s. Yours needs its own name.',rude:'Not that one. Pick a name you would say out loud.',
+ on:' is reserved.',noName:'You are on the list.',write:'We will write to ',no:'No. ',pend:'pending confirmation',Pend:'Pending confirmation',
+ emailQ:['Where should ',' write to you?'],emailQ0:'Where should we write to you?',send:'Send',
+ film:['Mine is called ','. What will you call yours?'],post:'Post it',
+ teach:['Teach ',' four things'],see:['See what ',' does'],over:'Start over',of:' of ',name1:'Name yours',next:'Next',
+ saving:'Saving…',
+ q:{ai:['Which AI do you already pay for?','Tap all that apply.'],
+    pay:['What do you pay for AI a month?',''],
+    job:['What do you do?','One tap, or one line.'],
+    hand:['What would you hand it first?','One line. It is the answer I read most closely.']},
+ o:{ai:[['claude','Claude'],['chatgpt','ChatGPT'],['gemini','Gemini'],['cursor','Cursor'],['copilot','Copilot'],['codex','Codex'],['perplexity','Perplexity'],['local','A local model'],['other','Other'],['none','None yet']],
+    pay:[['none','Nothing'],['p20','About $20'],['p100','About $100'],['p200','$200 or more']],
+    job:[['founder','Founder'],['dev','Developer'],['creator','Creator'],['freelance','Freelancer'],['team','At a company']]},
+ jobPh:'or in your words',handPh:'one line is enough',amt:'a month',
+ r:{claude:'Good. That is the one I run on.',aiNone:'Then I get to be your first.',kept:'Kept.',none:'Then I get to be your first.',p20:'The one that forgets you every morning.',p100:'So you run it hard.',p200:'So you run it hard.',p200n:['$',' a month. You run it hard.'],job:'Noted.',hand:'Kept.'},
+ p4:'One real week'},
+ES:{nameQ:'¿Cómo vas a llamar al tuyo?',ph:'un nombre',hint:'Dimitri llamó Roxas al suyo.',call:'Se llamará ',later:'Ponerle nombre después',
+ taken:'Roxas es el de Dimitri. El tuyo necesita su propio nombre.',brand:' ya es de otro. El tuyo necesita su propio nombre.',rude:'Ese no. Elige un nombre que dirías en voz alta.',
+ on:' está reservado.',noName:'Ya estás en la lista.',write:'Te escribiremos a ',no:'N.º ',pend:'pendiente de confirmación',Pend:'Pendiente de confirmación',
+ emailQ:['¿A dónde te escribe ','?'],emailQ0:'¿A dónde te escribimos?',send:'Enviar',
+ film:['El mío se llama ','. ¿Cómo vas a llamar al tuyo?'],post:'Publicarlo',
+ teach:['Enséñale cuatro cosas a ',''],see:['Mira lo que hace ',''],over:'Empezar de nuevo',of:' de ',name1:'Ponle nombre',next:'Seguir',
+ saving:'Guardando…',
+ q:{ai:['¿Qué IA ya pagas?','Toca todas las que apliquen.'],
+    pay:['¿Cuánto pagas por IA al mes?',''],
+    job:['¿A qué te dedicas?','Un toque, o una línea.'],
+    hand:['¿Qué le darías primero?','Una línea. Es la respuesta que leo con más cuidado.']},
+ o:{ai:[['claude','Claude'],['chatgpt','ChatGPT'],['gemini','Gemini'],['cursor','Cursor'],['copilot','Copilot'],['codex','Codex'],['perplexity','Perplexity'],['local','Un modelo local'],['other','Otra'],['none','Ninguna aún']],
+    pay:[['none','Nada'],['p20','Unos $20'],['p100','Unos $100'],['p200','$200 o más']],
+    job:[['founder','Fundador'],['dev','Desarrollador'],['creator','Creador'],['freelance','Independiente'],['team','En una empresa']]},
+ jobPh:'o con tus palabras',handPh:'una línea basta',amt:'al mes',
+ r:{claude:'Bien. Con esa trabajo yo.',aiNone:'Entonces me toca ser el primero.',kept:'Guardado.',none:'Entonces me toca ser el primero.',p20:'El que te olvida cada mañana.',p100:'O sea que la usas a fondo.',p200:'O sea que la usas a fondo.',p200n:['$',' al mes. La usas a fondo.'],job:'Anotado.',hand:'Guardado.'},
+ p4:'Una semana real'}
+};
+
+/* ---------- saving: as on the live page; the name rides in the tag ---------- */
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLSevvYEEtIOIIloMcwK65zodFFPV5lZjVkpxoSHWFVU1T-H4ew/formResponse';
-var A={email:'',pay:'',pain:'',way:'',setup:''/* never set: kept for the reply's words (compose) */},STEP=0,ENDED=false,SHOWN=false,DRAFT='';
+var A={email:'',pay:'',amt:'',pain:'',way:'',setup:'',name:'',ai:[],job:'',jobText:''},SENTLOG=[];
+/* what the sheet reads, always in English */
+var PAYSHEET={none:'Nothing',p20:'About $20',p100:'About $100',p200:'$200 or more'};
+var AISHEET={claude:'Claude',chatgpt:'ChatGPT',gemini:'Gemini',cursor:'Cursor',copilot:'Copilot',codex:'Codex',perplexity:'Perplexity',local:'Local model',other:'Other',none:'None yet'};
+var JOBSHEET={founder:'Founder',dev:'Developer',creator:'Creator',freelance:'Freelancer',team:'At a company'};
+/* the device they signed up from, read from the browser (never asked): it says which installer matters first */
+function dev(){var u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'and':/Mac/.test(u)?'mac':/Win/.test(u)?'win':/Linux/.test(u)?'lin':'';}
 function row(full){
- var b=new URLSearchParams();
+ /* the six fields his form has today, all free text:
+    226145044 email · 2051378803 tag (line letter, flow, the name and its way, their number, the device, where they came from, their own tag) ·
+    1495056305 language · 1591829264 what they pay (with the typed amount) · 295604647 «What would you hand it first?» ·
+    1221874905 (the retired «Set up with me») the AI they pay for and what they do */
+ var b=new URLSearchParams(),none=A.ai.indexOf('none')>=0,pay=none?'none':A.pay;
  b.append('entry.226145044',A.email);
- b.append('entry.2051378803',S.v+(full&&A.way?'|'+A.way:'')+(FROM?'|from-'+FROM:'')+(S.o!=='1'?'|o'+S.o:'')+'|me-'+MYTAG);
+ b.append('entry.2051378803',S.v+'|flow-'+flow()+(A.name?'|name-'+A.name.replace(/\|/g,'/')+'|way-'+nameMode():'')+(NO?'|no-'+NO:'')+(dev()?'|on-'+dev():'')+(FROM?'|from-'+FROM:'')+(S.o!=='1'?'|o'+S.o:'')+'|me-'+MYTAG);
  b.append('entry.1495056305',S.l);
  if(full){
-  b.append('entry.1591829264',A.pay?SHEET.pay[A.pay]:'');
+  b.append('entry.1591829264',pay?PAYSHEET[pay]+(pay==='p200'&&A.amt?': $'+A.amt:''):'');
   b.append('entry.295604647',A.pain);
-  b.append('entry.1221874905','');   /* «Set up with me»: not asked since 7 Dec; sent empty, as «Skip» on it always did, so the row keeps its six fields */
+  b.append('entry.1221874905',[A.ai.map(function(k){return AISHEET[k];}).join(', '),A.jobText||(A.job?JOBSHEET[A.job]:'')].filter(Boolean).join(' \u00b7 '));
  }
  return b;
 }
 var FENCED=location.protocol==='about:';
 function post(full){
+ /* the form's one required field is the email: a row without it would be refused by Google unseen (no-cors), so it never leaves */
+ if(!A.email){console.error('waitlist: no email yet, nothing is sent');return Promise.reject(new Error('waitlist: no email'));}
  if(FENCED){console.warn('waitlist: preview inside Roxas, not saved',row(full).toString());return Promise.resolve();}
  var o={method:'POST',mode:'no-cors',body:row(full),keepalive:true};
  if(window.AbortSignal&&AbortSignal.timeout){o.signal=AbortSignal.timeout(15000);return fetch(FORM,o);}
- /* older browsers: the same 15-second limit by a timer, so a hung request ends in the same failure words */
  return new Promise(function(ok,no){
   var t=setTimeout(function(){no(new Error('waitlist: no answer in 15 s'));},15000);
   fetch(FORM,o).then(function(r){clearTimeout(t);ok(r);},function(e){clearTimeout(t);no(e);});
@@ -1223,227 +1432,502 @@ function post(full){
 }
 var EDITS=0,SENT=0,SAVED=0,GOING=Promise.resolve(true),LOST=false;
 function saveAll(){
- if(EDITS<=SENT)return GOING;
+ if(EDITS<=SENT||!A.email)return GOING;
  var n=SENT=EDITS;
  return GOING=post(true).then(function(){SAVED=Math.max(SAVED,n);LOST=false;return true;},
   function(err){console.error('waitlist: answers not saved',err);if(SENT===n)SENT=SAVED;LOST=true;return false;});
 }
 function leave(){
  if(EDITS<=SENT||!A.email||FENCED)return;
- /* after a failed save the hand-off is sent but not counted: the browser never confirms it, and «Try again» must still send */
  if(navigator.sendBeacon&&navigator.sendBeacon(FORM,row(true))){if(!LOST)SENT=SAVED=EDITS;}
  else console.error('waitlist: answers could not be sent on leaving');
 }
 addEventListener('pagehide',leave);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave();});
 
-/* ---------- the two forms (round 5, «Specimen»): #wl at the top (its red twin #wlb sits over it), #wl2 at the end.
-   The page's own markup is kept (its language switch writes into the inputs and buttons); each form has one status
-   line under it (#wlt, #wl2t, added by wire_signup.py). On the list, html.wl-listed hides both forms' fields and the
-   live page's line «You are on the list.» shows in each form's place. ---------- */
-var LIST=false,MSG='',MSGBOX=null,BUSYJOIN=false;
+/* ---------- their number: a counting service hands it out, ONE request when the email is accepted. Real or not shown:
+   the page never makes one up. The request carries nothing of the person (no name, no email, no cookie, no referrer).
+   The page never waits for it: an answer within 6 s is kept beside the name and travels in the tag; silence or a failure
+   means the lines are read without a number and the sign-up is saved all the same. ---------- */
+var COUNT='https://abacus.jasoncameron.dev/hit/heyroxas/reserved',NO=0,ENDNO=-1,NOGEN=0,ASKED=false;
+function numberOf(v){v=+v;return v>=1&&v<1e7&&v%1===0?v:0;}
+function takeNumber(){
+ if(NO||ASKED||!/^https:/.test(COUNT)||FENCED||!window.fetch)return;
+ ASKED=true;
+ var gen=NOGEN,ctl=window.AbortController?new AbortController():null;
+ var t=setTimeout(function(){if(ctl)ctl.abort();},6000);
+ fetch(COUNT,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl?ctl.signal:undefined})
+  .then(function(r){if(!r.ok)throw new Error('the counter answered '+r.status);return r.json();})
+  .then(function(j){
+   clearTimeout(t);
+   var v=numberOf(j&&j.value);if(!v)throw new Error('the counter gave no number');
+   if(gen!==NOGEN||!LIST)return;   /* they started over meanwhile: that number is nobody's */
+   NO=v;store();EDITS++;saveAll().then(function(){if(SCR==='done')paintFine();});
+  })
+  .catch(function(e){clearTimeout(t);console.warn('waitlist: no number from the counter; the lines are read without one',e);});
+}
+
+/* what this browser remembers of a person who comes back: the name, their number and that they are on the list. Never the email. */
+var KEY='rx-wl9';
+function store(){try{localStorage.setItem(KEY,JSON.stringify({n:A.name,on:LIST?1:0,no:NO}));}catch(e){console.warn('waitlist: this browser keeps nothing between visits',e);}}
+function stored(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&typeof o.n==='string'?o:null;}catch(e){console.warn('waitlist: could not read what this browser kept',e);return null;}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){console.warn('waitlist: could not clear what this browser kept',e);}}
+
+/* ---------- the mark and the word: Roxas' own lockup, with a person's name in the word's place ----------
+   The mark is the brand's (logo/tools/make_wordmark.py › ICON): five spikes and the body. The word is Sora 600 as live text;
+   a lower-case or capital x becomes the brand's red x; the rose thorns sit where the font's own stems are (thorns.py),
+   on at most three letters, sides in turn, as on «Roxas» (R left, a right, s both). */
+var SPK=[['M45.53,80.20L80.51,89.44L40.00,16.00Z',26,34],['M84.75,90.56L115.49,98.68L104.00,6.00Z',2,34],['M119.73,99.80L147.29,107.08L176.00,36.00Z',-24,24],['M41.70,92.57L64.50,119.57L4.00,98.00Z',36,12],['M68.30,124.07L90.34,150.17L26.00,158.00Z',24,-10]];
+var BODY='M44.00,86.00L150.00,114.00L120.00,176.00ZM96.00,138.00L130.00,138.00L113.00,110.00Z';
+var PIN='M354.39,-273.79L649.1,-568.5L551.38,-249.6ZM348.84,-254.66L643.55,40.05L324.65,-57.67ZM329.71,-260.21L35,34.5L132.72,-284.4ZM335.26,-279.34L40.55,-574.05L359.45,-476.33Z';
+var TH={"B":{"L":[[90.0,-469.8],[90.0,-339.8],[9.0,-504.8]]},"D":{"L":[[90.0,-470.4],[90.0,-340.4],[9.0,-505.4]]},"E":{"L":[[90.0,-470.2],[90.0,-340.2],[9.0,-505.2]]},"F":{"L":[[90.0,-470.2],[90.0,-340.2],[9.0,-505.2]]},"H":{"L":[[90.0,-470.2],[90.0,-340.2],[9.0,-505.2]],"R":[[711.0,-470.2],[711.0,-340.2],[792.0,-505.2]]},"I":{"L":[[92.0,-470.2],[92.0,-340.2],[11.0,-505.2]],"R":[[234.0,-470.2],[234.0,-340.2],[315.0,-505.2]]},"K":{"L":[[90.0,-470.2],[90.0,-340.2],[9.0,-505.2]]},"L":{"L":[[90.0,-470.2],[90.0,-340.2],[9.0,-505.2]],"R":[[232.0,-470.2],[232.0,-340.2],[313.0,-505.2]]},"M":{"L":[[90.0,-470.2],[90.0,-340.2],[9.0,-505.2]],"R":[[864.0,-470.2],[864.0,-340.2],[945.0,-505.2]]},"N":{"L":[[90.0,-470.2],[90.0,-340.2],[9.0,-505.2]],"R":[[777.0,-470.2],[777.0,-340.2],[858.0,-505.2]]},"P":{"L":[[90.0,-472.5],[90.0,-342.5],[9.0,-507.5]]},"R":{"L":[[95,-470],[95,-340],[14,-505]]},"U":{"L":[[76.0,-585.7],[76.0,-465.7],[0.0,-613.7]],"R":[[704.0,-585.7],[704.0,-465.7],[780.0,-613.7]]},"a":{"R":[[508,-330],[508,-210],[584,-358]]},"b":{"L":[[79.0,-470.2],[79.0,-340.2],[-2.0,-505.2]]},"d":{"R":[[619.5,-470.2],[619.5,-340.2],[700.5,-505.2]]},"f":{"L":[[92.0,-338.3],[92.0,-218.3],[16.0,-366.3]],"R":[[222.0,-343.0],[222.0,-223.0],[298.0,-371.0]]},"g":{"R":[[609.5,-372.2],[609.5,-252.2],[685.5,-400.2]]},"h":{"L":[[79.0,-470.2],[79.0,-340.2],[-2.0,-505.2]],"R":[[578.0,-241.6],[578.0,-121.6],[654.0,-269.6]]},"i":{"L":[[105.0,-333.4],[105.0,-213.4],[29.0,-361.4]],"R":[[244.0,-333.4],[244.0,-213.4],[320.0,-361.4]]},"j":{"L":[[120.5,-327.6],[120.5,-207.6],[44.5,-355.6]],"R":[[254.5,-332.5],[254.5,-212.5],[330.5,-360.5]]},"k":{"L":[[79.0,-470.2],[79.0,-340.2],[-2.0,-505.2]]},"l":{"L":[[86.0,-470.2],[86.0,-340.2],[5.0,-505.2]],"R":[[225.0,-470.2],[225.0,-340.2],[306.0,-505.2]]},"m":{"L":[[79.0,-333.4],[79.0,-213.4],[3.0,-361.4]],"R":[[908.0,-241.6],[908.0,-121.6],[984.0,-269.6]]},"n":{"L":[[79.0,-333.4],[79.0,-213.4],[3.0,-361.4]],"R":[[578.0,-242.0],[578.0,-122.0],[654.0,-270.0]]},"p":{"L":[[79.0,-276.2],[79.0,-146.2],[-2.0,-311.2]]},"q":{"R":[[619.5,-276.2],[619.5,-146.2],[700.5,-311.2]]},"r":{"L":[[79.0,-333.4],[79.0,-213.4],[3.0,-361.4]]},"s":{"S":[[[95,-430],[175,-520],[52,-558]],[[451.5,-112],[371.5,-22],[494.5,16]]]},"u":{"L":[[67.0,-472.3],[67.0,-352.3],[-9.0,-500.3]],"R":[[558.0,-333.6],[558.0,-213.6],[634.0,-361.6]]},"1":{"L":[[185.0,-429.2],[185.0,-299.2],[104.0,-464.2]],"R":[[326.0,-470.2],[326.0,-340.2],[407.0,-505.2]]}};
+function markSVG(cls){
+ return '<i class="w8-b"><svg class="w8-mk'+(cls?' '+cls:'')+'" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="46" fill="#d12e55"/><g fill="#fff" transform="translate(20.47 19.58) scale(0.8837)">'+
+  SPK.map(function(s,i){return '<path class="w8-sp" style="--dx:'+s[1]+'px;--dy:'+s[2]+'px;--n:'+i+'" d="'+s[0]+'"/>';}).join('')+
+  '<path d="'+BODY+'" fill-rule="evenodd"/></g></svg></i>';
+}
+function base(ch){return ch.normalize?ch.normalize('NFD').charAt(0):ch;}
+/* where a name carries thorns: as «Roxas» does, at its two ends. The first letter on its left stem (the R), the last letter on its
+   right stem (the a, the s); with neither, the nearest letter to the end that has a stem; a name of six letters or more gets one in
+   the middle, never beside another. So every name carries one to three, in places the eye expects. */
+function thornsFor(chars){
+ var n=chars.length,picks={},i;
+ function put(i,side){
+  var e=TH[base(chars[i])];if(!e||picks[i])return false;
+  var k=e.S?'S':e[side]?side:'';if(!k)return false;
+  picks[i]={t:k==='S'?e.S:[e[k]],r:k==='R'};return true;
+ }
+ if(!n)return picks;
+ var first=put(0,'L'),last=n>1&&put(n-1,'R');
+ if(!first&&!last){
+  for(i=n-2;i>0&&!last;i--)last=put(i,'R');
+  for(i=1;i<n-1&&!last&&!first;i++)first=put(i,'L');
+ }
+ if(n>=6)for(i=2;i<n-2;i++){if(!picks[i-1]&&!picks[i+1]&&(put(i,'R')||put(i,'L')))break;}
+ return picks;
+}
+function wordHTML(name){
+ var chars=Array.from(name),th=thornsFor(chars);
+ return chars.map(function(ch,i){
+  if(ch==='x'||ch==='X')return '<span class="w8-l w8-x'+(ch==='X'?' w8-X':'')+'" style="--i:'+i+'"><i class="w8-t"><svg viewBox="0 -800 1000 1000"><path class="w8-pin" d="'+PIN+'"/></svg></i><span class="w8-g">'+ch+'</span></span>';
+  var t=th[i]?'<i class="w8-t"><svg viewBox="0 -800 1000 1000">'+th[i].t.map(function(p){return '<path class="w8-th" style="transform-origin:'+p[0][0]+'px '+((p[0][1]+p[1][1])/2)+'px" d="M'+p.map(function(c){return c[0]+','+c[1];}).join('L')+'Z"/>';}).join('')+'</svg></i>':'';
+  return '<span class="w8-l'+(th[i]&&th[i].r?' w8-r':'')+'" style="--i:'+i+'">'+t+(ch===' '?'&nbsp;':esc(ch))+'</span>';
+ }).join('');
+}
+function lockupHTML(name,cls){return '<span class="w8-lk forged '+(cls||'')+(name?'':' bare')+'" title="'+esc(name)+'">'+markSVG('full')+'<span class="w8-w">'+(name?wordHTML(name):'')+'</span></span>';}
+function tidyName(s){return String(s||'').replace(/[\u0000-\u001f<>|]/g,'').replace(/\s+/g,' ').trim().slice(0,14);}
+
+/* ---------- the two forms of the page (#wl with its red twin #wlb, #wl2): as wired on the live page ---------- */
+var LIST=false,BACK=false,MSG='',MSGBOX=null,BUSYJOIN=false,SKIPNAME=false,TAUGHT=false,QI=0,SHOWN=false,DRAFT='',DRAFTNAME='';
 var BOXES=[{f:$('wl'),t:$('wlt'),twin:$('wlb')},{f:$('wl2'),t:$('wl2t'),twin:null}];
 function drawJoin(){
- var L=T[S.l];
- document.documentElement.classList.toggle('wl-listed',LIST);
+ var L=T[S.l],V=W[S.l];
+ root.classList.toggle('wl-listed',LIST);
  BOXES.forEach(function(x){
   var tn=x.t;tn.textContent='';tn.classList.remove('err');
   x.f.parentNode.classList.toggle('wl-said',!!(MSG&&MSGBOX===x)||LIST);
+  var on=x.f.querySelector('.wl-on');
   if(LIST){
-   var on=x.f.querySelector('.wl-on');
    if(!on){on=document.createElement('span');on.className='wl-on';x.f.appendChild(on);}
-   on.innerHTML=L.onlist;
+   /* on the list: their own lockup where the form was (at the top the page blends by difference, so there it is the name in words) */
+   if(A.name)on.innerHTML=x.twin?esc(A.name)+V.on.replace(/\.$/,'<i>.</i>'):lockupHTML(A.name,'mini')+'<span class="w8-onl">'+V.on.replace(/^ /,'')+'</span>';
+   else on.innerHTML=L.onlist;
    var bt=document.createElement('button');bt.type='button';bt.className='wl-lnk';
-   if(LOST){
-    tn.classList.add('err');tn.textContent=L.saveFail+' ';bt.textContent=L.retry;
-    bt.onclick=function(){bt.disabled=true;saveAll().then(drawJoin);};tn.appendChild(bt);
-   }else if(!SHOWN){bt.textContent=L.resume;bt.onclick=openTalk;tn.appendChild(bt);}
+   if(LOST){tn.classList.add('err');tn.textContent=L.saveFail+' ';bt.textContent=L.retry;bt.onclick=function(){bt.disabled=true;saveAll().then(drawJoin);};tn.appendChild(bt);}
+   else if(BACK){if(NO)tn.appendChild(document.createTextNode(V.no+NO+' \u00b7 '));bt.textContent=V.over;bt.onclick=startOver;tn.appendChild(bt);}
+   else if(flow()==='d'&&!TAUGHT){bt.textContent=L.resume;bt.onclick=open8;tn.appendChild(bt);}
+   else if(!A.name){bt.textContent=V.name1;bt.onclick=function(){SKIPNAME=false;open8();};tn.appendChild(bt);}
+   else if(!SHOWN){bt.textContent=L.resume.replace('Roxas',A.name);bt.onclick=open8;tn.appendChild(bt);}
    return;
   }
+  if(on)on.remove();
   if(MSG&&MSGBOX===x){tn.textContent=L[MSG];tn.classList.add('err');}
-  else if(FENCED)tn.textContent=L.preview;
+  else if(FENCED&&!x.twin)tn.textContent=L.preview;
  });
 }
+var MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 BOXES.forEach(function(x){
  var inp=x.f.querySelector('input[type=email]'),btn=x.f.querySelector('button');
- x.f.noValidate=true;   /* the live page's own words for a bad email, not the browser's bubble (which also stops the submit) */
+ x.f.noValidate=true;
  x.f.addEventListener('submit',function(ev){
   ev.preventDefault();
   var L=T[S.l],e=inp.value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){MSG='bad';MSGBOX=x;drawJoin();inp.focus();return;}
   if(BUSYJOIN||LIST)return;
+  /* flow c: the button is a door. With nothing typed it opens on the name; the email is asked inside */
+  if(!e&&flow()==='c'){MSG='';drawJoin();open8();return;}
+  if(!MAILRE.test(e)){MSG='bad';MSGBOX=x;drawJoin();inp.focus();return;}
   BUSYJOIN=true;A.email=e;
   var shown=[btn].concat(x.twin?[x.twin]:[]),was=shown.map(function(b){return b.innerHTML;});
   shown.forEach(function(b){b.disabled=true;b.lastChild.nodeValue=L.saving+'…';});
-  post(false).then(function(){BUSYJOIN=false;MSG='';LIST=true;shown.forEach(function(b,i){b.disabled=false;b.innerHTML=was[i];});drawJoin();openTalk();},
+  post(false).then(function(){BUSYJOIN=false;MSG='';LIST=true;store();takeNumber();shown.forEach(function(b,i){b.disabled=false;b.innerHTML=was[i];});drawJoin();open8();},
    function(err){BUSYJOIN=false;console.error('waitlist: email not saved',err);A.email='';MSG='fail';MSGBOX=x;
     shown.forEach(function(b,i){b.disabled=false;b.innerHTML=was[i];b.lastChild.nodeValue=T[S.l].join;});drawJoin();});
  });
 });
-/* the page switches language by setting <html lang>: follow it */
-new MutationObserver(function(){var l=lang();if(l===S.l)return;S.l=l;drawJoin();if(TALK)retalk();$('wl-x').textContent=T[S.l].close;}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
-/* ---------- the conversation after the email (the live page's questions, words and order) ---------- */
-var talk=document.createElement('div');talk.className='wl-talk';talk.id='wl-talk';talk.setAttribute('role','dialog');talk.setAttribute('aria-modal','true');talk.setAttribute('aria-label','Roxas');
-talk.innerHTML='<button class="wl-x" id="wl-x" type="button"></button><div class="wl-col"><ul class="wl-log" id="wl-log" aria-live="polite"></ul><div class="wl-qa" id="wl-qa"></div></div>';
-document.body.appendChild(talk);
-$('wl-x').textContent=T[S.l].close;
-var TALK=false,KEYS=['pay','pain','way'],RUN=0,TURN=0,BUSY=false;
-function wait(ms){return new Promise(function(r){setTimeout(r,CALM?Math.min(ms,60):ms);});}
-function type(el,pieces,cps){
+/* ---------- the overlay: one stage, one lockup that stays, one screen at a time ---------- */
+var ov=document.createElement('div');ov.className='w8';ov.id='w8';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Roxas');
+ov.innerHTML='<div class="w8-st" id="w8-st"><div class="w8-lkw" id="w8-lkw"><span class="w8-lk" id="w8-lk">'+markSVG()+'<span class="w8-w" id="w8-w"></span></span></div><div class="w8-scr" id="w8-scr"></div></div><button class="w8-cl" id="w8-cl" type="button"></button>';
+document.body.appendChild(ov);
+var st=$('w8-st'),lk=$('w8-lk'),scr=$('w8-scr'),KEYS=['pay','pain','way'];
+var OPEN=false,SCR='',TURN=0,BUSY=false;
+$('w8-cl').onclick=close8;
+addEventListener('keydown',function(ev){
+ if(!OPEN)return;
+ if(ev.key==='Escape'){close8();return;}
+ /* 1 2 3 pick an option when a question with options is on screen (never while writing in a box) */
+ if(SCR==='tq'&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')&&scr.firstChild&&scr.firstChild.classList.contains('in')&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  if(/^[1-9]$/.test(ev.key)){var b=all('.w9-pill',scr)[+ev.key-1];if(b&&b.click){ev.preventDefault();b.click();}}
+  else if(ev.key==='Enter'){var n=scr.querySelector('.w9-next.on');if(n){ev.preventDefault();n.click();}}
+ }
+});
+/* where the lockup stands on each screen: its centre as a share of the stage's height, and its size (1 = the name screen's) */
+function place(){
+ var H=st.clientHeight,Wd=st.clientWidth,fs=parseFloat(getComputedStyle(lk).fontSize)||64,nat=lk.offsetWidth||1,phone=Wd<600;
+ var fit=Math.min(1,(Wd-44)/nat),k,cy,z=parseFloat(getComputedStyle(ov).getPropertyValue('--z'))||1;   /* --z: the styles' own factor for a wide window */
+ if(SCR==='q'||SCR==='tq'){k=Math.min((phone?24:30)*z/fs,fit);cy=Math.max(56*z,H*.085);}
+ else if(SCR==='name'){k=fit;cy=H*(phone?.40:.44);}
+ else if(SCR==='email'){k=Math.min(phone?.8:.6,fit);cy=H*(phone?.24:.30);}
+ else{k=Math.min(phone?.8:.6,fit);cy=Math.max((phone?96:150)*z,H*(phone?.17:.25));}
+ st.style.setProperty('--H',H+'px');st.style.setProperty('--k',k.toFixed(4));st.style.setProperty('--cy',cy.toFixed(1)+'px');
+ st.style.setProperty('--lh',(1.3036*fs*k/2).toFixed(1)+'px');lk.style.setProperty('--w',((SCR==='tq'&&!A.name)?1.3036*fs:nat)+'px');
+ /* the lockup's middle is the middle of its capitals (.365 em over the baseline); the baseline is where the marker .w8-b stands */
+ lk.style.setProperty('--up',(lk.querySelector('.w8-b').offsetTop-.365*fs).toFixed(2)+'px');
+}
+/* a phone's keyboard covers the bottom of the window: the stage is what still shows */
+function vv(){var v=window.visualViewport;st.style.height=(v?v.height:innerHeight)+'px';st.style.top=(v?v.offsetTop:0)+'px';if(OPEN)place();}
+if(window.visualViewport){visualViewport.addEventListener('resize',vv);visualViewport.addEventListener('scroll',vv);}
+addEventListener('resize',vv);
+function spikes(n){all('.w8-sp',lk).forEach(function(p,i){p.classList.toggle('on',i<n);});}
+function wave(){var m=lk.querySelector('.w8-mk');m.classList.remove('wave');void m.getBoundingClientRect();m.classList.add('wave');}
+
+function open8(){
+ OPEN=true;document.body.classList.add('wl-locked');ov.classList.add('open');$('w8-cl').textContent=T[S.l].close;vv();
+ /* the form first, the name is the end door */
+ if(!LIST)go('email');
+ else if(!TAUGHT)go('tq');
+ else if(!A.name&&!SKIPNAME)go('name');
+ else go('done');
+}
+function close8(){
+ RUN++;TURN++;ENDNO=-1;OPEN=false;BUSY=false;document.body.classList.remove('wl-locked');ov.classList.remove('open');
+ var i=$('w8-in');if(i)DRAFTNAME=i.value;
+ saveAll().then(function(ok){if(!ok&&!OPEN)drawJoin();});
+ drawJoin();
+}
+async function go(s,now){
+ var my=++TURN;BUSY=false;RUN++;
+ if(SCR&&!now&&!CALM&&scr.firstChild){scr.classList.add('out');await wait(210);if(my!==TURN)return;}
+ SCR=s;st.setAttribute('data-s',s);if(s!=='done')ENDNO=-1;
+ scr.className='w8-scr pre';scr.innerHTML='';
+ BUILD[s]();
+ place();
+ void scr.getBoundingClientRect();scr.className='w8-scr';
+}
+function next(){
+ if(!LIST)return go('email');
+ go('done');
+}
+var BUILD={};
+
+/* --- the name: the one moment. The letters are typed straight into the lockup, in the word's own type --- */
+BUILD.name=function(){
+ var V=W[S.l];
+ scr.innerHTML='<h2 class="w8-q w8-nq" id="w8-nq"></h2><div class="w8-cta"><p class="w8-hint" id="w8-hint"></p><button type="button" class="w8-go" id="w8-go"></button><button type="button" class="w8-skip" id="w8-later"></button></div>';
+ if(flow()==='d'&&!CALM&&!SEEN.name){SEEN.name=1;type($('w8-nq'),V.nameQ,40);}else $('w8-nq').textContent=V.nameQ;
+ $('w8-later').textContent=V.later;
+ lk.className='w8-lk typing';
+ $('w8-w').innerHTML='<input id="w8-in" class="w8-in" type="text" maxlength="14" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><span class="w8-mir" id="w8-mir" aria-hidden="true"></span>';
+ var inp=$('w8-in');inp.setAttribute('aria-label',V.nameQ);inp.placeholder=V.ph;inp.value=A.name||DRAFTNAME;
+ inp.oninput=function(){DRAFTNAME=inp.value;paintName();};
+ inp.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();forge();}};
+ $('w8-go').onclick=forge;
+ $('w8-later').onclick=function(){if(BUSY)return;SKIPNAME=true;A.name='';$('w8-w').innerHTML='';lk.className='w8-lk forged bare';spikes(5);next();};
+ st.onclick=function(ev){if(SCR==='name'&&!ev.target.closest('button'))inp.focus();};
+ paintName();
+ /* at once, inside the tap that opened it: a phone raises its keyboard only for a focus made in the tap itself */
+ try{inp.focus({preventScroll:true});}catch(e){}
+ setTimeout(function(){if(SCR==='name'&&OPEN)inp.focus({preventScroll:true});},CALM?0:60);
+};
+function paintName(){
+ var V=W[S.l],inp=$('w8-in');if(!inp)return;
+ var name=tidyName(inp.value),mir=$('w8-mir'),go=$('w8-go'),hint=$('w8-hint'),j=judge(name),taken=!!name&&!j.ok;
+ /* the box is exactly as wide as its letters, so the mark and the word are one centred lockup that glides as it grows */
+ mir.textContent=inp.value||V.ph;inp.style.width=(mir.offsetWidth+6)+'px';
+ spikes(Math.min(5,Math.max(flow()==='d'?answered():0,Array.from(name).length)));
+ /* the button's words change with every letter: its width goes there as one short motion */
+ var w0=go.offsetWidth;go.classList.add('meas');go.style.width='';go.textContent=V.call+name;var w1=go.offsetWidth;   /* measured with the width's motion off (a width in motion reads as where it started); its fade goes on */
+ if(w0&&w0!==w1&&(go.classList.contains('on')||+getComputedStyle(go).opacity>.05)&&!CALM){go.style.width=w0+'px';void go.offsetWidth;go.classList.remove('meas');go.style.width=w1+'px';}
+ else{go.style.width='';void go.offsetWidth;go.classList.remove('meas');}
+ go.classList.toggle('on',!!name&&!taken);go.disabled=!name||taken;go.tabIndex=name&&!taken?0:-1;
+ hintFor(hint,name,j);hint.classList.toggle('on',!name||taken);hint.classList.toggle('warn',taken);
+ place();
+}
+async function forge(){
+ var inp=$('w8-in');if(!inp||BUSY)return;
+ var name=tidyName(inp.value);
+ if(!name||!judge(name).ok){inp.focus();return;}
+ BUSY=true;var my=++TURN,chars=Array.from(name);
+ A.name=name;EDITS++;store();
+ /* the box gives way to the same letters, in the same place. Then the page's own gesture (its end line selects its last word in red,
+    letter by letter): the name is selected in red at the mark's own height, so mark and name are one red block for a breath; the red
+    lets go, and what stays is ink with its thorns grown, an x turned into the red x, the mark whole. */
+ inp.blur();
+ var w=$('w8-w');
+ w.innerHTML='<i class="w8-b"><span class="w8-sel" id="w8-sel"></span></i>'+wordHTML(name);w.style.setProperty('--n',chars.length);
+ lk.className='w8-lk forging';spikes(5);
+ scr.classList.add('out');place();
+ if(!CALM){
+  var L8=all('.w8-l',w),sel=$('w8-sel'),D=Math.max(60,Math.min(110,560/L8.length));
+  await wait(200);
+  for(var i=0;i<L8.length&&my===TURN;i++){
+   L8[i].classList.add('sel');
+   sel.style.width=(L8[i].offsetLeft+L8[i].offsetWidth-L8[0].offsetLeft)+'px';
+   await wait(D);
+  }
+  await wait(340);
+  if(my===TURN){lk.classList.add('set');L8.forEach(function(l){l.classList.remove('sel');});await wait(900);}
+ }
+ if(my!==TURN){lk.className='w8-lk forged';return;}
+ var gone=$('w8-sel');if(gone)gone.parentNode.remove();
+ lk.className='w8-lk forged alive';place();
+ if(LIST)saveAll().then(function(){if(SCR==='done')paintFine();});
+ BUSY=false;scr.innerHTML='';
+ next();
+}
+
+/* --- the email, asked by their own one (flow c, when the button opened with nothing typed) --- */
+BUILD.email=function(){
+ var L=T[S.l],V=W[S.l];
+ scr.innerHTML='<div class="w8-blk"><h2 class="w8-q" id="w8-eq"></h2><form class="w8-mail" id="w8-mail" novalidate><input type="email" autocomplete="email" inputmode="email" enterkeyhint="send"><button type="submit"></button></form><p class="w8-say" id="w8-say" role="status"></p></div>';
+ $('w8-eq').textContent=A.name?V.emailQ[0]+A.name+V.emailQ[1]:V.emailQ0;
+ var f=$('w8-mail'),inp=f.querySelector('input'),btn=f.querySelector('button'),say=$('w8-say');
+ inp.placeholder=L.email;inp.setAttribute('aria-label',L.email);btn.textContent=L.join;
+ if(FENCED)say.textContent=L.preview;
+ f.onsubmit=function(ev){
+  ev.preventDefault();if(BUSY)return;
+  var e=inp.value.trim();
+  if(!MAILRE.test(e)){say.textContent=L.bad;say.className='w8-say err';inp.focus();return;}
+  BUSY=true;A.email=e;btn.disabled=true;btn.textContent=L.saving+'…';say.textContent='';say.className='w8-say';
+  var my=TURN;
+  /* one row carries the email and the name together; it counts as saved only once the request resolved */
+  var n=EDITS;
+  post(false).then(function(){LIST=true;takeNumber();if(SENT<n){SENT=n;SAVED=Math.max(SAVED,n);}store();drawJoin();BUSY=false;if(my===TURN)next();},
+   function(err){console.error('waitlist: email not saved',err);A.email='';BUSY=false;btn.disabled=false;btn.textContent=L.join;say.textContent=L.fail;say.className='w8-say err';});
+ };
+ setTimeout(function(){if(SCR==='email'&&OPEN)inp.focus({preventScroll:true});},CALM?0:420);
+};
+
+/* --- the questions, written letter by letter as on the live page (the form he liked), one calm screen each.
+   Every part of a question holds its room from the first frame and shows in place once the question is written; what a
+   tap brings (the amount box) takes the tapped thing's own place; answered, the rest fades where it stands and the
+   reply is written where the question was. «Skip» is always there. Nothing is ever pushed. --- */
+var QKEYS=['ai','pay','job','hand'],RUN=0,HELLO=false,SEEN={},DRAFTS={job:'',amt:''};
+function keysNow(){return QKEYS.filter(function(k){return !(k==='pay'&&A.ai.indexOf('none')>=0);});}
+/* how much it knows: one spike of the mark per answer (the name brings the last) */
+function answered(){return (A.ai.length?1:0)+(A.pay&&A.ai.indexOf('none')<0?1:0)+(A.job||A.jobText?1:0)+(A.pain?1:0);}
+/* a line written letter by letter: the rest is in the page already, unseen, so the line never grows or re-breaks as it is written */
+function type(el,text,cps){
  var run=++RUN;el.textContent='';
- var caret=document.createElement('span');caret.className='wl-caret';
+ var a=document.createElement('span'),b=document.createElement('span'),caret=document.createElement('span');
+ b.className='w9-un';caret.className='w9-caret';b.textContent=text;el.appendChild(a);el.appendChild(caret);el.appendChild(b);
  return new Promise(function(done){
-  /* each piece holds two parts: what is written, and the rest, unseen but laid out, so the line never grows as it is written */
-  var nodes=pieces.map(function(p){var n=document.createElement(p.q?'q':'span');n._t=p.q||p;
-   n._a=document.createElement('span');n._b=document.createElement('span');n._b.className='wl-un';n._b.textContent=n._t;
-   n.appendChild(n._a);n.appendChild(n._b);el.appendChild(n);return n;});
-  if(nodes[0])nodes[0].insertBefore(caret,nodes[0]._b);
-  var i=0,k=0,fast=CALM;
+  var k=0,fast=CALM;
   function skip(){fast=true;}
   el.addEventListener('click',skip);
   (function tick(){
    if(run!==RUN){done(false);return;}
-   if(fast||i>=nodes.length){nodes.forEach(function(n){n.textContent=n._t;});caret.remove();el.removeEventListener('click',skip);done(true);return;}
-   var n=nodes[i];k+=1;n._a.textContent=n._t.slice(0,k);n._b.textContent=n._t.slice(k);n.insertBefore(caret,n._b);
-   var ch=n._t[k-1]||'';
-   if(k>=n._t.length){i++;k=0;}
-   setTimeout(tick,(/[.,:?]/.test(ch)?5:1)*1000/cps);
+   if(fast||k>=text.length){a.textContent=text;b.textContent='';caret.remove();el.removeEventListener('click',skip);done(true);return;}
+   k++;a.textContent=text.slice(0,k);b.textContent=text.slice(k);
+   setTimeout(tick,(/[.,:?]/.test(text[k-1])?4:1)*1000/cps);
   })();
  });
 }
-async function openTalk(){
- var my=++TURN;
- TALK=true;document.body.classList.add('wl-locked');talk.classList.add('open');
- if(STEP===0&&!$('wl-log').children.length){
-  addLog(A.email);
-  var qa=$('wl-qa');qa.className='wl-qa';talk.classList.remove('fin');qa.innerHTML='<p class="wl-q"></p>';
-  if(!(await type(qa.firstChild,[T[S.l].hello],34)))return;
-  await wait(700);
-  if(my===TURN)ask(0);
- }else ask(STEP,true);
+/* each line (the hello, the question, the reply) is its own element in the same place: the old one fades, the new one is written */
+function freshLine(h2){var n=document.createElement('span');n.className='w9-qt';h2.textContent='';h2.appendChild(n);return n;}
+function lineBox(ph,label,max){
+ var ln=document.createElement('div');ln.className='w9-line';
+ ln.innerHTML='<input type="text" autocomplete="off" enterkeyhint="send"><button type="button" disabled aria-label="OK">&rarr;</button>';
+ var inp=ln.firstChild,ok=ln.lastChild;inp.maxLength=max;inp.placeholder=ph;inp.setAttribute('aria-label',label);
+ inp.addEventListener('input',function(){ok.disabled=!inp.value.trim();});
+ inp.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();ok.click();}};
+ return {ln:ln,inp:inp,ok:ok,val:function(){return inp.value.replace(/\s+/g,' ').trim();}};
 }
-function closeTalk(){
- TURN++;RUN++;TALK=false;document.body.classList.remove('wl-locked');talk.classList.remove('open');
- saveAll().then(function(ok){if(!ok&&!TALK)drawJoin();});
+BUILD.tq=function(){
+ var L=T[S.l],V=W[S.l],keys=keysNow();
+ if(QI>=keys.length)QI=keys.length-1;
+ var key=keys[QI],my=TURN,again=!!SEEN[key],focusEl=null;
+ if(!A.name){$('w8-w').innerHTML='';lk.className='w8-lk';}
+ scr.innerHTML='<div class="w9-tq" data-k="'+key+'"><p class="w9-n"></p><h2 class="w9-q"></h2><p class="w9-h"></p><div class="w9-ctl"></div><div class="w9-foot"><button type="button" class="w9-skip"></button><button type="button" class="w9-next" tabindex="-1"></button></div></div>';
+ var box=scr.firstChild,h2=box.children[1],ctl=box.children[3],sk=box.querySelector('.w9-skip'),nx=box.querySelector('.w9-next');
+ box.children[0].textContent=(QI+1)+V.of+keys.length;
+ box.children[2].textContent=V.q[key][1];
+ sk.textContent=L.skip;nx.textContent=V.next+' →';
+ sk.onclick=function(){answer9(key,null);};
+ function pills(list,isOn,tap){
+  var pl=document.createElement('div');pl.className='w9-pills';
+  list.forEach(function(o){
+   var b=document.createElement('button');b.type='button';b.className='w9-pill'+(isOn(o[0])?' on':'')+(o[0]==='p200'?' wide':'');b.textContent=o[1];b.setAttribute('data-v',o[0]);
+   b.onclick=function(){if(!BUSY&&box.classList.contains('in'))tap(o,b,pl);};pl.appendChild(b);
+  });
+  ctl.appendChild(pl);return pl;
+ }
+ if(key==='ai'){
+  /* several taps: «Next» takes «Skip»'s place once one is picked (both hold the same room). «None yet» is one tap and moves on */
+  var pick=A.ai.filter(function(k){return k!=='none';});
+  var more=function(){nx.classList.toggle('on',pick.length>0);nx.tabIndex=pick.length?0:-1;sk.classList.toggle('off',pick.length>0);};
+  pills(V.o.ai,function(k){return pick.indexOf(k)>=0;},function(o,b,pl){
+   if(o[0]==='none'){all('.w9-pill',pl).forEach(function(x){x.classList.remove('on');});b.classList.add('on');answer9('ai',['none']);return;}
+   var i=pick.indexOf(o[0]);if(i>=0)pick.splice(i,1);else pick.push(o[0]);
+   b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0?'true':'false');more();
+  });
+  nx.onclick=function(){if(pick.length)answer9('ai',V.o.ai.map(function(o){return o[0];}).filter(function(k){return pick.indexOf(k)>=0;}));};
+  more();
+ }else if(key==='pay'){
+  pills(V.o.pay,function(k){return A.pay===k;},function(o,b){
+   if(o[0]!=='p200'){b.classList.add('on');answer9('pay',o[0]);return;}
+   /* «$200 or more»: the pill becomes a small box for the amount, in its own place and size: nothing else moves */
+   var bx=document.createElement('span');bx.className='w9-pill wide w9-amt on';bx.style.width=b.offsetWidth+'px';
+   bx.innerHTML='<i>$</i><input type="text" inputmode="numeric" maxlength="5" autocomplete="off" enterkeyhint="done"><i class="w9-per"></i><button type="button" aria-label="OK">&rarr;</button>';
+   var inp=bx.querySelector('input'),ok=bx.querySelector('button');
+   bx.querySelector('.w9-per').textContent=V.amt;inp.placeholder='200';inp.setAttribute('aria-label',o[1]);inp.value=DRAFTS.amt;
+   inp.oninput=function(){inp.value=inp.value.replace(/\D/g,'').slice(0,5);DRAFTS.amt=inp.value;};
+   inp.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();ok.click();}};
+   ok.onclick=function(){if(BUSY)return;A.amt=inp.value;answer9('pay','p200');};
+   b.replaceWith(bx);inp.focus({preventScroll:true});
+  });
+ }else if(key==='job'){
+  pills(V.o.job,function(k){return A.job===k;},function(o,b){b.classList.add('on');answer9('job',o[0]);});
+  var j=lineBox(V.jobPh,V.q.job[0],80);
+  j.inp.addEventListener('input',function(){DRAFTS.job=j.inp.value;});
+  j.ok.onclick=function(){var v=j.val();if(v&&!BUSY){A.jobText=v;A.job='';answer9('job','text');}};
+  if(A.jobText||DRAFTS.job){j.inp.value=A.jobText||DRAFTS.job;j.ok.disabled=!j.val();}
+  ctl.appendChild(j.ln);
+ }else{
+  var h=lineBox(V.handPh,V.q.hand[0],300);
+  h.inp.addEventListener('input',function(){DRAFT=h.inp.value;});
+  h.ok.onclick=function(){var v=h.val();if(v&&!BUSY)answer9('hand',v);};
+  if(A.pain||DRAFT){h.inp.value=A.pain||DRAFT;h.ok.disabled=!h.val();}
+  ctl.appendChild(h.ln);focusEl=h.inp;
+ }
+ spikes(answered());
+ (async function(){
+  var qt=freshLine(h2);
+  if(!HELLO&&flow()==='d'){
+   /* as on the live page: first it says the email is in, then it asks */
+   HELLO=true;
+   if(!(await type(qt,L.hello,44))||my!==TURN)return;
+   await wait(560);if(my!==TURN)return;
+   qt.classList.add('off');await wait(170);if(my!==TURN)return;
+   qt=freshLine(h2);
+  }
+  SEEN[key]=1;
+  if(!(await type(qt,V.q[key][0],again?400:48))||my!==TURN)return;
+  box.classList.add('in');
+  if(focusEl&&st.clientWidth>=600)setTimeout(function(){if(my===TURN&&SCR==='tq')focusEl.focus({preventScroll:true});},CALM?0:320);
+ })();
+};
+async function answer9(key,val){
+ if(BUSY||SCR!=='tq')return;
+ BUSY=true;var my=TURN,V=W[S.l],box=scr.firstChild,h2=box.children[1],say='';
+ if(key==='ai'){A.ai=val||[];if(val&&val[0]==='none'){A.pay='';A.amt='';}
+  say=!val?'':val.indexOf('claude')>=0?V.r.claude:val[0]==='none'?V.r.aiNone:V.r.kept;}
+ else if(key==='pay'){A.pay=val||'';if(val!=='p200')A.amt='';say=!val?'':val==='p200'&&A.amt?V.r.p200n[0]+A.amt+V.r.p200n[1]:V.r[val];}
+ else if(key==='job'){if(!val){A.job=A.jobText='';}else if(val!=='text'){A.job=val;A.jobText='';}say=val?V.r.job:'';}
+ else{A.pain=val||'';say=val?V.r.hand:'';}
+ if(val){EDITS++;spikes(answered());}   /* it took that in: one more spike of the mark */
+ box.classList.add('said');
+ if(say){
+  await wait(200);if(my!==TURN)return;
+  if(h2.firstChild)h2.firstChild.classList.add('off');
+  await wait(170);if(my!==TURN)return;
+  if(!(await type(freshLine(h2),say,52))||my!==TURN)return;
+  await wait(420);if(my!==TURN)return;
+ }else{await wait(120);if(my!==TURN)return;}
+ var keys=keysNow();QI=keys.indexOf(key)+1;
+ if(QI<keys.length)go('tq');
+ else{TAUGHT=true;QI=0;saveAll();if(!A.name&&!SKIPNAME)go('name');else go('done');}
+}
+
+/* --- which names are let in: anyone's own name; not Roxas, not an assistant's or a company's, not an insult --- */
+function nameKey(s){s=String(s||'').toLowerCase();if(s.normalize)s=s.normalize('NFD').replace(/[̀-ͯ]/g,'');return s.replace(/[^a-z0-9]/g,'');}
+var BRANDS=/^(siri|alexa|cortana|bixby|claude|chatgpt|gpt|gemini|copilot|grok|llama|perplexity|cursor|codex|google|apple|openai|anthropic|microsoft|meta|amazon|tesla|nvidia|samsung)$/;
+var RUDE=/(fuck|shit|bitch|cunt|nigg|puta|mierda|pendej)/;
+function judge(name){
+ var k=nameKey(name);
+ if(!k)return {ok:false,why:''};
+ if(k==='roxas')return {ok:false,why:'roxas'};
+ if(BRANDS.test(k))return {ok:false,why:'brand'};
+ if(RUDE.test(k))return {ok:false,why:'rude'};
+ return {ok:true,why:''};
+}
+function hintFor(hint,name,j){
+ var V=W[S.l];
+ hint.textContent=j.why==='roxas'?V.taken:j.why==='brand'?name+V.brand:j.why==='rude'?V.rude:V.hint;
+}
+/* the fourth part's name (top bar and above the proof week) */
+function p4Words(){return W[lang()].p4;}
+window.__p4=p4Words;
+function p4Paint(){var t=p4Words();all('.p4-t').forEach(function(e){e.textContent=t;});}
+/* --- the end: their lockup, one line, the film's own line to pass on --- */
+function film(){var V=W[S.l];return V.film[0]+A.name+V.film[1];}
+function shareLink(){return 'https://heyroxas.com/?s=r-'+MYTAG+(S.l==='ES'?'&l=es':'');}
+BUILD.done=function(){
+ var L=T[S.l],V=W[S.l],n=A.name;
+ if(!n){$('w8-w').innerHTML='';lk.className='w8-lk forged alive bare';spikes(5);}
+ scr.innerHTML='<div class="w8-blk w8-end"><h2 class="w8-t1"></h2><p class="w8-t2"></p><p class="w8-re"></p><div class="w8-share"><p class="w8-film"></p><div class="w8-shb"><button type="button" class="w8-cp"></button><a class="w8-px" target="_blank" rel="noopener"></a></div></div><div class="w8-acts"><button type="button" class="w8-go on w8-see"></button><button type="button" class="w8-skip w8-teach"></button></div><p class="w8-fine" id="w8-fine" role="status"></p></div>';
+ var e=scr.firstChild;
+ if(ENDNO<0)ENDNO=NO;
+ e.querySelector('.w8-t1').textContent=n?n+V.on:V.noName;
+ /* the small line breaks between its parts, never inside one (only a long email may break) */
+ var nb=function(s){return '<span class="w9-nb">'+esc(s)+'</span>';};
+ e.querySelector('.w8-t2').innerHTML=(ENDNO?nb(V.no+ENDNO)+' \u00b7 '+nb(V.pend):nb(V.Pend))+' \u00b7 '+nb(V.write.replace(/ $/,''))+' '+esc(A.email)+'.';
+ /* one sentence back, only when they said what they keep repeating: what their one would take first (the live page's own words) */
+ var re=e.querySelector('.w8-re'),pain=A.pain?tidy(A.pain):'';
+ re.remove();
+ var sh=e.querySelector('.w8-share'),cp=e.querySelector('.w8-cp'),px=e.querySelector('.w8-px');
+ var line=n?film():L.share,link=shareLink();
+ e.querySelector('.w8-film').textContent=line;
+ cp.textContent=L.copy;
+ cp.onclick=function(){
+  var text=(n?line+' ':'')+link,ok=function(){cp.textContent=L.copied;setTimeout(function(){cp.textContent=L.copy;},1600);},hand=function(){cp.textContent=link;};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,hand);else hand();
+ };
+ if(n){px.textContent=V.post;px.href='https://x.com/intent/post?text='+encodeURIComponent(line)+'&url='+encodeURIComponent(link);}else px.remove();
+ var see=e.querySelector('.w8-see'),teach=e.querySelector('.w8-teach');
+ see.textContent=V.see[0]+(n||'Roxas')+V.see[1];see.onclick=close8;
+ if(flow()==='c'&&!TAUGHT){teach.textContent=n?V.teach[0]+n+V.teach[1]:V.teach[0].trim()+V.teach[1];teach.onclick=function(){QI=0;go('tq');};}
+ else teach.remove();
+ SHOWN=true;paintFine();
+ saveAll().then(function(){if(SCR==='done')paintFine();});
+};
+function paintFine(){
+ var L=T[S.l],V=W[S.l],f=$('w8-fine');if(!f)return;
+ f.textContent='';f.className='w8-fine';
+ if(LOST){f.className='w8-fine err';f.textContent=L.saveFail+' ';var b=document.createElement('button');b.type='button';b.className='wl-lnk';b.textContent=L.retry;b.onclick=function(){b.disabled=true;saveAll().then(paintFine);};f.appendChild(b);}
+ else if(EDITS>SAVED)f.textContent=V.saving;
+ else if(FENCED)f.textContent=L.preview;
+}
+
+/* ---------- a person who comes back; a clean start; the page's language ---------- */
+function startOver(){forget();reset();}
+function reset(){
+ TURN++;OPEN=false;BUSY=false;document.body.classList.remove('wl-locked');ov.classList.remove('open');
+ A.email=A.pay=A.amt=A.pain=A.way=A.name=A.job=A.jobText='';A.ai=[];HELLO=false;SEEN={};DRAFTS={job:'',amt:''};RUN++;NO=0;ENDNO=-1;NOGEN++;ASKED=false;LIST=BACK=SKIPNAME=TAUGHT=SHOWN=LOST=false;QI=0;EDITS=SENT=SAVED=0;GOING=Promise.resolve(true);MSG='';DRAFT=DRAFTNAME='';SCR='';
+ scr.innerHTML='';$('w8-w').innerHTML='';lk.className='w8-lk';spikes(0);
+ BOXES.forEach(function(x){var i=x.f.querySelector('input');if(i)i.value='';});
  drawJoin();
 }
-function retalk(){if(TALK)ask(STEP,true);}
-$('wl-x').onclick=closeTalk;
-addEventListener('keydown',function(ev){if(ev.key==='Escape'&&TALK)closeTalk();});
-function addLog(text,later){
- var ul=$('wl-log'),lg=ul.lastElementChild;if(later&&lg&&lg.className==='later')return;
- var was=all('li',ul).map(function(n){return [n,n.getBoundingClientRect()];});
- var li=document.createElement('li');li.textContent=text;if(later)li.className='later';ul.appendChild(li);
- if(CALM||!li.animate)return;
- /* the answers already there make room in one motion (never a jump); the new one fades in where it stays */
- was.forEach(function(w){var r=w[0].getBoundingClientRect(),dx=w[1].left-r.left,dy=w[1].top-r.top;
-  if(Math.abs(dx)>.5||Math.abs(dy)>.5)w[0].animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});});
- li.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease'});
-}
-/* what is on screen fades where it stands, then the next thing is written in the same place: nothing is pushed */
-function swapQa(html,my,now){
- var qa=$('wl-qa');
- function put(){qa.className='wl-qa';qa.innerHTML=html;return true;}
- if(now||CALM||!qa.firstChild)return Promise.resolve(put());
- qa.classList.add('off');
- return wait(180).then(function(){return my===TURN&&put();});
-}
-async function ask(i,again){
- var my=++TURN;STEP=i;BUSY=false;
- if(i>=KEYS.length){finish();return;}
- var L=T[S.l],key=KEYS[i],qa=$('wl-qa');
- if(!(await swapQa('<p class="wl-q"></p><p class="wl-hint"></p>',my,again)))return;
- var qel=qa.children[0],hint=qa.children[1],inp=null;
- hint.textContent=L.q[key][1];
- if(key==='pain'){
-  var ln=document.createElement('div');ln.className='wl-line';
-  ln.innerHTML='<textarea rows="1" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><button type="button" disabled aria-label="OK">&rarr;</button>';
-  var ok=ln.querySelector('button');inp=ln.querySelector('textarea');
-  inp.placeholder=L.painPh;inp.setAttribute('aria-label',L.q.pain[0]);
-  /* the box grows with what is written, as one short motion (styles: height .24s): what is under it is never thrown down a line */
-  inp.oninput=function(){DRAFT=inp.value;ok.disabled=!inp.value.trim();
-   var was=inp.style.height;inp.style.transition='none';inp.style.height='auto';var h=inp.scrollHeight+'px';
-   inp.style.height=was;void inp.offsetHeight;inp.style.transition='';inp.style.height=h;};
-  inp.onkeydown=function(ev){if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();ok.click();}};
-  ok.onclick=function(){var v=inp.value.replace(/\s+/g,' ').trim();if(v)answer(i,v,v);};
-  qa.appendChild(ln);inp.style.height=inp.scrollHeight+'px';if(DRAFT){inp.value=DRAFT;inp.oninput();}
- }else{
-  var box=document.createElement('div');box.className='wl-opts';
-  L.o[key].forEach(function(o){
-   var b=document.createElement('button');b.type='button';b.className='wl-opt';b.dataset.v=o[0];
-   b.textContent=o[1];
-   b.onclick=function(){if(BUSY)return;b.classList.add('pick');box.classList.add('done');answer(i,o[0],o[1]);};
-   box.appendChild(b);
-  });
-  qa.appendChild(box);
- }
- var sk=document.createElement('button');sk.type='button';sk.className='wl-skip';sk.textContent=L.skip;
- sk.onclick=function(){answer(i,'','');};
- qa.appendChild(sk);
- /* the hint, the options or the box and «Skip» hold their room already (styles: unseen until .in); the question is written, then they show in place */
- if(!(await type(qel,[L.q[key][0]],again?400:30))||my!==TURN)return;
- qa.classList.add('in');
- if(inp)setTimeout(function(){if(my===TURN)inp.focus({preventScroll:true});},CALM?0:350);
-}
-async function answer(i,val,label){
- if(BUSY||STEP!==i)return;
- var my=++TURN,L=T[S.l],key=KEYS[i];BUSY=true;STEP=i+1;
- A[key]=val;
- if(val){EDITS++;addLog(label);}
- else addLog(L.later,true);
- var qa=$('wl-qa');
- qa.classList.add('said');   /* the hint, «Skip», the box and the options not picked fade where they stand (styles); none is taken out, so nothing moves */
- await wait(val&&key!=='pain'?420:120);
- if(my!==TURN)return;
- if(!(await swapQa('<p class="wl-q"></p>',my)))return;
- if(!(await type(qa.firstChild,[val?L.r[key==='pain'?'pain':val]:L.r.skip],34)))return;
- await wait(760);
- if(my===TURN)ask(i+1);
-}
-async function finish(){
- var my=TURN,L=T[S.l],qa=$('wl-qa'),lg=$('wl-log');ENDED=true;
- var saved=saveAll();
- if(!CALM&&lg.firstChild){lg.classList.add('off');qa.classList.add('off');await wait(180);if(my!==TURN){lg.classList.remove('off');return;}}
- lg.innerHTML='';lg.classList.remove('off');
- talk.classList.add('fin');qa.className='wl-qa';
- qa.innerHTML='<div class="wl-reply"></div>';
- var parts=compose(S.l,A),typed=true;
- for(var n=0;n<parts.length&&typed;n++){
-  var para=document.createElement('p');qa.firstChild.appendChild(para);
-  typed=await type(para,parts[n],70);
-  if(typed&&n<parts.length-1)await wait(380);
- }
- var ok=await saved;
- if(!typed||my!==TURN)return;
- var af=document.createElement('div');af.className='wl-after';
- function paint(ok){
-  af.innerHTML='';
-  var p=document.createElement('p');
-  if(ok)p.textContent=FENCED?L.preview:L.done+A.email+'.';
-  else{p.className='err';p.textContent=L.saveFail;}
-  af.appendChild(p);
-  if(ok){
-   var sh=document.createElement('div');sh.className='wl-share';
-   var st=document.createElement('p');st.textContent=L.share;sh.appendChild(st);
-   var sl=document.createElement('div');sl.className='wl-shl';
-   var lk=document.createElement('input');lk.readOnly=true;lk.value='https://heyroxas.com/?s=r-'+MYTAG+(S.l==='ES'?'&l=es':'');lk.setAttribute('aria-label',L.share);lk.onfocus=function(){lk.select();};
-   var cb=document.createElement('button');cb.type='button';cb.textContent=L.copy;
-   cb.onclick=function(){
-    var okc=function(){cb.textContent=L.copied;setTimeout(function(){cb.textContent=L.copy;},1600);},hand=function(){lk.focus();lk.select();};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lk.value).then(okc,hand);else hand();
-   };
-   sl.appendChild(lk);sl.appendChild(cb);sh.appendChild(sl);af.appendChild(sh);
-  }
-  var b=document.createElement('button');b.type='button';
-  if(ok){b.textContent=L.back;b.onclick=closeTalk;}
-  else{b.textContent=L.retry;b.onclick=function(){b.disabled=true;saveAll().then(paint);};}
-  af.appendChild(b);
- }
- paint(ok);qa.appendChild(af);SHOWN=true;
- if(!CALM&&af.animate)af.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease'});
-}
-window.__wl={A:A,row:function(f){return row(f).toString();}};   /* for the tests only: reads, never sends */
+function comeBack(){var o=stored();if(!o||!o.on)return false;A.name=tidyName(o.n);NO=numberOf(o.no);LIST=true;BACK=true;SHOWN=true;TAUGHT=true;drawJoin();return true;}
+
+new MutationObserver(function(){
+ var l=lang();if(l===S.l)return;
+ S.l=l;p4Paint();drawJoin();$('w8-cl').textContent=T[S.l].close;
+ if(OPEN&&SCR&&!BUSY){var i=$('w8-in');if(i)DRAFTNAME=i.value;go(SCR,true);}
+}).observe(root,{attributes:true,attributeFilter:['lang']});
+p4Paint();
+if(!comeBack())drawJoin();
+window.__wl9=window.__wl8={A:A,sent:SENTLOG,row:function(f){return row(f).toString();},lockup:lockupHTML,state:function(){return {open:OPEN,screen:SCR,listed:LIST,back:BACK,flow:flow(),way:nameMode(),no:NO,qi:QI,answered:answered(),taught:TAUGHT,busy:BUSY,edits:EDITS,saved:SAVED,lost:LOST};}};   /* for the tests: reads, never sends */
 })();
 </script>
 </body>
