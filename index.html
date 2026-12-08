@@ -797,15 +797,18 @@ function twoSize(avail){var S=40,wmax=0;hl.style.fontSize=S+'px';
 /* a phone browser shows more page when its bars hide: the stage grows to it once and stays; the scenes keep their geometry */
 function cover(){if(!G.m)return;var ih=window.innerHeight||0;if(ih>stage.offsetHeight+1)stage.style.height=ih+'px';
   G.ext=Math.max(0,(stage.offsetHeight-G.vh)/G.k);track.style.height=Math.round(stage.offsetHeight+G.vh*SCR*PMAX)+'px'}
+/* which composition (7 Dec 2026, «landing doesnt work on weird shapes»): the phone one under 1008 of width (it was 760: from 760
+   to 1008 the wide one came out at a third of its size). The phone one is fitted by the height too, a few lines down */
+function phone(){return root.clientWidth<1008}
 function geom(force){
-  var vw=root.clientWidth,m=vw<760,sv=document.getElementById('svh'),vh=m?(sv.clientHeight||stage.clientHeight):stage.clientHeight,k,W,H;
+  var vw=root.clientWidth,m=phone(),sv=document.getElementById('svh'),vh=m?(sv.clientHeight||stage.clientHeight):stage.clientHeight,k,W,H;
   /* on a phone a bar that hides, or the keyboard, changes nothing here: same width and same small height, same page */
   if(!force&&m&&G.m&&G.vw0===vw&&G.vh===vh){cover();return}
   if(!m)stage.style.height='';
   root.classList.toggle('m',m);
-  if(m){W=480;k=vw/W;H=vh/k;
+  if(m){W=480;k=vw/W;if(vh/k<760){k=vh/760;W=vw/k}H=vh/k;
     G={m:1,M:16,pad:20,cw:448,rowY0:130,rowH:40,logH:42,mk:18,tmw:60,fs:16,fsS:12,ft:24,tl:32,ttlY:48,metaY:20,dcGap:12,cellH:16,chY:134,mkS:.62,hlCap:58,optH:44,fq:19,dcp:'16px 16px 14px',og:12,liH:30};
-    G.cx=16;G.cy=346;
+    G.M=(W-448)/2;G.cx=G.M;G.cy=346;
     /* under 930 of height (every iPhone browser with its bars) the headline takes two lines; what is still missing comes off the rows */
     var two=H<930;root.classList.toggle('m2',two);
     if(two){G.two=1;G.hs2=twoSize(W-2*G.M);G.cy=84+Math.ceil(G.hs2*2.43)+16;
@@ -1136,7 +1139,7 @@ function pfPaint(){
 }
 /* the dots sit on whole pixels: ten to a row (six on a phone), as large as a day's column allows */
 function pfGeom(){
-  var w=$('.stub .wrap').clientWidth,m=root.clientWidth<760,n=m?6:10,pp=Math.max(3,Math.floor(w/8*(m?.88:.84)/n));
+  var w=$('.stub .wrap').clientWidth,m=phone(),n=m?6:10,pp=Math.max(3,Math.floor(w/8*(m?.88:.84)/n));
   PF.b.style.setProperty('--n',n);PF.b.style.setProperty('--pp',pp+'px');
   if(n!==PG.n){PG.n=n;pfPaint()}
 }
