@@ -787,9 +787,9 @@ var target=0,p=-1,last=0,zone=0,past=false;
 function readScroll(){
   var raw=(window.scrollY||0)/(G.vh*SCR),s=Math.max(0,Math.min(PMAX,raw));past=raw>=PMAX;
   if(reduce){target=s<.55?0:s<2.25?1.9:PMAX;return}
-  if(!G.m){target=s;return}
-  /* a phone: a finger rests anywhere, so no transition is tied to it. Three screens (morning, night, it asks less);
-     each lands whole, the change between two plays on the clock, and only the night's list follows the scroll */
+  /* a finger or a wheel rests anywhere, so no transition is tied to it. Three screens (morning, night, it asks less);
+     each lands whole, the change between two plays on the clock, and only the night's list follows the scroll.
+     On a wide window too since 7 Dec (his picture: a wheel resting between two screens left the third card half-drawn) */
   zone=zone<1?(s>=2.12?2:s>=.22?1:0):zone<2?(s>=2.12?2:s<.12?0:1):(s<2.02?(s<.12?0:1):2);
   target=zone<1?0:zone<2?.82+(Math.max(.22,Math.min(2.12,s))-.22)/1.9*1.2:PMAX;
 }
@@ -798,12 +798,12 @@ function frame(now){
   var first=p<0;
   if(first){p=target;moved=true}
   else if(p!==target){var a=reduce?1:1-Math.exp(-dt/85),dp=(target-p)*a;
-    /* a phone: a change of screen takes about a second whatever the finger did; faster only once the stage is leaving */
-    if(G.m&&!reduce){var lim=Math.max(1.25,Math.abs(target-p)*2.4)*(past?3:1)*dt/1000;if(Math.abs(dp)>lim)dp=dp>0?lim:-lim}
+    /* a change of screen takes about a second whatever the finger or the wheel did; faster only once the stage is leaving */
+    if(!reduce){var lim=Math.max(1.25,Math.abs(target-p)*2.4)*(past?3:1)*dt/1000;if(Math.abs(dp)>lim)dp=dp>0?lim:-lim}
     p+=dp;if(Math.abs(target-p)<.0006)p=target;moved=true}
   var gh=gate(stT.hd,p,.80,.74,2.20,2.14),gc=gate(stT.cd,p,.36,.30,2.54,2.48);
-  /* a phone that jumps over the night (from the last screen to the first, or back) changes its words once, at the far side */
-  if(G.m&&!reduce&&zone!==1){if(zone<1){if(gh)gh=stT.hd;if(gc)gc=stT.cd}else{if(gh<2)gh=stT.hd;if(gc<2)gc=stT.cd}}
+  /* a jump over the night (from the last screen to the first, or back) changes its words once, at the far side */
+  if(!reduce&&zone!==1){if(zone<1){if(gh)gh=stT.hd;if(gc)gc=stT.cd}else{if(gh<2)gh=stT.hd;if(gc<2)gc=stT.cd}}
   stT.hd=gh;stT.cd=gc;
   if(first||reduce){if(rest3(H3,stT.hd))moved=true;if(rest3(C3,stT.cd))moved=true}
   else{if(step3(H3,stT.hd,dt,900,.5))moved=true;if(step3(C3,stT.cd,dt,520,.1))moved=true}
