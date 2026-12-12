@@ -63,6 +63,11 @@ html:not(.rdy) .canvas{opacity:0}
 .wl button{height:100%;padding:0 26px;border:0;border-radius:9px;background:#fff;color:#000;font-size:17px;font-weight:500;cursor:pointer;white-space:nowrap}
 .wl:focus-within{border-color:#fff}
 .note{position:absolute;left:0;top:calc(var(--subY) + 132px + var(--wlh));font-size:14px;color:rgba(255,255,255,.45);letter-spacing:.01em}
+/* the promise: in the ink of the headline's dark line (white in the layer blended by difference, as .dif and .hl .ln) */
+.sub .pm{color:#fff}
+/* this variant sets its two sentences one per line (balanced lines, no <br>) */
+.sub .v.bal>i{text-wrap:balance}
+.sub .v.bal .s2{display:inline-block}
 
 /* the instrument */
 .obj,.obj2,.base{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);transform:translate(var(--cx),var(--cy))}
@@ -166,6 +171,9 @@ html.m .rule,html.m .prog{top:62px}
 html.m .wm{top:20px;transform:scale(1.15)}
 html.m .idx{top:24px;font-size:13px}
 html.m .idx span,html.m .cap,html.m .hint,html.m .quote,html.m .sub,html.m .wl,html.m .note,html.m .foot,html.m .pre{display:none}
+/* the promise on the phone: one line between the headline and the card, in the sub's grey, at the top link's size (13) */
+.pml{display:none;position:absolute;left:var(--M);top:var(--pmY);height:28px;line-height:28px;font-size:13px;color:rgba(255,255,255,.62);letter-spacing:-.008em;white-space:nowrap}
+html.m:not(.sx) .pml{display:block}
 html.m .grid{background-size:25% 100%}
 html.m .hl{top:0}
 /* a short phone screen (a browser with its bars): the headline sets in two lines, so the card under it shows whole */
@@ -604,7 +612,7 @@ html[data-agents=big].m2 .hl .hv:nth-child(3) .ln:nth-child(2){margin-left:.06em
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Roxas">
 <meta name="twitter:image" content="https://heyroxas.com/og.png">
-</head>
+<style>#sub .s2{display:block}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="rx"><path d="M102.31,98.73L157.55,43.49L139.24,103.26Z" fill="currentColor"/><path d="M101.27,102.31L156.51,157.55L96.74,139.24Z" fill="currentColor"/><path d="M97.69,101.27L42.45,156.51L60.76,96.74Z" fill="currentColor"/><path d="M98.73,97.69L43.49,42.45L103.26,60.76Z" fill="currentColor"/></g>
@@ -625,13 +633,14 @@ html[data-agents=big].m2 .hl .hv:nth-child(3) .ln:nth-child(2){margin-left:.06em
     <div class="wm"><span class="lg rxw" title="Roxas"><svg class="rxw-i" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="46" fill="#d12e55"/><g fill="#fff" transform="translate(20.47 19.58) scale(0.8837)"><path d="M45.53,80.20L80.51,89.44L40.00,16.00Z"/><path d="M84.75,90.56L115.49,98.68L104.00,6.00Z"/><path d="M119.73,99.80L147.29,107.08L176.00,36.00Z"/><path d="M41.70,92.57L64.50,119.57L4.00,98.00Z"/><path d="M68.30,124.07L90.34,150.17L26.00,158.00Z"/><path d="M44.00,86.00L150.00,114.00L120.00,176.00ZM96.00,138.00L130.00,138.00L113.00,110.00Z" fill-rule="evenodd"/></g></svg><span class="rxw-w"><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M95,-470L95,-340L14,-505Z"/></svg></i>Ro<i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path fill="#d12e55" d="M354.39,-273.79L649.1,-568.5L551.38,-249.6ZM348.84,-254.66L643.55,40.05L324.65,-57.67ZM329.71,-260.21L35,34.5L132.72,-284.4ZM335.26,-279.34L40.55,-574.05L359.45,-476.33Z"/></svg></i><span class="rxw-x">x</span><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M508,-330L508,-210L584,-358Z"/></svg></i><span class="rxw-a">a</span><i class="rxw-t" aria-hidden="true"><svg viewBox="0 -800 1000 1000"><path d="M95,-430L175,-520L52,-558ZM451.5,-112L371.5,-22L494.5,16Z"/></svg></i>s</span></span></div>
     <nav class="idx" id="idx"><span><b>01</b>Morning</span><span><b>02</b>Night</span><span><b>03</b>It asks less</span><span class="p4"><b>04</b><em class="p4-t">One real week</em></span><a href="#end">Join the waitlist</a></nav>
     <div class="hint" id="hint"><i></i>Scroll: the night that did this</div>
+    <div class="pml" id="pml">Nothing is sent, spent or deleted without your tap.</div>
     <div class="left">
       <div class="hl" id="hl">
         <h1 class="hv"><span class="ln d"><i>Say your goal</i></span><span class="ln d"><i><span class="ac">once.</span></i></span><span class="ln"><i>Roxas moves it</i></span><span class="ln"><i>every day.</i></span></h1>
         <h2 class="hv"><span class="ln d"><i>You</i></span><span class="ln d"><i>dream it.</i></span><span class="ln"><i>Roxas</i></span><span class="ln"><i>makes it <span class="ac">real.</span></i></span></h2>
         <h2 class="hv"><span class="ln d"><i><span class="ag-b">Agents</span></i></span><span class="ln d"><i><span class="ag-b">don’t work.</span><span class="ag-s">Agents don’t work.</span></i></span><span class="ln"><i>Roxas</i></span><span class="ln"><i><span class="ac">does.</span></i></span></h2>
       </div>
-      <div class="sub sw" id="sub"><span class="v"><i>You wake up to work done, and one to three decisions. Each is a card. One tap.</i></span><span class="v"><i>While you sleep it works through its agents, puts your day in order and chooses what deserves your morning.</i></span><span class="v"><i>It learns how you decide and asks less over time. Day 1: nine questions. Day 12: two taps.</i></span></div>
+      <div class="sub sw" id="sub"><span class="v bal"><i><span class="pm">Nothing is sent, spent or deleted without your tap.</span> <span class="s2">You wake up to work done. Only the decisions are left.</span></i></span><span class="v"><i>While you sleep it works through its agents, puts your day in order and chooses what deserves your morning.</i></span><span class="v"><i>It learns how you decide and asks less over time.</i></span></div>
       <form class="wl" id="wl"><input type="email" placeholder="your email" aria-label="your email"><button type="submit">Join the waitlist</button></form>
       <p class="wl-tiny" id="wlt" role="status"></p>
       <div class="note" id="note">On the AI subscription you already pay for. On your own computer.</div>
@@ -697,7 +706,7 @@ html[data-agents=big].m2 .hl .hv:nth-child(3) .ln:nth-child(2){margin-left:.06em
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var root=document.documentElement,track=$('#track'),stage=$('#stage'),canvas=$('#canvas'),obj=$('#obj'),flood=$('#flood'),g2=$('#g2');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var SCR=.84,PMAX=3.14,NEED=600;   /* NEED: the height the morning card takes on a phone with all three options showing */
+var SCR=.84,PMAX=3.14,NEED=600,PML=28;   /* NEED: the height the morning card takes on a phone with all three options showing */
 var LANG='en',HRS=['01:10','02:14','02:30','03:40','04:05','04:25','05:40','05:52','06:30'],MIND=[1,0,1,0,1,0,1,0,0];
 var TX={en:{
  log:['Went over your whole day: 41 things said','Reply to client Marta, the way you write','Put them in order: 3 goals, 9 open steps','Northwind, possible client: demo Thu 10 AM','Learned: no discounts, you give a month.','Your designer’s invoice checked: $240','Chose the first card for your morning','Week 2 report: 4 trials, 1 paying','3 follow-ups sent to quiet leads'],
@@ -831,10 +840,10 @@ function geom(force){
         nd=760+Math.ceil(Math.floor(h0*Math.max(448,Math.min(640,W-64))/448)*2.43)-Math.ceil(h0*2.43)}}
     H=vh/k;
     G={m:1,M:16,pad:20,cw:448,rowY0:130,rowH:40,logH:42,mk:18,tmw:60,fs:16,fsS:12,ft:24,tl:32,ttlY:48,metaY:20,dcGap:12,cellH:16,chY:134,mkS:.62,hlCap:58,optH:44,fq:19,dcp:'16px 16px 14px',og:12,liH:30};
-    G.cw=sx?448:Math.max(448,Math.min(640,W-64));G.M=sx?Math.max(32,(W-1136)/2):(W-G.cw)/2;G.cx=sx?W-G.M-448:G.M;G.cy=346;
+    G.cw=sx?448:Math.max(448,Math.min(640,W-64));G.M=sx?Math.max(32,(W-1136)/2):(W-G.cw)/2;G.cx=sx?W-G.M-448:G.M;G.cy=346+PML;
     /* under 930 of height (every iPhone browser with its bars) the headline takes two lines; what is still missing comes off the rows */
     var two=!sx&&H<930;root.classList.toggle('m2',two);
-    if(two){G.two=1;G.hs2=Math.floor(twoSize(448)*G.cw/448);G.cy=84+Math.ceil(G.hs2*2.43)+16;
+    if(two){G.two=1;G.hs2=Math.floor(twoSize(448)*G.cw/448);G.cy=84+Math.ceil(G.hs2*2.43)+16+PML;
       var tq=Math.max(0,Math.min(1,(NEED-(H-G.cy-14))/82));
       G.rowH=40-8*tq;G.rowY0=130-16*tq;G.og=12-5*tq;G.optH=44-4*tq;G.dcGap=12-4*tq;G.logH=42-6*tq}
     G.ch=H-G.cy-14;if(two)G.ch=Math.max(G.ch,NEED-82);   /* too short a window: the card keeps its rows and runs off the bottom */
@@ -873,7 +882,7 @@ function geom(force){
   cs.setProperty('--subY',((S*4.4+(sx?22:28))/z)+'px');
   if(sx){var ww=Math.min(620,avail/z);cs.setProperty('--sxz',z);cs.setProperty('--fy',fy+'px');cs.setProperty('--wlw',ww+'px');cs.setProperty('--wlbw',Math.max(204,Math.min(236,ww-305))+'px')}
   else['--sxz','--fy','--wlw','--wlbw'].forEach(function(n){cs.removeProperty(n)});
-  G.vw0=vw;G.ext=m?Math.max(0,(stage.offsetHeight-vh)/k):0;
+  cs.setProperty('--pmY',((84+(G.two?2.2:4.4)*S+G.cy-PML)/2)+'px');G.vw0=vw;G.ext=m?Math.max(0,(stage.offsetHeight-vh)/k):0;
   track.style.height=Math.round((m?stage.offsetHeight:vh)+vh*SCR*PMAX)+'px';
   buildChart();placeDC();fitRows();
 }
@@ -1231,7 +1240,7 @@ EN:{
  beats:[['Say it <em>once</em>.','A thought, a voice note, a line in a chat. Roxas keeps it, in the right place. You never say it twice.','“I said it, and then it got lost.”'],
         ['It gets <em>done</em>.','Roxas does the work with its own agents and tells you when it is done. What cannot be undone waits for your yes.','“I spend my day carrying things from one AI tool to the next.”'],
         ['It <em class="s">dreams</em>.','At night Roxas goes over your whole day, puts it in order and learns how you work.','“I explain myself to it again every day.”'],
-        ['It wakes up <em>sharper</em>.','You wake up to work done, and one to three decisions. Every morning it knows you a little better.','“Every morning starts with finding where I left off.”']],
+        ['It wakes up <em>sharper</em>.','You wake up to work done. Only the decisions are left. Every morning it knows you a little better.','“Every morning starts with finding where I left off.”']],
  waysP:'“I am the memory of all my AI tools.”',
  team:'When two people on your team use it, Roxas becomes the team’s memory.',
  waysH:'Said once.<br>Done by <em>morning</em>.',waysL:'One line, said once. By morning two things are done, and one waits for your tap.',
