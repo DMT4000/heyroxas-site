@@ -1975,5 +1975,77 @@ if(!comeBack())drawJoin();
 window.__wl9=window.__wl8={A:A,sent:SENTLOG,row:function(f){return row(f).toString();},lockup:lockupHTML,state:function(){return {open:OPEN,screen:SCR,listed:LIST,back:BACK,flow:flow(),way:nameMode(),no:NO,qi:QI,answered:answered(),taught:TAUGHT,busy:BUSY,edits:EDITS,saved:SAVED,lost:LOST};}};   /* for the tests: reads, never sends */
 })();
 </script>
+<!-- the arrow (round 2 of 12 Dec, its drawing, place and timing): start -->
+<style>
+#qa{all:unset;box-sizing:content-box;position:fixed;z-index:40;left:50%;top:92.8vh;top:92.8svh;width:clamp(22px,2.2vw,40px);transform:translate(-50%,calc(-17px + var(--qdy,0px)));padding:17px 12px;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s .18s;-webkit-tap-highlight-color:transparent}
+#qa.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .9s ease}
+#qa svg{display:block;position:relative;width:100%;height:auto;overflow:visible;animation:qnod 2.9s infinite both}
+#qa:focus-visible{outline:1px solid #d12e55;outline-offset:-8px;border-radius:10px}
+html.m #qa{width:18px;--nod:5px;padding:9px 14px;transform:translate(-50%,calc(-9px + var(--qdy,0px)))}
+@keyframes qnod{0%,46%{transform:translateY(0);opacity:.62;animation-timing-function:cubic-bezier(.2,.7,.2,1)}62%,68%{transform:translateY(var(--nod,8px));opacity:1;animation-timing-function:cubic-bezier(.45,0,.4,1)}100%{transform:translateY(0);opacity:.62}}
+@media (prefers-reduced-motion:reduce){#qa svg{animation:none;opacity:.85}}
+</style>
+<script>
+(function(){
+var SCR=.84;   /* the landing's own number: one beat of the stage is .84 of its height */
+/* seconds of quiet before the arrow shows, by part: Morning, Night, It asks less, One real week, How it works (the end has none) */
+var DWELL=[4,3.5,5,6,6.5],AGAIN=.6,LEAST=2.5;
+var root=document.documentElement,stage=document.getElementById('stage'),svh=document.getElementById('svh');
+var pfb=document.getElementById('pfb'),stub=document.querySelector('section.stub'),end=document.getElementById('end');
+var ar=document.createElement('button');ar.id='qa';ar.type='button';ar.setAttribute('aria-label','Scroll down');
+ar.innerHTML='<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 1 14 13 27 1" fill="none" stroke="#d12e55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+document.body.appendChild(ar);
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var shown=false,tmr=0,se=0,rested={};
+function beat(){return (root.classList.contains('m')?(svh.clientHeight||stage.clientHeight):stage.clientHeight)*SCR}
+/* the part he is in: 0 Morning · 1 Night · 2 It asks less · 3 One real week · 4 How it works · 5 the end */
+function part(){var ih=window.innerHeight,y=window.scrollY||0;
+  if(end.getBoundingClientRect().top<ih*.72||y+ih>=root.scrollHeight-4)return 5;
+  if(stub.getBoundingClientRect().top<ih*.5)return 4;if(pfb.getBoundingClientRect().top<ih*.5)return 3;
+  var s=y/beat();return s>=2.12?2:s>=.22?1:0}
+function seen(e,memo){var o=1;for(var n=e;n&&n.nodeType===1;n=n.parentNode){var v=memo.get(n);if(v==null){var c=getComputedStyle(n);v=(c.display==='none'||c.visibility==='hidden')?0:+c.opacity;memo.set(n,v)}o*=v;if(o<.15)return false}return true}
+function hide(){clearTimeout(tmr);if(shown){shown=false;ar.classList.remove('on')}}
+/* never over words or a control: what lies at its height is measured; its own place, else the nearest free one straight below or above, never sideways; none: it stays away */
+function place(){
+  ar.style.setProperty('--qdy','0px');
+  var g=ar.firstChild.getBoundingClientRect(),o=ar.getBoundingClientRect(),iw=window.innerWidth,ih=window.innerHeight,cx=iw/2,cy=o.top+o.height/2,hw=g.width/2+10,nod=root.classList.contains('m')?5:8,up=g.height/2+5,dn=g.height/2+nod+5,B=[],C=[],memo=new Map(),lo=cy-150,hi=ih;
+  function add(r){if(r.width>1&&r.height>1&&r.bottom>lo&&r.top<hi&&r.right>0&&r.left<iw)B.push(r)}
+  [stage,pfb,stub,end].forEach(function(z){var zr=z.getBoundingClientRect();if(zr.bottom<lo||zr.top>hi)return;
+    [].forEach.call(z.querySelectorAll('button,input,a,[role=button],.opt'),function(e){if(seen(e,memo)){C.push(e.getBoundingClientRect());add(C[C.length-1])}});
+    var w=document.createTreeWalker(z,NodeFilter.SHOW_TEXT,null),nd,rg=document.createRange();
+    while((nd=w.nextNode())){if(!/\S/.test(nd.nodeValue))continue;var p=nd.parentNode,pr=p.getBoundingClientRect();if(pr.bottom<lo||pr.top>hi||!seen(p,memo))continue;rg.selectNodeContents(nd);[].forEach.call(rg.getClientRects(),add)}});
+  /* the week's chart is content too: never on its dots or its red line */
+  var M=[].map.call(pfb.querySelectorAll('.pfb-f,.pfb-cut'),function(e){var r=e.getBoundingClientRect();return{left:r.left,right:e.classList.contains('pfb-cut')?r.left+2:r.right,top:r.top,bottom:r.bottom}});
+  B=B.concat(M);
+  function ok(y){if(y+dn>ih-5)return false;for(var i=0;i<B.length;i++){var r=B[i];if(cx+hw>r.left&&cx-hw<r.right&&y+dn>r.top&&y-up<r.bottom)return false}return true}
+  /* up, never past a control: between a question and its options it would read as one of them */
+  function past(y){return C.some(function(r){return r.width>1&&cx+hw>r.left&&cx-hw<r.right&&r.top>=y&&r.top<ih})}
+  for(var d=0;d<=120;d+=2){var t=d<=80&&ok(cy+d)?d:d&&ok(cy-d)&&!past(cy-d)?-d:null;if(t!==null){ar.style.setProperty('--qdy',t+'px');spare(C,cy+t,o);return true}}
+  return false}
+/* its pressable margin ends where a control begins: a press on an option is the option's */
+function spare(C,y,o){var t=0,b=0,top=y-o.height/2,bot=y+o.height/2;C.forEach(function(r){if(r.left>=o.right||r.right<=o.left)return;
+    if(r.bottom<=y&&r.bottom>top)t=Math.max(t,r.bottom-top);if(r.top>=y&&r.top<bot)b=Math.max(b,bot-r.top)});
+  ar.style.clipPath=t||b?'inset('+t+'px 0 '+b+'px 0)':''}
+function show(){if(part()>4)return;if(document.body.classList.contains('wl-locked'))return arm();if(!place())return;rested[part()]=1;shown=true;ar.classList.add('on')}
+function arm(){clearTimeout(tmr);var p=part();if(p>4)return;tmr=setTimeout(show,Math.max(LEAST,DWELL[p]*(rested[p]?AGAIN:1))*1000)}
+function again(ms){hide();clearTimeout(se);se=setTimeout(arm,ms)}
+function topOf(e){return e.getBoundingClientRect().top+(window.scrollY||0)}
+/* where its press into the week stops: the whole chart above the arrow's place, or (a short phone) the words, with the chart still below it */
+function week(){var t=topOf(pfb),y=window.scrollY||0,ih=window.innerHeight,at=ih*.928,low=0;
+  [].forEach.call(pfb.querySelectorAll('.pfb-col small'),function(e){low=Math.max(low,e.getBoundingClientRect().bottom+y)});
+  var past=low-(at-28);if(past<=t)return t;
+  return past<=topOf(pfb.querySelector('.pfb-h'))-ih*.06?past:Math.min(t,topOf(pfb.querySelector('.pfb-cut'))-(at+32))}
+ar.addEventListener('click',function(){var p=part(),y=window.scrollY||0,ih=stage.clientHeight,u=beat(),t;
+  if(p===0)t=.3*u;else if(p===1){t=y+ih*.9;if(t>2*u)t=2.3*u}else if(p===2)t=week();else if(p===3)t=Math.min(y+ih*.85,topOf(stub));else t=Math.min(y+ih*.85,topOf(end));
+  window.scrollTo({top:t,behavior:RM?'auto':'smooth'})});
+addEventListener('scroll',function(){again(160)},{passive:true});
+addEventListener('resize',function(){again(300)});
+/* a press or a typed letter moves what is under it: it leaves and waits for quiet again */
+document.addEventListener('click',function(e){if(!ar.contains(e.target))again(160)},true);
+document.addEventListener('input',function(){again(160)},true);
+arm();
+})();
+</script>
+<!-- the arrow: end -->
 </body>
 </html>
