@@ -691,7 +691,7 @@ html.hush .goalp,html.hush .gchip,html.hush #hint,html.hush #rfor{visibility:hid
 @media (max-width:699px),(max-width:1099px) and (max-aspect-ratio:1/1){
 #hero{--p:calc(100svh - 646*var(--u) - var(--l));--l:clamp(0px,calc((100svh - 669*var(--u))*24),calc(24*var(--u)));--pb:clamp(calc(14*var(--u)),calc(14*var(--u) + var(--p)*0.06),calc(20*var(--u)));padding-top:clamp(calc(55*var(--u)),calc(60*var(--u) + var(--p)*.25),calc(80*var(--u)))}
 #hero h1{font-size:clamp(calc(33*var(--u)),calc(33*var(--u) + (100svh - 628*var(--u))*.25),calc(36*var(--u)))}
-#hero .lead.does{margin-top:clamp(calc(9*var(--u)),calc(9*var(--u) + var(--p)*0.03),calc(12*var(--u)));font-size:clamp(clamp(calc(16*var(--u)),calc((100vw - 44*var(--u))*.0523),calc(17.5*var(--u))),calc(clamp(calc(16*var(--u)),calc((100vw - 44*var(--u))*.0523),calc(17.5*var(--u))) + (100svh - 669*var(--u))*9),calc(17.5*var(--u)))}
+#hero .lead.does{margin-top:clamp(calc(9*var(--u)),calc(9*var(--u) + var(--p)*0.03),calc(12*var(--u)));font-size:clamp(clamp(calc(14*var(--u)),calc((100vw - 44*var(--u))*.0456),calc(17.5*var(--u))),calc(clamp(calc(14*var(--u)),calc((100vw - 44*var(--u))*.0456),calc(17.5*var(--u))) + (100svh - 669*var(--u))*9),calc(17.5*var(--u)))}
 #hero .goal{margin-top:clamp(calc(13*var(--u)),calc(13*var(--u) + var(--p)*0.07),calc(20*var(--u)))}
 #hero .slot{margin-top:clamp(calc(9*var(--u)),calc(9*var(--u) + var(--p)*0.03),calc(12*var(--u)))}
 .rest #hero .col{padding-bottom:clamp(calc(26*var(--u)),calc(26*var(--u) + var(--p)*0.08),calc(34*var(--u)))}
@@ -707,7 +707,7 @@ html.hush .goalp,html.hush .gchip,html.hush #hint,html.hush #rfor{visibility:hid
 #hero .rcard .in.answered{margin-bottom:calc(-13*var(--u))}
 }
 @media (max-width:699px){#hero .rcard .sd1{font-size:clamp(calc(17.5*var(--u)),calc(100svh - 702.5*var(--u)),calc(19*var(--u)))}#hero .rcard .dn li{font-size:clamp(calc(13.5*var(--u)),calc(100svh - 746.5*var(--u)),calc(14.5*var(--u)))}#hero .rcard .qn{font-size:clamp(calc(17*var(--u)),calc(100svh - 743*var(--u)),calc(18*var(--u)))}}
-@media (min-width:380px){#hero{--l:0px}}   /* --l: the third line of the sentence, which only a narrow phone of 670 or more has */
+@media (min-width:428px){#hero{--l:0px}}   /* --l: the third line of the sentence, which only a narrow phone of 670 or more has */
 }
 </style></head><body><div class="sun" id="sun"></div><div class="front" id="front"></div><div class="haze"></div><div class="after" id="after"></div><i id="u" aria-hidden="true"></i><div id="warm" aria-hidden="true"><i class="wf"></i><i class="wg"></i><i class="wt mono">set your goal</i><i class="wc"></i></div><canvas id="gl"></canvas><canvas id="ov"></canvas><div class="scrim"></div><div id="pins"><div class="dcard" id="card"></div></div>
 <header class="top">
@@ -719,7 +719,7 @@ html.hush .goalp,html.hush .gchip,html.hush #hint,html.hush #rfor{visibility:hid
 <main>
 <section data-s="hero" id="hero"><div class="col">
   <h1 class="rv">Roxas works<br><span class="hot">while you sleep.</span></h1>
-  <p class="lead does rv" style="--i:1">Say your goal once. In the morning you see what this AI did, and you decide.</p>
+  <p class="lead does rv" style="--i:1">Say your goal once. In the morning you decide, and your AI learns from each answer.</p>
   <div class="goal rv" style="--i:2" id="goalbox"><label class="mono" for="g" id="glbl">Say your goal:</label><i class="caret" aria-hidden="true"></i><input id="g" placeholder="say it once, here" autocomplete="off" maxlength="400" enterkeyhint="go"><button class="btn" id="say" type="button" data-x>Say it</button></div>
   <div class="slot rv" style="--i:3" id="slot" data-m="worlds">
     <div class="pane worlds" id="worlds"><span class="mono lbl">or try</span></div>
