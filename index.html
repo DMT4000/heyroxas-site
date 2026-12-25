@@ -1987,7 +1987,8 @@ RX.start(function (F) {
     setTimeout(function () { $$('#areas .ar i').forEach(function (b, i) { b.style.setProperty('--w', (sh[i] / mx).toFixed(3)); }); }, 320);
   }
   /* the box: a goal put in, the goal leaving for the plane, and «Say your goal:» coming back by itself */
-  function putGoal(text) { var gb = $('#goalbox'), inp = $('#g'); gb.classList.remove('invite'); gb.classList.add('out'); inputOwn = false; setTimeout(function () { inp.value = text; gb.classList.add('inn'); gb.classList.remove('out'); void gb.offsetWidth; gb.classList.remove('inn'); }, 190); }
+  var putTm = 0;
+  function putGoal(text) { var gb = $('#goalbox'), inp = $('#g'); gb.classList.remove('invite'); gb.classList.add('out'); inputOwn = false; clearTimeout(putTm); putTm = setTimeout(function () { putTm = 0; if (document.activeElement === inp || inputOwn) { gb.classList.remove('out'); return; } inp.value = text; gb.classList.add('inn'); gb.classList.remove('out'); void gb.offsetWidth; gb.classList.remove('inn'); }, 190); }
   function invite() {
     var gb = $('#goalbox'), inp = $('#g'); if (document.activeElement === inp || inputOwn || !inp.value) { if (!inp.value) gb.classList.add('invite'); return; }
     gb.classList.add('out'); setTimeout(function () { gb.classList.remove('out'); if (document.activeElement === inp || inputOwn) return; inp.value = ''; gb.classList.remove('invite'); void gb.offsetWidth; gb.classList.add('invite'); }, 300);
@@ -2114,6 +2115,8 @@ RX.start(function (F) {
     var g = gen, inp = $('#g'), gb = $('#goalbox');
     function go() {
       if (g !== gen) return;
+      if (putTm) { clearTimeout(putTm); putTm = 0; gb.classList.remove('out'); }
+      if (hold && (document.activeElement === inp || inputOwn)) { goalLabel(); land(); return; }   /* already writing another one: those words stay */
       if (RM || RX.cur !== 'hero') { inp.value = ''; inputOwn = false; gb.classList.add('invite'); goalLabel(); land(); return; }
       var lab = goalLabel(false, true); lab.classList.add('wait');
       var r = inp.getBoundingClientRect(), cs = getComputedStyle(inp), fs = parseFloat(cs.fontSize), el = document.createElement('div'), inn = document.createElement('span');
@@ -2130,9 +2133,10 @@ RX.start(function (F) {
     }
     if (hold) setTimeout(go, hold); else go();
   }
+  var saidAt = -1e4;
   function say(text, mine, auto, hold) {
-    text = (text || '').trim(); wake(); var typed = text; if (mine) text = text.replace(/^(my goal is( to)?|mi (meta|objetivo) es)\s*:?\s+(?=\S{3})/i, ''); var bad = mine ? [typed, text].filter(function (t) { return t && RXsort(t).key === 'crisis'; })[0] : ''; if (bad) return sosOn(bad);   /* not a goal: not counted, not kept for the sign-up */
-    if (danger()) sosOff(); clearFly(); own = !!(mine && text); wy.disabled = true; if (!auto) { said++; act(); }
+    text = (text || '').trim(); saidAt = performance.now(); wake(); var typed = text; if (mine) text = text.replace(/^(my goal is( to)?|mi (meta|objetivo) es)\s*:?\s+(?=\S{3})/i, ''); var bad = mine ? [typed, text].filter(function (t) { return t && RXsort(t).key === 'crisis'; })[0] : ''; if (bad) return sosOn(bad);   /* not a goal: not counted, not kept for the sign-up */
+    if (danger()) sosOff(); clearFly(); own = !!(mine && text); wy.disabled = true; if (!auto) { said++; autoN = KEYS.length; act(); }
     if (own) { MINE = MINE.filter(function (x) { return x.toLowerCase() !== text.toLowerCase(); }); MINE.push(text); W = RX.world = buildOwn(text); $$('#worlds button').forEach(function (b) { b.classList.remove('on'); }); }
     RX.goal = text || W.goal; gen++; var g = gen, was = placed, led = $('#led'), ct = clkEl.textContent, wasM = ((+ct.slice(0, 2) * 60 + +ct.slice(3)) - 23 * 60 + 1440) % 1440;
     night = false; dream = false; placed = 0; leads = []; lights = []; answers = [null, null, null]; clearTimeout(askTm);
@@ -2166,7 +2170,7 @@ RX.start(function (F) {
         if (fin || g !== gen) return; fin = true; clearTimeout(askTm); act(); answers[i] = n; btns.forEach(function (b, k) { b.classList.remove('pick'); b.classList.toggle('on', k === n); }); $('.opts', box).classList.add('picked');
         if (i === 0 && n !== 1) shift(n === 0 ? 2 : 0);
         var p = F.snapTo(G.x + (i - 1) * (M ? 1 : 1.7), G.z - (M ? 1.6 : 2.2)); RX.drop(p.x, p.z, function () { F.ripple(p.x, p.z, .2, .5, 6.5, .9); F.heat(p.x, p.z, 1.3, .8); F.keep(p.x, p.z, .8); }, M ? 2.4 : 5);
-        RX.later(640, function () { ask(i + 1); });
+        RX.later(640, function () { if (g === gen) ask(i + 1); });
       }
       btns.forEach(function (b, n) { b.onclick = function () { pick(n); }; });
       $('.k button', box).onclick = function () { if (fin) return; fin = true; clearTimeout(askTm); act(); areasPane(); setSlot('areas'); startNight(); };
@@ -2176,7 +2180,7 @@ RX.start(function (F) {
   var typing = 0;
   function typeGoal(text) {   // the page says a goal by itself: letter by letter, then it falls
     clearInterval(typing); var i = 0, inp = $('#g'); $('#goalbox').classList.remove('invite'); inputOwn = false; if (RM) { inp.value = text; say(text, false, true); return; }
-    inp.value = ''; typing = setInterval(function () { if (document.activeElement === inp || inputOwn) { clearInterval(typing); return; } inp.value = text.slice(0, ++i); F.ripple(M ? 0 : -1, 3, .08, .3, 9, .7); if (i >= text.length) { clearInterval(typing); setTimeout(function () { if (document.activeElement !== inp && !inputOwn && RX.cur === 'hero') say(text, false, true); }, 420); } }, 62);
+    inp.value = ''; typing = setInterval(function () { if (document.activeElement === inp || inputOwn) { clearInterval(typing); return; } inp.value = text.slice(0, ++i); F.ripple(M ? 0 : -1, 3, .08, .3, 9, .7); if (i >= text.length) { clearInterval(typing); typing = setTimeout(function () { if (document.activeElement !== inp && !inputOwn && RX.cur === 'hero') say(text, false, true); }, 420); } }, 62);
   }
 
   /* ---- a7728 · at rest: the page opens on a night already done, and nothing moves until somebody asks ---- */
@@ -2193,13 +2197,13 @@ RX.start(function (F) {
   function restAt() { if (M || !resting) return; var s = F.at(G.x, G.z, .32); if (s) { $('#rcard').style.setProperty('--rx', Math.max(s.x, $('#goalbox').getBoundingClientRect().right + 192 * U).toFixed(1) + 'px'); $('#rcard').style.setProperty('--ry', Math.max(s.y - 24 * U, 96 * U + $('#rcard .in').offsetHeight + 44 * U).toFixed(1) + 'px'); } }
   function rest() {
     resting = true; night = false; placed = 0; F.sway = 0; seed(); goalOn(); goalLabel(true); hills(2); hillLabels(0); RX.markAt(G.x, G.z); RX.heart(G.x, G.z, 0); mk.spin = 0; F.snap({ dim: .82, amb: .34, link: .62, kept: .8, swell: 0 });
-    restCard(); document.documentElement.classList.add('rest'); setTimeout(function () { if (resting && !inputOwn && document.activeElement !== inp) $('#goalbox').classList.add('invite'); }, 5000); restAt(); (cameBack ? [120, 300, 700, 1200, 1800, 2600, 3600] : [120, 300]).forEach(function (t) { setTimeout(restAt, t); });
+    restCard(); document.documentElement.classList.add('rest'); setTimeout(function () { if (resting && !inp.value && document.activeElement !== inp) $('#goalbox').classList.add('invite'); }, 5000); restAt(); (cameBack ? [120, 300, 700, 1200, 1800, 2600, 3600] : [120, 300]).forEach(function (t) { setTimeout(restAt, t); });
   }
   function wake() { if (!resting) return; resting = false; cameBack = true; document.documentElement.classList.remove('rest'); F.sway = swayWas; mk.spin = 1.1; F.set({ swell: .3 }); }
   addEventListener('resize', function () { setTimeout(restAt, 120); });
   $('#play').onclick = function () { act(); wake(); autoN = KEYS.length; typeGoal(W.goal); };
   function setWorld(k) { RX.wkey = k; W = RX.world = WORLDS[k]; $$('#worlds button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); }); }
-  KEYS.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = k; b.textContent = M ? WORLDS[k].tabS : WORLDS[k].tab; b.onclick = function () { clearInterval(typing); setWorld(k); if (resting) { act(); RX.goal = W.goal; RX.nights = W.nights; fillCard(); restCard(true); return; } putGoal(W.goal); say(W.goal, false, false, 640); }; $('#worlds').appendChild(b); });
+  KEYS.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = k; b.textContent = M ? WORLDS[k].tabS : WORLDS[k].tab; b.onclick = function () { clearInterval(typing); setWorld(k); if (document.activeElement === inp) inp.blur(); putGoal(W.goal); if (resting) { act(); RX.goal = W.goal; RX.nights = W.nights; fillCard(); restCard(true); return; } say(W.goal, false, false, 640); }; $('#worlds').appendChild(b); });
   /* v4 · something that asks for his own words, under the examples: it comes once the first example has left the box, its last words switch, and a press puts them in the box with the caret after them */
   var STARTS = ['Launch my ', 'Finish my ', 'Get my first ', 'Save for ', 'Learn to '], wyI = 0, wyOver = false, wyr = document.createElement('div'), wy = document.createElement('button');
   wyr.className = 'wyr'; wy.type = 'button'; wy.className = 'chip wy'; wy.innerHTML = '<b>Write your own</b><span></span>'; wyr.appendChild(wy); $('#worlds').appendChild(wyr);
@@ -2217,9 +2221,9 @@ RX.start(function (F) {
   var inp = $('#g');
   inp.addEventListener('focus', function () { act(); clearInterval(typing); if (!inputOwn) this.value = ''; });
   inp.addEventListener('input', function () { inputOwn = !!this.value; act(); });
-  inp.addEventListener('blur', function () { if (!this.value.trim() || starter(this.value)) { this.value = ''; inputOwn = false; $('#goalbox').classList.add('invite'); if (!night && !placed && RX.cur === 'hero' && !own && !slotIs('ask')) RX.later(1400, function () { if (!inputOwn && document.activeElement !== inp) typeGoal(W.goal); }); } });
+  inp.addEventListener('blur', function () { if (!this.value.trim() || starter(this.value)) { this.value = ''; inputOwn = false; $('#goalbox').classList.add('invite'); if (!night && !placed && RX.cur === 'hero' && !own && !slotIs('ask')) RX.later(1400, function () { if (!inputOwn && document.activeElement !== inp && !night && !placed) typeGoal(W.goal); }); } });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); if (starter(this.value)) { nudge(); return; } if (this.value.trim()) { say(this.value, true); this.blur(); } } });
-  $('#say').onclick = function () { clearInterval(typing); var v = inp.value.trim(); if (!v) { inp.focus(); return; } if (starter(v)) { inp.focus(); nudge(); return; } if (inputOwn) say(v, true); else { setWorld(RX.wkey); say(W.goal, false); } };
+  $('#say').onclick = function () { clearInterval(typing); var v = inp.value.trim() || (putTm ? W.goal : ''); if (!v) { if (performance.now() - saidAt > 700) inp.focus(); return; } if (starter(v)) { inp.focus(); nudge(); return; } if (inputOwn) say(v, true); else { setWorld(RX.wkey); say(W.goal, false); } };
   var started = false;
   RX.on('hero', {
     enter: function () {
