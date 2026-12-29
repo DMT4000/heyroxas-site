@@ -21,15 +21,15 @@
 
 :root{color-scheme:dark light}html,body{margin:0;height:100%;background:#0b0b0c}@media (prefers-color-scheme:light){html,body{background:#f7f7f5}}#c{max-width:480px;margin:0 auto;height:100%}
 </style></head><body><div id="c"></div><script>
-// One card for any two people. d: {f who asks, t who answers, q the question, w why it is asked, o [answers], n the asker's number (digits), c the card's code, l 'en'|'es', x last day YYYY-MM-DD}
-// Everything the person reads is put in as text, never as HTML. Nothing leaves before they press, and they see the exact words first.
+ 
+ 
 const RC_W = {__proto__: null,
   en: {asks: f => f + ' asks you one thing', else: 'Something else', write: 'In your words', gets: f => f + ' gets exactly this', send: 'Send on WhatsApp', card: 'Roxas card',
     foot: f => 'No account needed. ' + f + ' and their Roxas read your answer.', bad: 'This card did not open whole.', bad2: 'Ask whoever sent it to send it again.', old: 'This one is over.', old2: f => f + ' needed it before. Write to them if it still matters.'},
   es: {asks: f => f + ' te pregunta una cosa', else: 'Otra respuesta', write: 'Con tus palabras', gets: f => f + ' recibe exactamente esto', send: 'Enviar por WhatsApp', card: 'Tarjeta Roxas',
     foot: f => 'No necesitas cuenta. ' + f + ' y su Roxas leen tu respuesta.', bad: 'Esta tarjeta no se abrió completa.', bad2: 'Pide a quien te la mandó que la envíe otra vez.', old: 'Esta ya pasó.', old2: f => f + ' la necesitaba antes. Escríbele si todavía importa.'}};
 const RC_MARK = '<svg viewBox="0 0 180 180" aria-hidden="true"><path fill="currentColor" d="M93.28,88.20L171.72,9.76L145.72,94.63ZM91.80,93.28L170.24,171.72L85.37,145.72ZM86.72,91.80L8.28,170.24L34.28,85.37ZM88.20,86.72L9.76,8.28L94.63,34.28Z"/></svg>';
-// A card is asked by a person: one signed «Roxas» itself is refused, so a link made by a stranger cannot speak as Roxas by name (as a surname it passes).
+ 
 const rcOwn = f => /^[^\p{L}\p{N}]*(the |el |hey[^\p{L}]*)?roxas(?!\p{L})/iu.test(f.normalize('NFKC').replace(/\p{Cf}/gu, '')) || /heyroxas/i.test(f);
 function rcOk(d) {
   const s = (v, n) => typeof v === 'string' && v.trim() && v.length <= n;
